@@ -942,26 +942,6 @@ body {
     font-weight: 700 !important; /* bold */
 }
 
-/* AddCardDialog â€” inputs with visible border above modal background + inset shadow */
-[data-dialog-card-form] input.input-3d-premium,
-[data-dialog-card-form] .input-3d-premium {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(100, 130, 180, 0.28) !important;
-  box-shadow:
-    inset 0 2px 5px rgba(20, 40, 80, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 1px 0 rgba(255, 255, 255, 0.6) !important;
-}
-
-[data-dialog-card-form] input.input-3d-premium:focus,
-[data-dialog-card-form] .input-3d-premium:focus {
-  border-color: rgba(37, 99, 235, 0.45) !important;
-  box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.10),
-    inset 0 2px 5px rgba(20, 40, 80, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-  outline: none !important;
-}
 }
 .input-3d-premium.input-white { background: #FFFFFF !important; background-color: #FFFFFF !important; }
 .custom-scrollbar::-webkit-scrollbar {
@@ -1208,54 +1188,307 @@ body {
   }
 }
 
-/* Modal Editar Lançamento - Refinamento 3D Sutil */
-.input-3d-premium.modal-edit-input {
+/* ==========================================================================
+   Modal Editar Lançamento - Refinamento Visual Nova Despesa
+   Fundo #FFFFFF puro, bordas #D5DEE9 / #CBD5E1, profundidade 3D inset
+   ========================================================================== */
+.edit-lancamento-modal .input-3d-premium,
+.editar-lancamento-modal .input-3d-premium,
+#edit-transaction-form .input-3d-premium,
+.modal-edit-input,
+.modal-info-input {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
-  border-color: #D0DCEC !important;
-  box-shadow: inset 0 1px 2px rgba(30, 64, 100, 0.08) !important;
-}
-.input-3d-premium.modal-edit-input:hover,
-.input-3d-premium.modal-edit-input:disabled {
-  background-color: #FFFFFF !important;
-}
-.input-3d-premium.modal-edit-input:focus,
-.input-3d-premium.modal-edit-input:focus-within,
-.input-3d-premium.modal-edit-input[data-state="open"] {
-  border-color: #1765D8 !important;
-  box-shadow: inset 0 1px 2px rgba(30, 64, 100, 0.08), 0 0 0 2px rgba(23, 101, 216, 0.4) !important;
-  outline: none !important;
-}
-.input-3d-premium.modal-edit-input.border-destructive,
-.input-3d-premium.modal-edit-input.border-\[\#ef4444\] {
-  border-color: #ef4444 !important;
+  color: #1e293b !important;
+  border: 1px solid #D5DEE9 !important;
+  border-top: 1px solid #CBD5E1 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
 }
 
-/* Modal Editar Lançamento - Campo Informativo */
-.input-3d-premium.modal-info-input {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-color: #D0DCEC !important;
-  color: #1765D8 !important;
-  font-weight: 600 !important;
-  box-shadow: inset 0 1px 2px rgba(30, 64, 100, 0.08) !important;
-  opacity: 1 !important;
+.edit-lancamento-modal .input-3d-premium:hover:not(:disabled),
+.editar-lancamento-modal .input-3d-premium:hover:not(:disabled),
+#edit-transaction-form .input-3d-premium:hover:not(:disabled),
+.modal-edit-input:hover:not(:disabled),
+.modal-info-input:hover:not(:disabled) {
+  border-color: #C5D1E8 !important;
+  border-top-color: #AFC0E8 !important;
+  background-color: #FFFFFF !important;
 }
-.input-3d-premium.modal-info-input:hover,
-.input-3d-premium.modal-info-input:disabled {
-  background-color: transparent !important;
-  opacity: 1 !important;
-  cursor: default !important;
+
+.edit-lancamento-modal .input-3d-premium:focus,
+.edit-lancamento-modal .input-3d-premium:focus-within,
+.edit-lancamento-modal .input-3d-premium[data-state="open"],
+.editar-lancamento-modal .input-3d-premium:focus,
+.editar-lancamento-modal .input-3d-premium:focus-within,
+.editar-lancamento-modal .input-3d-premium[data-state="open"],
+#edit-transaction-form .input-3d-premium:focus,
+#edit-transaction-form .input-3d-premium:focus-within,
+#edit-transaction-form .input-3d-premium[data-state="open"],
+.modal-edit-input:focus,
+.modal-edit-input:focus-within,
+.modal-edit-input[data-state="open"],
+.modal-info-input:focus,
+.modal-info-input:focus-within,
+.modal-info-input[data-state="open"] {
+  border-color: #AFC0E8 !important;
+  border-top-color: #94A3B8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(175, 192, 232, 0.25) !important;
+  outline: none !important;
+}
+
+.edit-lancamento-modal .input-3d-premium.border-destructive,
+.edit-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
+.edit-lancamento-modal .input-3d-premium[aria-invalid="true"],
+.editar-lancamento-modal .input-3d-premium.border-destructive,
+.editar-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
+.editar-lancamento-modal .input-3d-premium[aria-invalid="true"],
+#edit-transaction-form .input-3d-premium.border-destructive,
+#edit-transaction-form .input-3d-premium.border-\[\#ef4444\],
+#edit-transaction-form .input-3d-premium[aria-invalid="true"],
+.modal-edit-input.border-destructive,
+.modal-edit-input.border-\[\#ef4444\],
+.modal-edit-input[aria-invalid="true"],
+.modal-info-input.border-destructive,
+.modal-info-input.border-\[\#ef4444\],
+.modal-info-input[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+  border-top-color: #dc2626 !important;
+  box-shadow: inset 0 2px 4px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.edit-lancamento-modal .input-3d-premium:disabled,
+.editar-lancamento-modal .input-3d-premium:disabled,
+#edit-transaction-form .input-3d-premium:disabled,
+.modal-edit-input:disabled,
+.modal-info-input:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+  background-color: #FFFFFF !important;
 }
 
 /* ==========================================================================
-   Contraste de Labels - Formulários Nova Despesa e Nova Receita Mobile
+   Contraste de Labels - Formulário Nova Receita Mobile
    ========================================================================== */
-@media (max-width: 767px) {
-  .nova-despesa-card label,
-  .nova-despesa-card .text-\[\#64748B\],
-  .nova-receita-card label,
-  .nova-receita-card .text-slate-500 {
-    color: #526174 !important;
-  }
+/* ==========================================================================
+   Fundo dos Modais Novo Cartão e Editar Cartão de Crédito
+   ========================================================================== */
+.novo-cartao-modal,
+.editar-cartao-modal {
+  background-color: #F1F3F6 !important;
+  background: #F1F3F6 !important;
+}
+
+/* ==========================================================================
+   Rótulos dos Campos - Formulários e Modais de Cartão
+   Refinamento tipográfico: 13px, medium (500), #334155, line-height 18px
+   ========================================================================== */
+#expense-form label:not([for^="status-"]),
+.nova-despesa-card #expense-form label:not([for^="status-"]),
+#income-form label:not([for^="status-"]),
+.nova-receita-card #income-form label:not([for^="status-"]),
+.novo-cartao-modal label,
+.editar-cartao-modal label,
+#investment-form label,
+.novo-investimento-card #investment-form label,
+.novo-investimento-card label,
+.edit-lancamento-modal label:not([for^="status-"]),
+.editar-lancamento-modal label:not([for^="status-"]),
+#edit-transaction-form label:not([for^="status-"]) {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  line-height: 18px !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   Campos - Formulários Nova Despesa, Nova Receita e Novo Investimento
+   Efeito 3D Interno (Inset)
+   Referência visual: Select do minicard de cartões da Home ("Ultravioleta 3628")
+   ========================================================================== */
+.nova-despesa-card #expense-form .input-3d-premium,
+#expense-form .input-3d-premium,
+.nova-receita-card #income-form .input-3d-premium,
+#income-form .input-3d-premium,
+.novo-investimento-card #investment-form .input-3d-premium,
+#investment-form .input-3d-premium,
+.novo-investimento-card .input-3d-premium,
+.edit-lancamento-modal .input-3d-premium,
+.editar-lancamento-modal .input-3d-premium,
+#edit-transaction-form .input-3d-premium {
+  background: #FFFFFF !important;
+  color: #1e293b !important;
+  border: 1px solid #D5DEE9 !important;
+  border-top: 1px solid #CBD5E1 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.nova-despesa-card #expense-form .input-3d-premium:hover:not(:disabled),
+#expense-form .input-3d-premium:hover:not(:disabled),
+.nova-receita-card #income-form .input-3d-premium:hover:not(:disabled),
+#income-form .input-3d-premium:hover:not(:disabled),
+.novo-investimento-card #investment-form .input-3d-premium:hover:not(:disabled),
+#investment-form .input-3d-premium:hover:not(:disabled),
+.novo-investimento-card .input-3d-premium:hover:not(:disabled),
+.edit-lancamento-modal .input-3d-premium:hover:not(:disabled),
+.editar-lancamento-modal .input-3d-premium:hover:not(:disabled),
+#edit-transaction-form .input-3d-premium:hover:not(:disabled) {
+  border-color: #C5D1E8 !important;
+  border-top-color: #AFC0E8 !important;
+}
+
+.nova-despesa-card #expense-form .input-3d-premium:focus,
+.nova-despesa-card #expense-form .input-3d-premium:focus-within,
+.nova-despesa-card #expense-form .input-3d-premium[data-state="open"],
+#expense-form .input-3d-premium:focus,
+#expense-form .input-3d-premium:focus-within,
+#expense-form .input-3d-premium[data-state="open"],
+.nova-receita-card #income-form .input-3d-premium:focus,
+.nova-receita-card #income-form .input-3d-premium:focus-within,
+.nova-receita-card #income-form .input-3d-premium[data-state="open"],
+#income-form .input-3d-premium:focus,
+#income-form .input-3d-premium:focus-within,
+#income-form .input-3d-premium[data-state="open"],
+.novo-investimento-card #investment-form .input-3d-premium:focus,
+.novo-investimento-card #investment-form .input-3d-premium:focus-within,
+.novo-investimento-card #investment-form .input-3d-premium[data-state="open"],
+#investment-form .input-3d-premium:focus,
+#investment-form .input-3d-premium:focus-within,
+#investment-form .input-3d-premium[data-state="open"],
+.novo-investimento-card .input-3d-premium:focus,
+.novo-investimento-card .input-3d-premium:focus-within,
+.novo-investimento-card .input-3d-premium[data-state="open"],
+.edit-lancamento-modal .input-3d-premium:focus,
+.edit-lancamento-modal .input-3d-premium:focus-within,
+.edit-lancamento-modal .input-3d-premium[data-state="open"],
+.editar-lancamento-modal .input-3d-premium:focus,
+.editar-lancamento-modal .input-3d-premium:focus-within,
+.editar-lancamento-modal .input-3d-premium[data-state="open"],
+#edit-transaction-form .input-3d-premium:focus,
+#edit-transaction-form .input-3d-premium:focus-within,
+#edit-transaction-form .input-3d-premium[data-state="open"] {
+  border-color: #AFC0E8 !important;
+  border-top-color: #94A3B8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(175, 192, 232, 0.25) !important;
+  outline: none !important;
+}
+
+/* Preservar estado de erro (validação) - Formulários */
+.nova-despesa-card #expense-form .input-3d-premium.border-destructive,
+.nova-despesa-card #expense-form .input-3d-premium.border-\[\#ef4444\],
+.nova-despesa-card #expense-form .input-3d-premium[aria-invalid="true"],
+#expense-form .input-3d-premium.border-destructive,
+#expense-form .input-3d-premium.border-\[\#ef4444\],
+#expense-form .input-3d-premium[aria-invalid="true"],
+.nova-receita-card #income-form .input-3d-premium.border-destructive,
+.nova-receita-card #income-form .input-3d-premium.border-\[\#ef4444\],
+.nova-receita-card #income-form .input-3d-premium[aria-invalid="true"],
+#income-form .input-3d-premium.border-destructive,
+#income-form .input-3d-premium.border-\[\#ef4444\],
+#income-form .input-3d-premium[aria-invalid="true"],
+.novo-investimento-card #investment-form .input-3d-premium.border-destructive,
+.novo-investimento-card #investment-form .input-3d-premium.border-\[\#ef4444\],
+.novo-investimento-card #investment-form .input-3d-premium[aria-invalid="true"],
+#investment-form .input-3d-premium.border-destructive,
+#investment-form .input-3d-premium.border-\[\#ef4444\],
+#investment-form .input-3d-premium[aria-invalid="true"],
+.novo-investimento-card .input-3d-premium.border-destructive,
+.novo-investimento-card .input-3d-premium.border-\[\#ef4444\],
+.novo-investimento-card .input-3d-premium[aria-invalid="true"],
+.edit-lancamento-modal .input-3d-premium.border-destructive,
+.edit-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
+.edit-lancamento-modal .input-3d-premium[aria-invalid="true"],
+.editar-lancamento-modal .input-3d-premium.border-destructive,
+.editar-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
+.editar-lancamento-modal .input-3d-premium[aria-invalid="true"],
+#edit-transaction-form .input-3d-premium.border-destructive,
+#edit-transaction-form .input-3d-premium.border-\[\#ef4444\],
+#edit-transaction-form .input-3d-premium[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+  border-top-color: #dc2626 !important;
+  box-shadow: inset 0 2px 4px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+/* Preservar estado desabilitado - Formulários */
+.nova-despesa-card #expense-form .input-3d-premium:disabled,
+#expense-form .input-3d-premium:disabled,
+.nova-receita-card #income-form .input-3d-premium:disabled,
+#income-form .input-3d-premium:disabled,
+.novo-investimento-card #investment-form .input-3d-premium:disabled,
+#investment-form .input-3d-premium:disabled,
+.novo-investimento-card .input-3d-premium:disabled,
+.edit-lancamento-modal .input-3d-premium:disabled,
+.editar-lancamento-modal .input-3d-premium:disabled,
+#edit-transaction-form .input-3d-premium:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+
+/* ==========================================================================
+   Campos Input - Modais Novo Cartão e Editar Cartão de Crédito
+   Bordas refinadas para contraste sobre fundo cinza suave #F1F3F6:
+   Borda superior: #94A3B8 (1px) | Bordas laterais e inferior: #AAB7C7 (1px)
+   Fundo: #FFFFFF puro | Profundidade: inset 0 2px 4px rgba(0, 0, 0, 0.03)
+   ========================================================================== */
+.novo-cartao-modal [data-dialog-card-form] input.input-3d-premium,
+.novo-cartao-modal [data-dialog-card-form] .input-3d-premium,
+.novo-cartao-modal input.input-3d-premium,
+.novo-cartao-modal .input-3d-premium,
+.editar-cartao-modal [data-dialog-card-form] input.input-3d-premium,
+.editar-cartao-modal [data-dialog-card-form] .input-3d-premium,
+.editar-cartao-modal input.input-3d-premium,
+.editar-cartao-modal .input-3d-premium {
+  background: #FFFFFF !important;
+  color: #1e293b !important;
+  border: 1px solid #AAB7C7 !important;
+  border-top: 1px solid #94A3B8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.novo-cartao-modal [data-dialog-card-form] input.input-3d-premium:hover:not(:disabled),
+.novo-cartao-modal [data-dialog-card-form] .input-3d-premium:hover:not(:disabled),
+.novo-cartao-modal .input-3d-premium:hover:not(:disabled),
+.editar-cartao-modal [data-dialog-card-form] input.input-3d-premium:hover:not(:disabled),
+.editar-cartao-modal [data-dialog-card-form] .input-3d-premium:hover:not(:disabled),
+.editar-cartao-modal .input-3d-premium:hover:not(:disabled) {
+  border-color: #AFC0E8 !important;
+  border-top-color: #94A3B8 !important;
+}
+
+.novo-cartao-modal [data-dialog-card-form] input.input-3d-premium:focus,
+.novo-cartao-modal [data-dialog-card-form] .input-3d-premium:focus,
+.novo-cartao-modal .input-3d-premium:focus,
+.novo-cartao-modal .input-3d-premium:focus-within,
+.novo-cartao-modal .input-3d-premium[data-state="open"],
+.editar-cartao-modal [data-dialog-card-form] input.input-3d-premium:focus,
+.editar-cartao-modal [data-dialog-card-form] .input-3d-premium:focus,
+.editar-cartao-modal .input-3d-premium:focus,
+.editar-cartao-modal .input-3d-premium:focus-within,
+.editar-cartao-modal .input-3d-premium[data-state="open"] {
+  border-color: #AFC0E8 !important;
+  border-top-color: #94A3B8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(175, 192, 232, 0.25) !important;
+  outline: none !important;
+}
+
+/* Preservar estado de erro (validação) - Modais de Cartão */
+.novo-cartao-modal .input-3d-premium.border-destructive,
+.novo-cartao-modal .input-3d-premium.border-\[\#ef4444\],
+.novo-cartao-modal .input-3d-premium[aria-invalid="true"],
+.editar-cartao-modal .input-3d-premium.border-destructive,
+.editar-cartao-modal .input-3d-premium.border-\[\#ef4444\],
+.editar-cartao-modal .input-3d-premium[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+  border-top-color: #dc2626 !important;
+  box-shadow: inset 0 2px 4px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+/* Preservar estado desabilitado - Modais de Cartão */
+.novo-cartao-modal .input-3d-premium:disabled,
+.editar-cartao-modal .input-3d-premium:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
 }

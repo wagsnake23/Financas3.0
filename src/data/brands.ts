@@ -1,6 +1,8 @@
 export const BRANDS = [
   // Bancos e Pagamentos
   { id: "nubank", name: "Nubank", icon: "/brands/nubank.svg" },
+  { id: "inter", name: "Inter", icon: "/brands/inter.svg" },
+  { id: "c6", name: "C6 Bank", icon: "/brands/c6.svg" },
   { id: "itau", name: "Itaú", icon: "/brands/itau.svg" },
   { id: "banco-do-brasil", name: "Banco do Brasil", icon: "/brands/banco-do-brasil-com-fundo.svg" },
   { id: "bradesco", name: "Bradesco", icon: "/brands/bradesco.svg" },
@@ -19,6 +21,10 @@ export const BRANDS = [
   { id: "loterias", name: "Loterias", icon: "/brands/loterias.svg" },
   { id: "bitcoin", name: "Bitcoin", icon: "/brands/bitcoin.svg" },
   { id: "ethereum", name: "Ethereum", icon: "/brands/ethereum.svg" },
+  { id: "Elo", name: "Elo", icon: "/brands/elo.svg" },
+  { id: "porto", name: "porto", icon: "/brands/porto.svg" },
+  { id: "Stone", name: "Stone", icon: "/brands/stone.svg" },
+  { id: "Pagbank", name: "Pagbank", icon: "/brands/pagbank.svg" },
   { id: "tesouro", name: "Tesouro", icon: "/brands/tesouro.svg" },
 
   // Streaming e Entretenimento
@@ -63,7 +69,8 @@ export const BRANDS = [
   { id: "uber", name: "Uber", icon: "/brands/uber.svg" },
   { id: "cpfl", name: "CPFL Energia", icon: "/brands/CPFL_Energia.svg" },
   { id: "sabesp", name: "Sabesp", icon: "/brands/Sabesp.svg" },
-  { id: "Porto", name: "Porto Seguro", icon: "/brands/Porto.svg" },
+  { id: "Desktop", name: "Desktop", icon: "/brands/desktop.svg" },
+  { id: "Brayo", name: "Brayo", icon: "/brands/brayo.svg" },
 
   // Google Workspace
   { id: "gmail", name: "Gmail", icon: "/brands/google-gmail.svg" },

@@ -15,9 +15,7 @@ import { AppCategory, TransactionType } from "@/types/finance";
 import { Database, Tables } from "@/integrations/supabase/types";
 import CurrencyBR from "@/components/ui/currency-br";
 import { StatusToggleButton } from "@/components/StatusToggleButton";
-import { AddCardDialog } from "@/components/AddCardDialog";
-import { ManageCardsDialog } from "@/components/ManageCardsDialog";
-import { User } from "@supabase/supabase-js";
+import { getCardEmoji } from "@/lib/cardEmojis";
 
 type ReceitaStatus = Database['public']['Enums']['receita_status'];
 
@@ -85,59 +83,58 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
   isRecurringTransaction,
 }) => {
   const getBorderColor = (errorKey: string) => {
-    return validationErrors[errorKey] ? "!border-destructive !border-[1px]" : "!border-slate-300/70 !border-[1px]";
+    return validationErrors[errorKey] ? "border-destructive" : "";
   };
 
   const isExpenseInstallment = (transactionType === "expense" && totalInstallments && totalInstallments > 1);
   const showInstallmentField = isExpenseInstallment || (transactionType === "expense" && tipoPagamento === "fixo");
-  const dummyUser: User = { id: "dummy-user-id", email: "dummy@example.com", app_metadata: {}, user_metadata: {}, aud: "", created_at: "" };
 
-  const paymentOptions = useMemo(() => {
+  const paymentOptions = useMemo((): { value: string; label: string; icon?: string; title?: string; disabled?: boolean }[] => {
     const baseOptions = [
-      { value: UNSELECTED_VALUE, label: "Selecione a forma de pagamento", disabled: true },
-      { value: "dinheiro", label: "💰 Dinheiro" },
-      { value: "pix", label: "🪙 Pix" },
+      { value: UNSELECTED_VALUE, label: "Selecione a forma de pagamento", title: "Selecione a forma de pagamento", disabled: true },
+      { value: "dinheiro", label: "💰 Dinheiro", icon: "💰", title: "Dinheiro" },
+      { value: "pix", label: "🪙 Pix", icon: "🪙", title: "Pix" },
     ];
 
-    if (isMobile) {
-      // On mobile, integrate credit cards directly
-      const cardOptions = cartoes.map(card => ({
-        value: card.id, // Use card ID as value
-        label: `💳 Cartão: ${card.nome} ${card.ultimos_digitos}`
-      }));
-      return [...baseOptions, { value: "cartao", label: "💳 Cartão" }, ...cardOptions]; // Adicionado "Cartão" como opção genérica para mobile
-    } else {
-      // On desktop, keep "Cartão" as a separate option
-      return [...baseOptions, { value: "cartao", label: "💳 Cartão" }];
-    }
-  }, [cartoes, isMobile, UNSELECTED_VALUE]);
+    // Carregar dinamicamente os cartões cadastrados sem prefixo "Cartão:" e com ícone (emoji ou marca)
+    const cardOptions = cartoes.map(card => {
+      const icon = getCardEmoji(card);
+      const nameAndDigits = card.ultimos_digitos ? `${card.nome} ${card.ultimos_digitos}` : card.nome;
+      return {
+        value: card.id,
+        icon,
+        title: nameAndDigits,
+        label: `${icon.startsWith("brand:") ? "" : icon + " "}${nameAndDigits}`.trim(),
+      };
+    });
+
+    // Compatibilidade histórica: caso o lançamento esteja vinculado a um cartão não presente na lista ativa
+    const hasCurrentCardInList = cartoes.some(c => c.id === cartaoId);
+    const historicalOptions = (formaPagamento === "cartao" && cartaoId && cartaoId !== UNSELECTED_VALUE && !hasCurrentCardInList)
+      ? [{ value: cartaoId, label: "Cartão vinculado", icon: "💳", title: "Cartão vinculado" }]
+      : [];
+
+    return [...baseOptions, ...cardOptions, ...historicalOptions];
+  }, [cartoes, cartaoId, formaPagamento, UNSELECTED_VALUE]);
 
   const handleFormaPagamentoChange = (value: string) => {
-    if (isMobile) {
-      if (isValidUuid(value)) { // If a card ID is selected
-        setFormaPagamento("cartao");
-        setCartaoId(value);
-      } else { // If a non-card option is selected
-        setFormaPagamento(value as "dinheiro" | "pix");
-        setCartaoId(UNSELECTED_VALUE);
-      }
-    } else {
-      setFormaPagamento(value as "dinheiro" | "pix" | "cartao");
-      if (value !== "cartao") {
-        setCartaoId(UNSELECTED_VALUE);
-      }
+    if (value === "dinheiro" || value === "pix") {
+      setFormaPagamento(value);
+      setCartaoId(UNSELECTED_VALUE);
+    } else if (value !== UNSELECTED_VALUE) {
+      setFormaPagamento("cartao");
+      setCartaoId(value);
     }
-    setValidationErrors(prev => ({ ...prev, formaPagamento: false }));
-    setValidationErrors(prev => ({ ...prev, cartaoId: false })); // Clear cartaoId error too
+    setValidationErrors(prev => ({ ...prev, formaPagamento: false, cartaoId: false }));
   };
 
   // Determine the value for the Select component
   const selectValue = useMemo(() => {
-    if (isMobile && formaPagamento === "cartao") {
+    if (formaPagamento === "cartao") {
       return cartaoId;
     }
     return formaPagamento;
-  }, [isMobile, formaPagamento, cartaoId]);
+  }, [formaPagamento, cartaoId]);
 
   return (
     <div className={cn("space-y-3", isMobile && "w-full space-y-1.5")}>
@@ -219,7 +216,7 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
             value={selectValue}
             onValueChange={handleFormaPagamentoChange}
           >
-            <SelectTrigger className={cn("input-3d-premium input-white modal-edit-input !text-[#263449] !h-[40px] box-border", getBorderColor("formaPagamento"), getBorderClass({ isInvalid: validationErrors.formaPagamento, isValid: validationErrors.formaPagamento === false }))}>
+            <SelectTrigger className={cn("input-3d-premium input-white modal-edit-input !text-[#263449] !h-[40px] box-border", getBorderColor("formaPagamento"), getBorderColor("cartaoId"), getBorderClass({ isInvalid: validationErrors.formaPagamento || validationErrors.cartaoId, isValid: validationErrors.formaPagamento === false && validationErrors.cartaoId === false }))}>
               <SelectValue placeholder="Selecione a forma de pagamento" />
             </SelectTrigger>
             <SelectContent className="rounded-2xl border-none shadow-xl">
@@ -230,41 +227,20 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
                   disabled={option.disabled}
                   className={cn(isMobile && "text-sm")}
                 >
-                  {option.label}
+                  {option.icon ? (
+                    <span className="flex items-center gap-2">
+                      <span className="shrink-0 flex items-center justify-center w-5 h-5">
+                        <DynamicIcon name={option.icon} className="w-4 h-4 object-contain" />
+                      </span>
+                      <span>{option.title || option.label}</span>
+                    </span>
+                  ) : (
+                    <span>{option.label}</span>
+                  )}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-        </div>
-      )}
-
-      {/* Seleção de Cartão de Crédito (condicional - APENAS DESKTOP) */}
-      {transactionType === "expense" && formaPagamento === "cartao" && !isMobile && (
-        <div className={cn("pb-[4px]", isMobile && "space-y-1 !pb-[7px]")}>
-          <Label className={cn("text-[#64748B] font-semibold mb-0.5 inline-block", isMobile && "text-xs")}>Cartão de Crédito</Label>
-          <div className="flex gap-2">
-            <Select
-              value={cartaoId}
-              onValueChange={(value: string) => {
-                setCartaoId(value);
-                setValidationErrors(prev => ({ ...prev, cartaoId: false }));
-              }}
-            >
-              <SelectTrigger className={cn("input-3d-premium modal-edit-input !text-[#263449] !h-[40px] box-border", getBorderColor("cartaoId"), getBorderClass({ isInvalid: validationErrors.cartaoId, isValid: validationErrors.cartaoId === false }))}>
-                <SelectValue placeholder="Selecione o cartão" />
-              </SelectTrigger>
-              <SelectContent className="rounded-2xl border-none shadow-xl">
-                <SelectItem value={UNSELECTED_VALUE} disabled className={cn(isMobile && "text-sm")}>Selecione o cartão</SelectItem>
-                {cartoes.map((card) => (
-                  <SelectItem key={card.id} value={card.id} className={cn(isMobile && "text-sm")}>
-                    Cartão: {card.nome} {card.ultimos_digitos}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <AddCardDialog user={dummyUser} onCardAdded={refetchCartoes} />
-            <ManageCardsDialog cards={cartoes} onCardUpdated={refetchCartoes} onCardDeleted={refetchCartoes} />
-          </div>
         </div>
       )}
 

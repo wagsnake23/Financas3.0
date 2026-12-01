@@ -32,6 +32,8 @@ import {
 import { Card } from "@/components/ui/card";
 import { useIsMobile } from "@/hooks/use-mobile"; // Importar useIsMobile
 import { cn, getBorderClass } from "@/lib/utils"; // Importar cn e getBorderClass
+import { IconPickerModal } from "./IconPickerModal";
+import { getCardEmoji, setStoredCardEmoji } from "@/lib/cardEmojis";
 
 interface Cartao {
   id: string;
@@ -41,6 +43,7 @@ interface Cartao {
   dia_fechamento: number;
   dia_vencimento: number;
   is_principal?: boolean;
+  icone?: string | null;
 }
 
 interface ManageCardsDialogProps {
@@ -114,11 +117,13 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
   const [ultimosDigitos, setUltimosDigitos] = useState("");
   const [diaFechamento, setDiaFechamento] = useState("");
   const [diaVencimento, setDiaVencimento] = useState("");
+  const [icone, setIcone] = useState("💳");
+  const [showIconPicker, setShowIconPicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [validationErrors, setValidationErrors] = useState<Record<string, boolean>>({}); // NOVO ESTADO
 
   const getBorderColor = (errorKey: string) => {
-    return validationErrors[errorKey] ? "!border-destructive border" : "!border-slate-400/60 border";
+    return validationErrors[errorKey] ? "border-destructive" : "";
   };
 
   const handleEditClick = (card: Cartao) => {
@@ -128,6 +133,7 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
     setUltimosDigitos(card.ultimos_digitos);
     setDiaFechamento(card.dia_fechamento.toString());
     setDiaVencimento(card.dia_vencimento.toString());
+    setIcone(getCardEmoji(card));
     setIsEditCardOpen(true);
     setValidationErrors({}); // Clear errors on new edit
   };
@@ -159,22 +165,48 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
         ultimos_digitos: ultimosDigitos,
         dia_fechamento: parseInt(diaFechamento),
         dia_vencimento: parseInt(diaVencimento),
+        icone: icone || "💳",
       })
       .eq("id", editingCard.id);
 
     if (error) {
-      toast.error("Erro ao atualizar cartão", { description: error.message, duration: toastDuration, style: toastErrorStyle });
-      console.error(error);
-    } else {
-      toast.success("Cartão atualizado!", {
-        style: toastSuccessStyle,
-        duration: toastDuration
-      });
-      setIsEditCardOpen(false);
-      setEditingCard(null);
-      setValidationErrors({}); // Clear errors on success
-      onCardUpdated();
+      if (error.code === '42703' || error.message?.includes('icone')) {
+        // Fallback resiliente caso a migration ainda não tenha sido aplicada no banco remoto
+        const fallbackRes = await supabase
+          .from("cartoes")
+          .update({
+            nome: nomeCartao,
+            banco,
+            ultimos_digitos: ultimosDigitos,
+            dia_fechamento: parseInt(diaFechamento),
+            dia_vencimento: parseInt(diaVencimento),
+          })
+          .eq("id", editingCard.id);
+
+        if (fallbackRes.error) {
+          toast.error("Erro ao atualizar cartão", { description: fallbackRes.error.message, duration: toastDuration, style: toastErrorStyle });
+          console.error(fallbackRes.error);
+          setLoading(false);
+          return;
+        }
+      } else {
+        toast.error("Erro ao atualizar cartão", { description: error.message, duration: toastDuration, style: toastErrorStyle });
+        console.error(error);
+        setLoading(false);
+        return;
+      }
     }
+
+    setStoredCardEmoji(editingCard.id, icone || "💳");
+
+    toast.success("Cartão atualizado!", {
+      style: toastSuccessStyle,
+      duration: toastDuration
+    });
+    setIsEditCardOpen(false);
+    setEditingCard(null);
+    setValidationErrors({}); // Clear errors on success
+    onCardUpdated();
     setLoading(false);
   };
 
@@ -303,7 +335,12 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
                     className="flex flex-col p-3 border rounded-xl bg-card shadow-sm relative pr-12 min-h-[96px] justify-center shrink-0"
                   >
                     <div>
-                      <p className="font-medium">{card.nome}</p>
+                      <p className="font-medium flex items-center gap-2">
+                        <span className="flex items-center justify-center w-5 h-5 shrink-0">
+                          <DynamicIcon name={getCardEmoji(card)} className="w-4 h-4 object-contain" />
+                        </span>
+                        <span>{card.nome}</span>
+                      </p>
                       <p className="text-sm text-muted-foreground">
                         {card.banco} (**** {card.ultimos_digitos})
                       </p>
@@ -372,9 +409,10 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
           onOpenAutoFocus={(e) => e.preventDefault()} 
           className={cn(
             isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 !pb-[8px]" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[11px]",
-            "shadow-none border-none bg-[#FAFAFA]"
+            "shadow-none border-none bg-[#F1F3F6] editar-cartao-modal"
           )}
           style={{
+            backgroundColor: "#F1F3F6",
             border: isMobile ? "2px solid #FFFFFF" : "none",
             boxShadow: "inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -8px 20px rgba(0,0,0,0.02), 0 20px 25px -5px rgba(0, 0, 0, 0.1)"
           }}
@@ -429,22 +467,40 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
                 )}
               />
             </div>
-            <div>
-              <Label className={cn("text-gray-800 font-medium mb-1.5 inline-block", isMobile ? "text-xs" : "text-sm")}>Últimos 4 Dígitos</Label>
-              <Input
-                value={ultimosDigitos}
-                onChange={(e) => {
-                  setUltimosDigitos(e.target.value);
-                  setValidationErrors(prev => ({ ...prev, ultimosDigitos: false }));
-                }}
-                maxLength={4}
-                className={cn(
-                  "rounded-xl text-gray-800 font-medium transition-all duration-200 input-3d-premium input-white",
-                  isMobile ? "h-9 text-sm" : "h-10",
-                  getBorderColor("ultimosDigitos"),
-                  getBorderClass({ isInvalid: validationErrors.ultimosDigitos, isValid: validationErrors.ultimosDigitos === false, variant: "green" })
-                )}
-              />
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className={cn("text-gray-800 font-medium mb-1.5 inline-block", isMobile ? "text-xs" : "text-sm")}>Últimos 4 Dígitos</Label>
+                <Input
+                  value={ultimosDigitos}
+                  onChange={(e) => {
+                    setUltimosDigitos(e.target.value);
+                    setValidationErrors(prev => ({ ...prev, ultimosDigitos: false }));
+                  }}
+                  maxLength={4}
+                  className={cn(
+                    "rounded-xl text-gray-800 font-medium transition-all duration-200 input-3d-premium input-white",
+                    isMobile ? "h-9 text-sm" : "h-10",
+                    getBorderColor("ultimosDigitos"),
+                    getBorderClass({ isInvalid: validationErrors.ultimosDigitos, isValid: validationErrors.ultimosDigitos === false, variant: "green" })
+                  )}
+                />
+              </div>
+              <div>
+                <Label className={cn("text-gray-800 font-medium mb-1.5 inline-block", isMobile ? "text-xs" : "text-sm")}>Ícone do Cartão</Label>
+                <button
+                  type="button"
+                  onClick={() => setShowIconPicker(true)}
+                  className={cn(
+                    "w-full rounded-xl flex items-center justify-between px-3 transition-all duration-200 input-3d-premium input-white cursor-pointer hover:bg-slate-50 text-left",
+                    isMobile ? "h-9 text-sm" : "h-10 text-base"
+                  )}
+                >
+                  <span className="flex items-center justify-center w-6 h-6 shrink-0">
+                    <DynamicIcon name={icone || "💳"} className="w-5 h-5 object-contain" />
+                  </span>
+                  <span className="text-xs text-slate-400 font-medium">Alterar</span>
+                </button>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -559,6 +615,13 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <IconPickerModal
+        open={showIconPicker}
+        onOpenChange={setShowIconPicker}
+        onSelectIcon={(icon) => setIcone(icon)}
+        showBrands={true}
+      />
     </>
   );
 };

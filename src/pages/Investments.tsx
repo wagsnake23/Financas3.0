@@ -681,12 +681,6 @@ export default function Investments() { // Alterado para export default function
 
   return (
     <div className={cn("flex flex-col min-h-[100dvh] relative global-bg investments-module", isMobile ? "pt-0" : "pt-[72px]")}>
-      <style>{`
-        .investments-module .input-3d-premium {
-          background-color: #FFFFFF !important;
-          background: #FFFFFF !important;
-        }
-      `}</style>
       {isMobile && (
           <div
               className="absolute inset-0 z-10 pointer-events-none"
@@ -808,13 +802,13 @@ export default function Investments() { // Alterado para export default function
 
             <Card
               className={cn(
-                "p-6 rounded-[18px] shadow-sm border border-[rgba(15,23,42,0.10)] card-despesas",
+                "p-6 rounded-[18px] shadow-sm border border-[rgba(15,23,42,0.10)] card-despesas novo-investimento-card",
                 isMobile && "p-4"
               )}
               style={{ backgroundColor: "#F6F8FA" }}
             >
               <h2 className={cn("text-xl text-[#0556C3] font-extrabold tracking-[0.2px] pb-[1px] m-0 leading-none text-left mb-6", isMobile && "mb-4")} style={{ fontFamily: "'Inter', sans-serif" }}>💶 Novo Investimento</h2>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} id="investment-form" className="space-y-4">
                 <div className="space-y-[6px]">
                   <Label htmlFor="investment-category" className={cn("text-[#283c5a]", isMobile && "text-xs")}>Nome do Investimento <span className="text-red-500 font-bold">*</span></Label>
                   <Select
@@ -1335,13 +1329,13 @@ export default function Investments() { // Alterado para export default function
             <div>
               <Card
                 className={cn(
-                  "p-6 lg:pb-4 rounded-[18px] shadow-sm border border-[rgba(15,23,42,0.10)] card-despesas",
+                  "p-6 lg:pb-4 rounded-[18px] shadow-sm border border-[rgba(15,23,42,0.10)] card-despesas novo-investimento-card",
                   isMobile && "border-none shadow-none bg-transparent p-4 h-auto"
                 )}
                 style={{ backgroundColor: "#F6F8FA" }}
               >
                 <h2 className={cn("text-2xl font-extrabold mb-6", isMobile && "text-xl mb-4")} style={{ color: "#0556C3" }}>💶 Novo Investimento</h2>
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} id="investment-form" className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="investment-category" className={cn(isMobile && "text-xs")}>Nome do Investimento <span className="text-red-500 font-bold">*</span></Label>
                     <Select

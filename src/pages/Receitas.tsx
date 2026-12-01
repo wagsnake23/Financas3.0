@@ -520,7 +520,7 @@ export default function Receitas() {
             }}
             className={cn(
               isMobile ? "!h-[39px] text-sm" : "h-10",
-              "w-full text-gray-800 font-medium transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] rounded-xl input-3d-premium input-white",
+              "w-full text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white",
               getBorderClass({
                 isInvalid: validationErrors.valor,
                 isValid: validationErrors.valor === false,

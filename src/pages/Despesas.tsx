@@ -373,7 +373,7 @@ export default function Despesas() {
                   <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-2xl text-[#EF4444]" style={{ fontFamily: "'Inter', sans-serif" }}>
                     Nova Despesa
                   </h1>
-                  <p className="text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80">
+                  <p className="-mt-0.5" style={{ fontSize: "12px", fontWeight: 500, color: "#475569", lineHeight: "16px" }}>
                     Registre seus gastos
                   </p>
                 </div>
@@ -404,7 +404,7 @@ export default function Despesas() {
             >
               <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden pb-0 px-0 pt-1">
                 <div className="flex flex-col gap-6 pb-6 px-0">
-                  <div className="nova-despesa-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden" style={{ background: "#FEECEF", border: "1px solid rgba(255,255,255,.85)", backgroundClip: "padding-box", boxShadow: "inset 0 1px 0 rgba(255,255,255,.95)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
+                  <div className="nova-despesa-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden" style={{ background: "#FDE4E9", border: "1px solid rgba(255,255,255,.85)", backgroundClip: "padding-box", boxShadow: "inset 0 1px 0 rgba(255,255,255,.95)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
                     {/* Iluminação branca superior direita — apenas no cabeçalho */}
                     <div aria-hidden="true" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "20%", background: "radial-gradient(circle at top right, rgba(255,255,255,.70), transparent 65%)", pointerEvents: "none", zIndex: 0, borderRadius: "18px 18px 0 0" }} />
                     {/* Tom vermelho concentrado no cabeçalho */}
@@ -435,7 +435,7 @@ export default function Despesas() {
                           <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#EF4444]" style={{ fontFamily: "'Inter', sans-serif" }}>
                             Nova Despesa
                           </h1>
-                          <p className="-mt-0.5 leading-none text-xs text-[#64748B]" style={{ fontWeight: 500 }}>
+                          <p className="-mt-0.5" style={{ fontSize: "12px", fontWeight: 500, color: "#475569", lineHeight: "16px" }}>
                             Registre seus gastos
                           </p>
                         </div>

@@ -28,6 +28,8 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { getCardEmoji } from "@/lib/cardEmojis";
+import DynamicIcon from "@/components/DynamicIcon";
 import { ptBR } from "date-fns/locale";
 import { CalendarIcon, Loader2 } from "lucide-react";
 import { AppCategory, TransactionType } from "@/types/finance";
@@ -283,7 +285,12 @@ const NewExpenseForm: React.FC<NewExpenseFormProps> = ({
                         paymentType === "debit_card"
                         ? cartoes.map((cartao) => (
                           <SelectItem key={cartao.id} value={cartao.id}>
-                            {cartao.nome} ({cartao.ultimos_digitos})
+                            <span className="flex items-center gap-2">
+                              <span className="shrink-0 flex items-center justify-center w-5 h-5">
+                                <DynamicIcon name={getCardEmoji(cartao)} className="w-4 h-4 object-contain" />
+                              </span>
+                              <span>{cartao.nome} ({cartao.ultimos_digitos})</span>
+                            </span>
                           </SelectItem>
                         ))
                         : bancos.map((banco) => (

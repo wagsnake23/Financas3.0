@@ -8,6 +8,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import DynamicIcon from "./DynamicIcon";
+import { getCardEmoji } from "@/lib/cardEmojis";
 import { cn, formatCurrency } from "@/lib/utils";
 import { Tables } from "@/integrations/supabase/types";
 import { format, startOfMonth, addMonths, subMonths } from "date-fns";
@@ -67,6 +68,11 @@ export const MobileCreditCardExpenses: React.FC<
     }
     return defaultCardId;
   }, [userSelectedCardId, defaultCardId, cartoes]);
+
+  const selectedCard = useMemo(() => {
+    if (!cartoes || selectedCardId === UNSELECTED_VALUE) return null;
+    return cartoes.find((c) => c.id === selectedCardId) || null;
+  }, [cartoes, selectedCardId]);
 
   // AUDITORIA TEMPORÁRIA
   if (process.env.NODE_ENV === 'development') {
@@ -349,15 +355,30 @@ export const MobileCreditCardExpenses: React.FC<
                 }}
               >
                 <div className="flex items-center gap-2 min-w-0 truncate">
-                  <span className="shrink-0 leading-none" style={{ fontSize: "16px" }}>💳</span>
-                  <SelectValue placeholder="Cartão" />
+                  <SelectValue placeholder="Cartão">
+                    {selectedCard ? (
+                      <span className="flex items-center gap-2 truncate">
+                        <span className="shrink-0 flex items-center justify-center w-4 h-4">
+                          <DynamicIcon name={getCardEmoji(selectedCard)} className="w-4 h-4 object-contain text-[16px] leading-none" />
+                        </span>
+                        <span className="truncate">{selectedCard.nome} {selectedCard.ultimos_digitos}</span>
+                      </span>
+                    ) : (
+                      "Cartão"
+                    )}
+                  </SelectValue>
                 </div>
                 <span className="text-[#1F2937] font-bold text-[14px] ml-2 shrink-0 leading-none select-none">▼</span>
               </SelectTrigger>
               <SelectContent className="rounded-xl">
                 {cartoes.map((card) => (
-                  <SelectItem key={card.id} value={card.id} className="text-sm">
-                    {card.nome} {card.ultimos_digitos}
+                  <SelectItem key={card.id} value={card.id} textValue={`${card.nome} ${card.ultimos_digitos}`} className="text-sm">
+                    <span className="flex items-center gap-2">
+                      <span className="shrink-0 flex items-center justify-center w-4 h-4">
+                        <DynamicIcon name={getCardEmoji(card)} className="w-4 h-4 object-contain text-[16px] leading-none" />
+                      </span>
+                      <span>{card.nome} {card.ultimos_digitos}</span>
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>

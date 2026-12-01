@@ -137,6 +137,7 @@ export const TransactionEditForm: React.FC<TransactionEditFormProps> = ({
   return (
     <>
       <form
+        id="edit-transaction-form"
         onSubmit={handleSubmit}
         className={cn(
           "flex flex-col",

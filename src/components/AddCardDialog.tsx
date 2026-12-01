@@ -17,6 +17,8 @@ import { Plus } from "lucide-react";
 import { Card } from "@/components/ui/card"; // Importar Card
 import { useIsMobile } from "@/hooks/use-mobile"; // Importar useIsMobile
 import { cn, getBorderClass } from "@/lib/utils"; // Importar cn e getBorderClass
+import { IconPickerModal } from "./IconPickerModal";
+import { setStoredCardEmoji } from "@/lib/cardEmojis";
 
 interface AddCardDialogProps {
   user: User | null;
@@ -35,12 +37,14 @@ export const AddCardDialog: React.FC<AddCardDialogProps> = ({ user, onCardAdded,
   const [newCardUltimosDigitos, setNewCardUltimosDigitos] = useState("");
   const [newCardDiaFechamento, setNewCardDiaFechamento] = useState("");
   const [newCardDiaVencimento, setNewCardDiaVencimento] = useState("");
+  const [newCardIcone, setNewCardIcone] = useState("💳");
+  const [showIconPicker, setShowIconPicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const isMobile = useIsMobile(); // Usar o hook
   const [validationErrors, setValidationErrors] = useState<Record<string, boolean>>({}); // NOVO ESTADO
 
   const getBorderColor = (errorKey: string) => {
-    return validationErrors[errorKey] ? "!border-destructive border" : "!border-slate-400/60 border";
+    return validationErrors[errorKey] ? "border-destructive" : "";
   };
 
   const handleAddNewCartao = async () => {
@@ -65,33 +69,68 @@ export const AddCardDialog: React.FC<AddCardDialogProps> = ({ user, onCardAdded,
     }
 
     setLoading(true);
-    const { error } = await supabase.from("cartoes").insert({
+    let insertedCardId: string | null = null;
+
+    // Tentar inserir com o campo icone
+    const { data, error } = await supabase.from("cartoes").insert({
       user_id: user.id,
       nome: newCardNome,
       banco: newCardBanco,
       ultimos_digitos: newCardUltimosDigitos,
       dia_fechamento: parseInt(newCardDiaFechamento),
       dia_vencimento: parseInt(newCardDiaVencimento),
-    });
+      icone: newCardIcone || "💳",
+    }).select().single();
 
     if (error) {
-      toast.error("Erro ao adicionar cartão", { description: error.message, duration: toastDuration, style: toastErrorStyle });
-      console.error(error);
-    } else {
-      toast.success("Cartão adicionado!", {
-        style: toastSuccessStyle,
-        duration: toastDuration
-      });
-      // Reset form fields
-      setNewCardNome("");
-      setNewCardBanco("");
-      setNewCardUltimosDigitos("");
-      setNewCardDiaFechamento("");
-      setNewCardDiaVencimento("");
-      setDialogAddCartaoOpen(false);
-      setValidationErrors({}); // Clear errors on success
-      onCardAdded(); // Notify parent to reload cards
+      if (error.code === '42703' || error.message?.includes('icone')) {
+        // Fallback resiliente caso a migration ainda não tenha sido aplicada no banco remoto
+        const fallbackRes = await supabase.from("cartoes").insert({
+          user_id: user.id,
+          nome: newCardNome,
+          banco: newCardBanco,
+          ultimos_digitos: newCardUltimosDigitos,
+          dia_fechamento: parseInt(newCardDiaFechamento),
+          dia_vencimento: parseInt(newCardDiaVencimento),
+        }).select().single();
+
+        if (fallbackRes.error) {
+          toast.error("Erro ao adicionar cartão", { description: fallbackRes.error.message, duration: toastDuration, style: toastErrorStyle });
+          console.error(fallbackRes.error);
+          setLoading(false);
+          return;
+        }
+        if (fallbackRes.data?.id) {
+          insertedCardId = fallbackRes.data.id;
+        }
+      } else {
+        toast.error("Erro ao adicionar cartão", { description: error.message, duration: toastDuration, style: toastErrorStyle });
+        console.error(error);
+        setLoading(false);
+        return;
+      }
+    } else if (data?.id) {
+      insertedCardId = data.id;
     }
+
+    if (insertedCardId) {
+      setStoredCardEmoji(insertedCardId, newCardIcone || "💳");
+    }
+
+    toast.success("Cartão adicionado!", {
+      style: toastSuccessStyle,
+      duration: toastDuration
+    });
+    // Reset form fields
+    setNewCardNome("");
+    setNewCardBanco("");
+    setNewCardUltimosDigitos("");
+    setNewCardDiaFechamento("");
+    setNewCardDiaVencimento("");
+    setNewCardIcone("💳");
+    setDialogAddCartaoOpen(false);
+    setValidationErrors({}); // Clear errors on success
+    onCardAdded(); // Notify parent to reload cards
     setLoading(false);
   };
 
@@ -120,9 +159,10 @@ export const AddCardDialog: React.FC<AddCardDialogProps> = ({ user, onCardAdded,
       <Dialog open={dialogAddCartaoOpen} onOpenChange={setDialogAddCartaoOpen}>
       <DialogContent className={cn(
         isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 !pb-[8px]" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[11px]",
-        "shadow-none border-none bg-[#FAFAFA]"
+        "shadow-none border-none bg-[#F1F3F6] novo-cartao-modal"
       )}
       style={{
+        backgroundColor: "#F1F3F6",
         border: isMobile ? "2px solid #FFFFFF" : "none",
         boxShadow: "inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -8px 20px rgba(0,0,0,0.02), 0 20px 25px -5px rgba(0, 0, 0, 0.1)"
       }}>
@@ -178,23 +218,40 @@ export const AddCardDialog: React.FC<AddCardDialogProps> = ({ user, onCardAdded,
               
             />
           </div>
-          <div>
-            <Label className={cn("text-gray-800 font-medium mb-1.5 inline-block", isMobile ? "text-xs" : "text-sm")}>Últimos 4 Dígitos</Label>
-            <Input
-              value={newCardUltimosDigitos}
-              onChange={(e) => {
-                setNewCardUltimosDigitos(e.target.value);
-                setValidationErrors(prev => ({ ...prev, newCardUltimosDigitos: false }));
-              }}
-              maxLength={4}
-              className={cn(
-                "rounded-xl text-gray-800 font-medium transition-all duration-200 input-3d-premium input-white",
-                isMobile ? "h-9 text-sm" : "h-10",
-                getBorderColor("newCardUltimosDigitos"),
-                getBorderClass({ isInvalid: validationErrors.newCardUltimosDigitos, isValid: validationErrors.newCardUltimosDigitos === false, variant: "green" })
-              )}
-              
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label className={cn("text-gray-800 font-medium mb-1.5 inline-block", isMobile ? "text-xs" : "text-sm")}>Últimos 4 Dígitos</Label>
+              <Input
+                value={newCardUltimosDigitos}
+                onChange={(e) => {
+                  setNewCardUltimosDigitos(e.target.value);
+                  setValidationErrors(prev => ({ ...prev, newCardUltimosDigitos: false }));
+                }}
+                maxLength={4}
+                className={cn(
+                  "rounded-xl text-gray-800 font-medium transition-all duration-200 input-3d-premium input-white",
+                  isMobile ? "h-9 text-sm" : "h-10",
+                  getBorderColor("newCardUltimosDigitos"),
+                  getBorderClass({ isInvalid: validationErrors.newCardUltimosDigitos, isValid: validationErrors.newCardUltimosDigitos === false, variant: "green" })
+                )}
+              />
+            </div>
+            <div>
+              <Label className={cn("text-gray-800 font-medium mb-1.5 inline-block", isMobile ? "text-xs" : "text-sm")}>Ícone do Cartão</Label>
+              <button
+                type="button"
+                onClick={() => setShowIconPicker(true)}
+                className={cn(
+                  "w-full rounded-xl flex items-center justify-between px-3 transition-all duration-200 input-3d-premium input-white cursor-pointer hover:bg-slate-50 text-left",
+                  isMobile ? "h-9 text-sm" : "h-10 text-base"
+                )}
+              >
+                <span className="flex items-center justify-center w-6 h-6 shrink-0">
+                  <DynamicIcon name={newCardIcone || "💳"} className="w-5 h-5 object-contain" />
+                </span>
+                <span className="text-xs text-slate-400 font-medium">Alterar</span>
+              </button>
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -257,6 +314,13 @@ export const AddCardDialog: React.FC<AddCardDialogProps> = ({ user, onCardAdded,
         </div>
       </DialogContent>
       </Dialog>
+
+      <IconPickerModal
+        open={showIconPicker}
+        onOpenChange={setShowIconPicker}
+        onSelectIcon={(icon) => setNewCardIcone(icon)}
+        showBrands={true}
+      />
     </>
   );
 };

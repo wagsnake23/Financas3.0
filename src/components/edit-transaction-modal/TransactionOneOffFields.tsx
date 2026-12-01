@@ -18,6 +18,7 @@ import { StatusToggleButton } from "@/components/StatusToggleButton";
 import { AddCardDialog } from "@/components/AddCardDialog"; // NOVO: Importar AddCardDialog
 import { ManageCardsDialog } from "@/components/ManageCardsDialog"; // NOVO: Importar ManageCardsDialog
 import { User } from "@supabase/supabase-js"; // NOVO: Importar User
+import { getCardEmoji } from "@/lib/cardEmojis";
 // Removido: import { zonedTimeToUtc } from 'date-fns-tz'; // Removido importação direta
 
 type ReceitaStatus = Database['public']['Enums']['receita_status'];
@@ -207,7 +208,12 @@ export const TransactionOneOffFields: React.FC<TransactionOneOffFieldsProps> = (
                 <SelectItem value={UNSELECTED_VALUE} disabled className={cn(isMobile && "text-sm")}>Selecione o cartão</SelectItem>
                 {cartoes.map((card) => (
                   <SelectItem key={card.id} value={card.id} className={cn(isMobile && "text-sm")}>
-                    {card.nome} - {card.banco} (****{card.ultimos_digitos})
+                    <span className="flex items-center gap-2">
+                      <span className="shrink-0 flex items-center justify-center w-5 h-5">
+                        <DynamicIcon name={getCardEmoji(card)} className="w-4 h-4 object-contain" />
+                      </span>
+                      <span>{card.nome} - {card.banco} (****{card.ultimos_digitos})</span>
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -303,7 +309,7 @@ export const TransactionOneOffFields: React.FC<TransactionOneOffFieldsProps> = (
                 }
                 readOnly
                 disabled
-                className={cn("input-3d-premium opacity-70 !bg-[#FFFFFF] !border !border-[#D1DCE8] !text-[#263449]")}
+                className={cn("input-3d-premium opacity-70 !bg-[#FFFFFF] !text-[#263449]")}
               />
             </div>
           )}
