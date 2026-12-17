@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Plus, CreditCard, QrCode, Banknote } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -196,13 +198,22 @@ export const PaymentDetails: React.FC<PaymentDetailsProps> = ({
             </SelectTrigger>
             <SelectContent className="rounded-xl">
               <SelectItem value="cartao" className={cn(isMobile && "text-sm")}>
-                <span className="flex items-center gap-2"><span className="emoji">💳</span> Cartão</span>
+                <span className="flex items-center gap-2 text-slate-800">
+                  {isMobile ? <CreditCard className="h-4 w-4 text-[#E6535B]" strokeWidth={2} /> : <span className="emoji">💳</span>}
+                  Cartão
+                </span>
               </SelectItem>
               <SelectItem value="pix" className={cn(isMobile && "text-sm")}>
-                <span className="flex items-center gap-2"><span className="emoji">🪙</span> Pix</span>
+                <span className="flex items-center gap-2 text-slate-800">
+                  {isMobile ? <QrCode className="h-4 w-4 text-[#E6535B]" strokeWidth={2} /> : <span className="emoji">🪙</span>}
+                  Pix
+                </span>
               </SelectItem>
               <SelectItem value="dinheiro" className={cn(isMobile && "text-sm")}>
-                <span className="flex items-center gap-2"><span className="emoji">💰</span> Dinheiro</span>
+                <span className="flex items-center gap-2 text-slate-800">
+                  {isMobile ? <Banknote className="h-4 w-4 text-[#E6535B]" strokeWidth={2} /> : <span className="emoji">💰</span>}
+                  Dinheiro
+                </span>
               </SelectItem>
             </SelectContent>
           </Select>
@@ -268,11 +279,31 @@ export const PaymentDetails: React.FC<PaymentDetailsProps> = ({
                   ))}
               </SelectContent>
             </Select>
-            <AddCardDialog user={user} onCardAdded={loadCartoes} />
+            <AddCardDialog
+              user={user}
+              onCardAdded={loadCartoes}
+              customTrigger={isMobile ? (
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  className="btn-3d p-0 flex items-center justify-center rounded-xl shadow-none border-none transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent !h-[39px] w-[34px] text-sm"
+                  style={{
+                    "--cor-topo": "#F0646B",
+                    "--cor-base": "#D9434D",
+                    boxShadow: "0 2px 6px rgba(217, 67, 77, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                    opacity: 1,
+                  } as any}
+                >
+                  <Plus className="h-[18px] w-[18px] !text-white" strokeWidth={3.5} style={{ color: "#ffffff" }} />
+                </Button>
+              ) : undefined}
+            />
             <ManageCardsDialog
               cards={cartoes}
               onCardUpdated={loadCartoes}
               onCardDeleted={loadCartoes}
+              expenseTheme={isMobile}
             />
           </div>
         </div>

@@ -404,17 +404,44 @@ export default function Despesas() {
             >
               <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden pb-0 px-0 pt-1">
                 <div className="flex flex-col gap-6 pb-6 px-0">
-                  <div className="nova-despesa-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden" style={{ background: "#FDE4E9", border: "1px solid rgba(255,255,255,.85)", backgroundClip: "padding-box", boxShadow: "inset 0 1px 0 rgba(255,255,255,.95)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
-                    {/* Iluminação branca superior direita — apenas no cabeçalho */}
-                    <div aria-hidden="true" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "20%", background: "radial-gradient(circle at top right, rgba(255,255,255,.70), transparent 65%)", pointerEvents: "none", zIndex: 0, borderRadius: "18px 18px 0 0" }} />
-                    {/* Tom vermelho concentrado no cabeçalho */}
-                    <div aria-hidden="true" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "20%", background: "radial-gradient(circle at top right, rgba(239,68,68,.07), transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
-                    {/* Curva orgânica restrita ao cabeçalho */}
-                    <div aria-hidden="true" className="absolute left-0 right-0 pointer-events-none overflow-hidden" style={{ top: 0, height: "20%", zIndex: 0 }}>
-                      <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 60">
-                        <path d="M 0,0 C 100,38 280,42 400,10 L 400,0 Z" fill="rgba(255,255,255,0.50)" />
+                  <div
+                    className="nova-despesa-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden"
+                    style={{
+                      background: "linear-gradient(180deg, #FFF8F8 0%, #FFF0F1 48%, #FCE5E8 100%)",
+                      border: "1px solid rgba(232, 201, 205, 0.78)",
+                      backgroundClip: "padding-box",
+                      boxShadow: "0 6px 20px rgba(217, 67, 77, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                      backdropFilter: "blur(14px)",
+                      WebkitBackdropFilter: "blur(14px)",
+                    }}
+                  >
+                    {/* Curvas decorativas translúcidas muito discretas — identidade rosa/vermelha despesas */}
+                    <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]" style={{ zIndex: 0 }}>
+                      <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 520">
+                        <defs>
+                          <linearGradient id="wave-grad-despesas-top" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#FCE5E8" stopOpacity="0.55" />
+                            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.10" />
+                          </linearGradient>
+                          <linearGradient id="wave-grad-despesas-bottom" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+                            <stop offset="100%" stopColor="#F9D8DD" stopOpacity="0.30" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M 0,0 L 210,0 C 155,58 95,88 0,104 Z" fill="url(#wave-grad-despesas-top)" />
+                        <path d="M 0,98 C 92,82 152,52 204,0" fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.2" />
+                        <path d="M 0,520 Q 120,380 235,415 T 400,335 L 400,520 Z" fill="url(#wave-grad-despesas-bottom)" />
+                        <path d="M 0,472 Q 128,372 238,410 T 400,335" fill="none" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.1" />
                       </svg>
                     </div>
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 pointer-events-none rounded-[18px]"
+                      style={{
+                        zIndex: 0,
+                        background: "radial-gradient(circle at 85% 6%, rgba(255, 255, 255, 0.72) 0%, transparent 48%)",
+                      }}
+                    />
 
                     <div style={{ position: "relative", zIndex: 1 }}>
                     <div className="flex justify-between items-start mb-3">
@@ -422,7 +449,10 @@ export default function Despesas() {
                         <Button
                           variant="ghost"
                           className="w-9 h-9 p-0 flex items-center justify-center cursor-pointer rounded-xl border-none shadow-none transition-all hover:scale-105 active:scale-90 shrink-0 mt-0"
-                          style={{ background: "linear-gradient(135deg, #f87171, #ef4444)", filter: "saturate(0.95)", boxShadow: "0 2px 4px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,.2)" }}
+                          style={{
+                            background: "linear-gradient(180deg, #F0646B 0%, #E6535B 55%, #D9434D 100%)",
+                            boxShadow: "0 2px 6px rgba(217, 67, 77, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                          }}
                           onClick={() => navigate("/lancamentos?type=expense")}
                         >
                           <DynamicIcon
@@ -432,10 +462,10 @@ export default function Despesas() {
                           />
                         </Button>
                         <div className="flex flex-col -translate-y-[4px]">
-                          <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#EF4444]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#D9434D]" style={{ fontFamily: "'Inter', sans-serif" }}>
                             Nova Despesa
                           </h1>
-                          <p className="-mt-0.5" style={{ fontSize: "12px", fontWeight: 500, color: "#475569", lineHeight: "16px" }}>
+                          <p className="-mt-0.5" style={{ fontSize: "12px", fontWeight: 500, color: "#64748B", lineHeight: "16px" }}>
                             Registre seus gastos
                           </p>
                         </div>
@@ -444,12 +474,16 @@ export default function Despesas() {
                       <Button
                         variant="ghost"
                         onClick={handleOpenScanner}
-                        className="w-10 h-10 p-0 flex items-center justify-center cursor-pointer border-none transition-all active:scale-90 rounded-[14px]"
-                        style={{ background: "rgba(255,245,248,0.6)", border: "1.5px solid rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", boxShadow: "0 4px 14px rgba(239,68,68,0.06), inset 0 1px 2px rgba(255,255,255,0.8)" }}
+                        className="w-10 h-10 p-0 flex items-center justify-center cursor-pointer transition-all active:scale-90 rounded-[14px] hover:bg-white"
+                        style={{
+                          background: "#FFFFFF",
+                          border: "1px solid #E8C9CD",
+                          boxShadow: "0 2px 8px rgba(217, 67, 77, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                        }}
                         aria-label="Importar Nota Fiscal"
                       >
                         <Camera 
-                          className="w-[22px] h-[22px] text-[#334155]" 
+                          className="w-[21px] h-[21px] text-[#E6535B]" 
                           strokeWidth={2} 
                         />
                       </Button>
@@ -487,7 +521,11 @@ export default function Despesas() {
             <div className="space-y-6 flex flex-col">
               <Card
                 className="nova-despesa-card p-6 lg:pt-6 lg:px-6 lg:pb-[15px] rounded-[24px] shadow-sm card-despesas relative overflow-hidden"
-                style={{ backgroundColor: "#FFFFFF" }}
+                style={{
+                  background: "linear-gradient(180deg, #FFFAFA 0%, #FFF6F6 50%, #FFF0F2 100%)",
+                  border: "1px solid rgba(235, 217, 220, 0.85)",
+                  boxShadow: "0 4px 16px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                }}
               >
                 {formContent}
               </Card>

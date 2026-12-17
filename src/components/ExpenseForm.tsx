@@ -660,7 +660,12 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
               "btn-3d p-0 flex items-center justify-center rounded-xl shadow-none border-none transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent",
               isMobile ? "!h-[39px] w-[34px] text-sm" : "h-10 w-9 text-base"
             )}
-            style={{ "--cor-topo": "#F87171", "--cor-base": "#EF4444", boxShadow: "0 2px 6px rgba(239,68,68,.12), inset 0 1px 0 rgba(255,255,255,.35)", opacity: 1 } as any}
+            style={isMobile ? {
+              "--cor-topo": "#F0646B",
+              "--cor-base": "#D9434D",
+              boxShadow: "0 2px 6px rgba(217, 67, 77, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+              opacity: 1,
+            } as any : { "--cor-topo": "#F87171", "--cor-base": "#EF4444", boxShadow: "0 2px 6px rgba(239,68,68,.12), inset 0 1px 0 rgba(255,255,255,.35)", opacity: 1 } as any}
           >
             <Plus className="h-[18px] w-[18px] !text-white" strokeWidth={3.5} style={{ color: "#ffffff" }} />
           </Button>
@@ -775,7 +780,12 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
             isMobile ? "h-11 text-lg" : "h-12 text-lg",
             isExpired && "opacity-80"
           )}
-          style={{ "--cor-topo": "#EE5D5D", "--cor-base": "#E54D4D", fontFamily: "'Inter', sans-serif" } as any}
+          style={isMobile ? {
+            "--cor-topo": "#F0646B",
+            "--cor-base": "#D9434D",
+            fontFamily: "'Inter', sans-serif",
+            boxShadow: "0 4px 10px rgba(217, 67, 77, 0.22), 0 1px 2px rgba(168, 42, 52, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(140, 32, 42, 0.26)",
+          } as any : { "--cor-topo": "#EE5D5D", "--cor-base": "#E54D4D", fontFamily: "'Inter', sans-serif" } as any}
           disabled={!isExpired && loading}
         >
           <Save className="h-5 w-5" strokeWidth={2.5} />

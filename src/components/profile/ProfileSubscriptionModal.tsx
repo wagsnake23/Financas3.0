@@ -511,8 +511,8 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
             </span>
             <div className="flex items-center gap-1">
               <img src="/icons/logo.png" alt="Logo" className="w-3.5 h-3.5 object-contain opacity-90" />
-              <span className="font-extrabold text-[12.5px] tracking-tight text-[#1E3A8B]" style={{ fontFamily: "'Inter', sans-serif" }}>
-                Minhas Finança<span className="text-[#22c55e] font-medium drop-shadow-sm">$</span>
+              <span className="font-extrabold text-[12.5px] tracking-tight text-[#1675CC]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <span className="app-brand-title">Minhas Finança</span><span className="app-brand-dollar font-medium">$</span>
               </span>
             </div>
           </div>

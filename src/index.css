@@ -51,8 +51,8 @@ All colors MUST be HSL.
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    --app-title: 215 96% 32%;
-    /* Cor para o tÃƒÂ­tulo 'Minhas FinanÃƒÂ§as' - #04469E */
+    --app-title: 209 92% 43%;
+    /* Cor para o título 'Minhas Finanças' - #096AD4 */
 
     --border: 215 20% 88%;
     --input: 215 20% 88%;
@@ -156,8 +156,8 @@ All colors MUST be HSL.
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
 
-    --app-title: 215 96% 32%;
-    /* Cor para o tÃƒÂ­tulo 'Minhas FinanÃƒÂ§as' - #04469E em dark mode */
+    --app-title: 209 92% 43%;
+    /* Cor para o título 'Minhas Finanças' - #096AD4 em dark mode */
 
     --soft-yellow: 45 60% 20%;
     /* Darker soft yellow for dark mode */
@@ -575,6 +575,36 @@ body {
   /* luz interna suave */
 }
 
+/* Efeito 3D Inset para botões Avulsa/Recorrente não selecionados */
+.toggle-btn-inset {
+  background: #F8FAFC !important;
+  border: 1px solid #D1D5DB !important;
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 1px rgba(15, 23, 42, 0.06),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.75) !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease !important;
+}
+
+.toggle-btn-inset:hover {
+  background: #F4F7FA !important;
+  border-color: #C4CCD6 !important;
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.10),
+    inset 0 1px 1px rgba(15, 23, 42, 0.07),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+.toggle-btn-inset-green:hover {
+  border-color: #8AD1B0 !important;
+}
+
+.toggle-btn-inset-red:hover {
+  border-color: #E2B4BB !important;
+}
+
 /* Title icon badge variant — no external shadow, no dark bottom relief */
 .btn-3d-icon {
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
@@ -640,11 +670,91 @@ body {
   padding-bottom: 0 !important;
 }
 
-.auth-page-container .input-3d-premium:not(textarea) {
-  font-size: 16px !important;
+.auth-page-container {
+  --auth-primary: #1675CC;
+  --primary: 208.7 80.5% 44.3%;
+  --ring: 208.7 80.5% 44.3%;
+}
+
+.auth-brand-title {
+  background: linear-gradient(180deg, #188CF2 0%, #096AD4 54%, #024DA8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 56, 128, 0.24))
+    drop-shadow(0 2px 3px rgba(6, 98, 201, 0.12))
+    drop-shadow(0 0 5px rgba(6, 98, 201, 0.08));
+}
+
+.app-brand-title {
+  background: linear-gradient(180deg, #0B6CD6 0%, #065EC2 55%, #0352B0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 56, 128, 0.24))
+    drop-shadow(0 2px 3px rgba(6, 98, 201, 0.12))
+    drop-shadow(0 0 5px rgba(6, 98, 201, 0.08));
+}
+
+.app-brand-dollar {
+  color: #22B573;
+  text-shadow: 0 0 10px rgba(34, 181, 115, 0.28);
+}
+
+.auth-primary-btn {
+  background-color: #046BD8;
+  background-image: linear-gradient(180deg, #148AF2 0%, #046BD8 54%, #004EB0 100%);
+  box-shadow:
+    0 3px 7px rgba(0, 78, 176, 0.14),
+    0 1px 2px rgba(0, 52, 122, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 42, 102, 0.34);
+  transition: background-image 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+}
+
+.auth-primary-btn:hover:not(:disabled) {
+  background-color: #0260C4;
+  background-image: linear-gradient(180deg, #0D7DE3 0%, #0260C4 54%, #00449B 100%);
+  box-shadow:
+    0 4px 9px rgba(0, 78, 176, 0.17),
+    0 1px 3px rgba(0, 52, 122, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(0, 42, 102, 0.36);
+}
+
+.auth-primary-btn:active:not(:disabled) {
+  background-color: #004296;
+  background-image: linear-gradient(180deg, #035AB8 0%, #004296 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 78, 176, 0.13),
+    inset 0 2px 4px rgba(0, 38, 92, 0.28);
 }
 
 @media (max-width: 767px) {
+  html:has(.auth-page-container) {
+    background-color: #D8ECFF !important;
+  }
+
+  body:has(.auth-page-container) {
+    background-color: #DCEEFF !important;
+  }
+
+  .auth-page-container {
+    background-color: #EAF4FF !important;
+    background-image:
+      radial-gradient(ellipse 85% 42% at 50% 42%, rgba(255, 255, 255, 0.78) 0%, rgba(245, 250, 255, 0.35) 55%, transparent 80%),
+      radial-gradient(circle at 8% 0%, rgba(182, 219, 255, 0.55) 0%, transparent 48%),
+      radial-gradient(circle at 92% 4%, rgba(198, 228, 255, 0.38) 0%, transparent 44%),
+      radial-gradient(ellipse 90% 34% at 50% 100%, rgba(184, 220, 255, 0.52) 0%, transparent 72%),
+      linear-gradient(180deg, #EAF4FF 0%, #F5FAFF 45%, #EAF4FF 78%, #DCEEFF 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+  }
+
   .input-3d-premium:not(textarea) {
     height: 39px !important;
     min-height: 39px !important;
@@ -669,18 +779,12 @@ body {
     min-height: 42px !important;
     max-height: 42px !important;
   }
-  .auth-page-container .input-3d-premium:not(textarea) {
-    height: 45px !important;
-    min-height: 45px !important;
-    max-height: 45px !important;
-    border-radius: 14px !important;
-  }
   .auth-page-container button[type="submit"] {
     height: 45px !important;
     min-height: 45px !important;
     max-height: 45px !important;
     border-radius: 14px !important;
-    font-size: 22px !important;
+    font-size: 21px !important;
   }
 }
 
@@ -910,7 +1014,8 @@ body {
   #expense-form input::placeholder,
   #expense-form textarea::placeholder,
   #income-form input::placeholder,
-  #income-form textarea::placeholder {
+  #income-form textarea::placeholder,
+  .auth-page-container input.input-3d-premium::placeholder {
     color: #94A3B8 !important; /* Slate-400 placeholder */
     font-weight: 400 !important;
   }
@@ -937,7 +1042,8 @@ body {
   .metas-module textarea,
   .metas-module [role="combobox"],
   .metas-module [aria-haspopup="dialog"],
-  .metas-module button.input-3d-premium {
+  .metas-module button.input-3d-premium,
+  .auth-page-container input.input-3d-premium {
     font-size: 1rem !important; /* text-base */
     font-weight: 700 !important; /* bold */
 }
@@ -1138,38 +1244,73 @@ body {
 /* Ajuste de altura (+2px) para os botões de ação (Ver Gastos/Receitas e Nova Despesa/Receita) 
    na Home Mobile, sem afetar desktop nem os botões quadrados de ícone */
 @media (max-width: 767px) {
+  html:has(.home-mobile-page) {
+    background-color: #FAFAFA !important;
+  }
 
-  /* Refinamento visual Home Mobile: intensidade temática (+5% a +8%) sem afetar desktop */
-  .home-mobile-card.card-saldo {
+  body:has(.home-mobile-page) {
+    background-color: #F3F7FC !important;
+  }
+
+  .home-mobile-page {
+    background-color: #FAFAFA !important;
+    background-image: linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 112px, #F8FAFD 240px, #F6F9FD 62%, #F3F7FC 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+  }
+
+  /* Refinamento visual Home Mobile — Soft Premium Fintech Gradients */
+  .home-mobile-card.card-saldo::before,
+  .home-mobile-card.card-despesas::before,
+  .home-mobile-card.card-receitas::before,
+  .home-mobile-card.card-cartoes::before {
     background:
-      radial-gradient(circle at 82% 16%, rgba(145, 198, 255, 0.42) 0%, transparent 55%),
-      linear-gradient(105deg, #ADCFF7 0%, #C5E0FB 42%, #DFEEFE 76%, #F0F7FF 100%) !important;
+      radial-gradient(circle at 16% 0%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 32%, transparent 62%),
+      radial-gradient(circle at 86% 8%, rgba(255, 255, 255, 0.22) 0%, transparent 40%) !important;
+  }
+
+  .home-mobile-card.card-saldo {
+    background: linear-gradient(135deg, #D8EAFF 0%, #CCE2FF 50%, #BFD9FC 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow:
+      0 8px 22px -4px rgba(40, 126, 209, 0.12),
+      0 2px 6px -1px rgba(40, 126, 209, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
   .home-mobile-card.card-despesas {
-    background:
-      radial-gradient(circle at 82% 16%, rgba(252, 162, 175, 0.36) 0%, transparent 55%),
-      linear-gradient(105deg, #F6AEB8 0%, #FAC7CE 42%, #FDE0E5 76%, #FFF8F9 100%) !important;
+    background: linear-gradient(135deg, #FFE1E4 0%, #FCD4D9 50%, #F8C7CE 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow:
+      0 8px 22px -4px rgba(217, 67, 77, 0.12),
+      0 2px 6px -1px rgba(217, 67, 77, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
   .home-mobile-card.card-receitas {
-    background:
-      radial-gradient(circle at 82% 16%, rgba(134, 232, 170, 0.38) 0%, transparent 55%),
-      linear-gradient(105deg, #A4E6C2 0%, #C0EED3 42%, #DCF5E7 76%, #F7FDF9 100%) !important;
+    background: linear-gradient(135deg, #D4F4E2 0%, #C8EED9 50%, #BAE8CF 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow:
+      0 8px 22px -4px rgba(21, 155, 98, 0.12),
+      0 2px 6px -1px rgba(21, 155, 98, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
   .home-mobile-card.card-cartoes {
-    background:
-      radial-gradient(circle at 82% 16%, rgba(190, 136, 252, 0.36) 0%, transparent 55%),
-      linear-gradient(105deg, #C2A8F2 0%, #D4C1F7 42%, #E8DCFC 76%, #F4EEFE 100%) !important;
+    background: linear-gradient(135deg, #E8DCFF 0%, #DFD0FC 50%, #D5C3F9 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow:
+      0 8px 22px -4px rgba(128, 84, 200, 0.12),
+      0 2px 6px -1px rgba(128, 84, 200, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
-  /* Efeito sutil de alto-relevo nos títulos e valores financeiros dos 4 minicards mobile */
+  /* Títulos nítidos dos 4 minicards mobile (sem halo colorido ou contorno branco) */
   .home-mobile-card.card-saldo h2,
   .home-mobile-card.card-despesas h2,
   .home-mobile-card.card-receitas h2,
   .home-mobile-card.card-cartoes h2 {
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78), 0 1.5px 2px rgba(15, 23, 42, 0.08);
+    text-shadow: 0 1px 0 rgba(15, 23, 42, 0.07) !important;
   }
 
   .home-mobile-card.card-saldo p.leading-none,
@@ -1316,7 +1457,8 @@ body {
 .novo-investimento-card .input-3d-premium,
 .edit-lancamento-modal .input-3d-premium,
 .editar-lancamento-modal .input-3d-premium,
-#edit-transaction-form .input-3d-premium {
+#edit-transaction-form .input-3d-premium,
+.auth-page-container .input-3d-premium {
   background: #FFFFFF !important;
   color: #1e293b !important;
   border: 1px solid #D5DEE9 !important;
@@ -1325,10 +1467,7 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
 }
 
-.nova-despesa-card #expense-form .input-3d-premium:hover:not(:disabled),
 #expense-form .input-3d-premium:hover:not(:disabled),
-.nova-receita-card #income-form .input-3d-premium:hover:not(:disabled),
-#income-form .input-3d-premium:hover:not(:disabled),
 .novo-investimento-card #investment-form .input-3d-premium:hover:not(:disabled),
 #investment-form .input-3d-premium:hover:not(:disabled),
 .novo-investimento-card .input-3d-premium:hover:not(:disabled),
@@ -1368,10 +1507,70 @@ body {
 .editar-lancamento-modal .input-3d-premium[data-state="open"],
 #edit-transaction-form .input-3d-premium:focus,
 #edit-transaction-form .input-3d-premium:focus-within,
-#edit-transaction-form .input-3d-premium[data-state="open"] {
+#edit-transaction-form .input-3d-premium[data-state="open"],
+.auth-page-container .input-3d-premium:focus,
+.auth-page-container .input-3d-premium:focus-within,
+.auth-page-container .input-3d-premium[data-state="open"] {
   border-color: #AFC0E8 !important;
   border-top-color: #94A3B8 !important;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(175, 192, 232, 0.25) !important;
+  outline: none !important;
+}
+
+/* Bordas padronizadas dos campos INPUT nas telas de autenticação */
+.auth-page-container .input-3d-premium {
+  border: 1px solid #C2D7EB !important;
+}
+
+.auth-page-container .input-3d-premium:where(:hover:not(:disabled):not(:focus)) {
+  border-color: #9CC0E2 !important;
+}
+
+.auth-page-container .input-3d-premium:focus,
+.auth-page-container .input-3d-premium:focus-within,
+.auth-page-container .input-3d-premium[data-state="open"] {
+  border-color: #4D98DC !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(22, 117, 204, 0.16) !important;
+}
+
+/* Bordas e foco temáticos dos campos do formulário Nova Receita */
+.nova-receita-card #income-form .input-3d-premium,
+#income-form .input-3d-premium {
+  background: #FFFFFF !important;
+  border: 1px solid #C8DFD4 !important;
+}
+
+.nova-receita-card #income-form .input-3d-premium:where(:hover:not(:disabled):not(:focus):not([data-state="open"])),
+#income-form .input-3d-premium:where(:hover:not(:disabled):not(:focus):not([data-state="open"])) {
+  border-color: #9ACBB3 !important;
+}
+
+.nova-receita-card #income-form .input-3d-premium:focus,
+.nova-receita-card #income-form .input-3d-premium:focus-within,
+.nova-receita-card #income-form .input-3d-premium[data-state="open"],
+#income-form .input-3d-premium:focus,
+#income-form .input-3d-premium:focus-within,
+#income-form .input-3d-premium[data-state="open"] {
+  border-color: #20A66A !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(32, 166, 106, 0.16) !important;
+  outline: none !important;
+}
+
+/* Bordas e foco temáticos dos campos do formulário Nova Despesa */
+.nova-despesa-card #expense-form .input-3d-premium {
+  background: #FFFFFF !important;
+  border: 1px solid #EBD9DC !important;
+}
+
+.nova-despesa-card #expense-form .input-3d-premium:where(:hover:not(:disabled):not(:focus):not([data-state="open"])) {
+  border-color: #DCA7AF !important;
+}
+
+.nova-despesa-card #expense-form .input-3d-premium:focus,
+.nova-despesa-card #expense-form .input-3d-premium:focus-within,
+.nova-despesa-card #expense-form .input-3d-premium[data-state="open"] {
+  border-color: #E6535B !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03), 0 0 0 3px rgba(230, 83, 91, 0.16) !important;
   outline: none !important;
 }
 
@@ -1405,7 +1604,10 @@ body {
 .editar-lancamento-modal .input-3d-premium[aria-invalid="true"],
 #edit-transaction-form .input-3d-premium.border-destructive,
 #edit-transaction-form .input-3d-premium.border-\[\#ef4444\],
-#edit-transaction-form .input-3d-premium[aria-invalid="true"] {
+#edit-transaction-form .input-3d-premium[aria-invalid="true"],
+.auth-page-container .input-3d-premium.border-destructive,
+.auth-page-container .input-3d-premium.border-\[\#ef4444\],
+.auth-page-container .input-3d-premium[aria-invalid="true"] {
   border-color: #ef4444 !important;
   border-top-color: #dc2626 !important;
   box-shadow: inset 0 2px 4px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
@@ -1421,7 +1623,8 @@ body {
 .novo-investimento-card .input-3d-premium:disabled,
 .edit-lancamento-modal .input-3d-premium:disabled,
 .editar-lancamento-modal .input-3d-premium:disabled,
-#edit-transaction-form .input-3d-premium:disabled {
+#edit-transaction-form .input-3d-premium:disabled,
+.auth-page-container .input-3d-premium:disabled {
   opacity: 0.65 !important;
   cursor: not-allowed !important;
 }

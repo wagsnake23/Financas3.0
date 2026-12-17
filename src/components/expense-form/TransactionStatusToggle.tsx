@@ -17,7 +17,7 @@ export const TransactionStatusToggle: React.FC<
       <div className="w-full h-full text-center">
         <span className={cn(
           "font-bold mb-1.5 inline-block text-[13px]", 
-          isPaid ? "text-[#22C55E]" : "text-[#EF4444]"
+          isPaid ? "text-[#159B62]" : "text-[#D9434D]"
         )}>
           {isPaid ? "Pago" : "Pendente"}
         </span>
@@ -27,8 +27,8 @@ export const TransactionStatusToggle: React.FC<
             className={cn(
               "w-[38px] h-[20px] rounded-full p-[2px] transition-all duration-300 border cursor-pointer flex items-center",
               isPaid
-                ? "bg-[#22C55E] border-transparent shadow-[inset_0_1px_3px_rgba(0,0,0,0.2),_0_1px_2px_rgba(34,197,94,0.4)]"
-                : "bg-[#E85454] border-transparent shadow-[inset_0_1px_3px_rgba(0,0,0,0.2),_0_1px_2px_rgba(232,84,84,0.35)]"
+                ? "bg-[#20A66A] border-transparent shadow-[inset_0_1px_3px_rgba(0,0,0,0.18),_0_1px_2px_rgba(21,155,98,0.32)]"
+                : "bg-[#E6535B] border-transparent shadow-[inset_0_1px_3px_rgba(0,0,0,0.18),_0_1px_2px_rgba(217,67,77,0.30)]"
             )}
           >
             <div

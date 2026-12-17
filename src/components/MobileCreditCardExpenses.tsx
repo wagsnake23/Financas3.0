@@ -216,8 +216,8 @@ export const MobileCreditCardExpenses: React.FC<
     return monthlyCardBalances.findIndex(item => item.monthStr === selStr);
   }, [monthlyCardBalances, selectedMonth]);
 
-  const mainColor = "#6D28D9";
-  const gradColor = "#8B5CF6";
+  const mainColor = isMobile ? "#8054C8" : "#6D28D9";
+  const gradColor = isMobile ? "#A17BE5" : "#8B5CF6";
 
   // GUARD: If explicitly loading or cartoes is not available yet, render SKELETON
   if (isLoading || !cartoes) {
@@ -297,8 +297,14 @@ export const MobileCreditCardExpenses: React.FC<
             onCardAdded={() => queryClient.invalidateQueries({ queryKey: ["cartoes"] })} 
             customTrigger={
               <Button
-                className="h-8 px-4 rounded-[10px] font-bold text-[13px] text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-                style={{ background: "linear-gradient(135deg, #2563eb, #1d4ed8)", borderBottom: "1px solid rgba(0,0,0,0.4)", filter: "saturate(0.95)", boxShadow: "0 4px 10px rgba(0,0,0,0.12)" }}
+                className={cn(
+                  "h-8 px-4 rounded-[10px] font-bold text-[13px] text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px]",
+                  !isMobile && "active:shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
+                )}
+                style={isMobile ? {
+                  background: "linear-gradient(180deg, #3592E8 0%, #287ED1 100%)",
+                  boxShadow: "0 1px 2px rgba(40, 126, 209, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                } : { background: "linear-gradient(135deg, #2563eb, #1d4ed8)", borderBottom: "1px solid rgba(0,0,0,0.4)", filter: "saturate(0.95)", boxShadow: "0 4px 10px rgba(0,0,0,0.12)" }}
               >
                 Cadastrar cartão
               </Button>
@@ -346,7 +352,12 @@ export const MobileCreditCardExpenses: React.FC<
             <Select value={selectedCardId} onValueChange={setUserSelectedCardId}>
               <SelectTrigger 
                 className="w-full h-[32px] text-[13.5px] font-bold tracking-tight px-3.5 rounded-[9px] hover:border-[#C5D1E8] focus:border-[#AFC0E8] focus:ring-0 [&>svg]:hidden transition-colors flex items-center justify-between" 
-                style={{ 
+                style={isMobile ? {
+                  background: "#FFFFFF",
+                  color: "#1e293b",
+                  border: "1px solid #DDD1F5",
+                  boxShadow: "inset 0 2px 4px rgba(128,84,200,0.04), 0 1px 0 rgba(255,255,255,0.9)"
+                } : { 
                   background: "#FAFAFA", 
                   color: "#1e293b",
                   border: "1px solid #e2e8f0",
@@ -368,7 +379,7 @@ export const MobileCreditCardExpenses: React.FC<
                     )}
                   </SelectValue>
                 </div>
-                <span className="text-[#1F2937] font-bold text-[14px] ml-2 shrink-0 leading-none select-none">▼</span>
+                <span className={cn("font-bold text-[14px] ml-2 shrink-0 leading-none select-none", isMobile ? "text-[#8054C8]" : "text-[#1F2937]")}>▼</span>
               </SelectTrigger>
               <SelectContent className="rounded-xl">
                 {cartoes.map((card) => (
@@ -394,8 +405,8 @@ export const MobileCreditCardExpenses: React.FC<
               <svg viewBox="0 0 160 45" className={`w-full overflow-visible ${isMobile ? "max-w-[170px] h-[var(--home-chart-h,64px)]" : "max-w-[210px] h-[70px]"}`}>
                 <defs>
                   <linearGradient id="card-sparkline-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={gradColor} stopOpacity="0.25" />
-                    <stop offset="50%" stopColor={gradColor} stopOpacity="0.12" />
+                    <stop offset="0%" stopColor={isMobile ? "#8054C8" : gradColor} stopOpacity={isMobile ? "0.36" : "0.25"} />
+                    <stop offset={isMobile ? "58%" : "50%"} stopColor={gradColor} stopOpacity={isMobile ? "0.16" : "0.12"} />
                     <stop offset="100%" stopColor={gradColor} stopOpacity="0.00" />
                   </linearGradient>
                   <filter id="card-point-shadow" x="-30%" y="-30%" width="160%" height="160%">
@@ -436,7 +447,7 @@ export const MobileCreditCardExpenses: React.FC<
                       r={isSelected ? 4.2 : (isMobile ? 3 : 3.5)}
                       fill={isSelected ? "#EF6C6C" : mainColor}
                       stroke="#fff"
-                      strokeWidth={isSelected ? 1.6 : (isMobile ? 1.2 : 1.5)}
+                      strokeWidth={isSelected ? (isMobile ? 1.8 : 1.6) : (isMobile ? 1.4 : 1.5)}
                       filter={isSelected ? "url(#red-glow)" : "url(#card-point-shadow)"}
                       style={{ transition: 'all 220ms ease-in-out' }}
                     />
@@ -448,6 +459,17 @@ export const MobileCreditCardExpenses: React.FC<
               </span>
             </div>
 
+            {/* Divisória vertical discreta (mobile) */}
+            {isMobile && (
+              <div
+                aria-hidden="true"
+                className="w-px self-stretch shrink-0 mx-1.5 my-1"
+                style={{
+                  background: "linear-gradient(180deg, transparent 0%, rgba(128, 84, 200, 0.24) 20%, rgba(128, 84, 200, 0.24) 80%, transparent 100%)",
+                }}
+              />
+            )}
+
             {/* Lado direito: Título e Valor principal (Exact width to align with button) */}
             <div className="w-[135px] md:w-[150px] shrink-0 flex flex-col justify-end items-end text-right">
               {/* Período da fatura */}
@@ -457,7 +479,7 @@ export const MobileCreditCardExpenses: React.FC<
               >
                 {format(selectedMonth, "MMM | yyyy", { locale: ptBR }).replace(".", "")}
               </span>
-              <h2 className="text-[15px] tracking-[0.5px] md:text-[17px] mb-1 whitespace-nowrap" style={{ color: totalPending > 0 ? (isMobile ? "#ef4444" : "#b91c1c") : "#15803D", fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>
+              <h2 className="text-[15px] tracking-[0.5px] md:text-[17px] mb-1 whitespace-nowrap" style={{ color: totalPending > 0 ? (isMobile ? "#D9434D" : "#b91c1c") : (isMobile ? "#159B62" : "#15803D"), fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>
                 {totalPending > 0 ? "Fatura Pendente" : "Fatura Paga"}
               </h2>
               <p className="leading-none transition-all" style={{ marginTop: "-3px", fontSize: isMobile ? "21px" : "26px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: totalPending > 0 ? "#1f2937" : "#6b7280", letterSpacing: "-0.5px", WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale", fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', textRendering: "optimizeLegibility" }}>

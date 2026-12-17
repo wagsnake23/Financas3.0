@@ -34,20 +34,22 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
         <ToggleGroupItem
           value="avulsa"
           className={cn(
-            "btn-3d flex-1 rounded-xl flex items-center justify-center border-none shadow-[0_2px_4px_rgba(0,0,0,0.05)] !opacity-100",
-            !isRecurring ? "!text-white font-bold" : "!text-slate-400 font-medium",
+            "btn-3d flex-1 rounded-xl flex items-center justify-center transition-all duration-200 !opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6535B]/45 focus-visible:ring-offset-1",
+            !isRecurring
+              ? "!text-white font-bold border-none shadow-[0_2px_4px_rgba(0,0,0,0.05)]"
+              : "toggle-btn-inset toggle-btn-inset-red !text-[#64748B] font-medium",
             isMobile && "!h-[39px] py-0.5 text-sm"
           )}
           style={!isRecurring
             ? { "--cor-topo": "#EE5D5D", "--cor-base": "#E54D4D", opacity: 1 } as any
-            : { "--cor-topo": "#FFFFFF", "--cor-base": "#F8FAFC", opacity: 1, boxShadow: "inset 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0px -2px 3px rgba(0, 0, 0, 0.15)" } as any
+            : undefined
           }
         >
           <DynamicIcon
             name="Zap"
             className={cn(
-              "mr-2 h-4 w-4",
-              !isRecurring ? "!text-white" : "!text-slate-400"
+              "mr-2 h-4 w-4 transition-colors",
+              !isRecurring ? "!text-white" : "!text-[#94A3B8]"
             )}
           />{" "}
           Avulsa
@@ -55,20 +57,22 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
         <ToggleGroupItem
           value="recorrente"
           className={cn(
-            "btn-3d flex-1 rounded-xl flex items-center justify-center border-none shadow-[0_2px_4px_rgba(0,0,0,0.05)] !opacity-100",
-            isRecurring ? "!text-white font-bold" : "!text-slate-400 font-medium",
+            "btn-3d flex-1 rounded-xl flex items-center justify-center transition-all duration-200 !opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6535B]/45 focus-visible:ring-offset-1",
+            isRecurring
+              ? "!text-white font-bold border-none shadow-[0_2px_4px_rgba(0,0,0,0.05)]"
+              : "toggle-btn-inset toggle-btn-inset-red !text-[#64748B] font-medium",
             isMobile && "!h-[39px] py-0.5 text-sm"
           )}
           style={isRecurring
             ? { "--cor-topo": "#EE5D5D", "--cor-base": "#E54D4D", opacity: 1 } as any
-            : { "--cor-topo": "#FFFFFF", "--cor-base": "#F8FAFC", opacity: 1, boxShadow: "inset 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0px -2px 3px rgba(0, 0, 0, 0.15)" } as any
+            : undefined
           }
         >
           <DynamicIcon
             name="Repeat"
             className={cn(
-              "mr-2 h-4 w-4",
-              isRecurring ? "!text-white" : "!text-slate-400"
+              "mr-2 h-4 w-4 transition-colors",
+              isRecurring ? "!text-white" : "!text-[#94A3B8]"
             )}
           />{" "}
           Recorrente

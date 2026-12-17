@@ -50,6 +50,7 @@ interface ManageCardsDialogProps {
   cards: Cartao[];
   onCardUpdated: () => void;
   onCardDeleted: () => void;
+  expenseTheme?: boolean;
 }
 
 const toastDuration = 1000; // 1 segundo para todos os dispositivos
@@ -60,6 +61,7 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
   cards,
   onCardUpdated,
   onCardDeleted,
+  expenseTheme = false,
 }) => {
   const { user } = useAuth();
   const [isManageCardsOpen, setIsManageCardsOpen] = useState(false);
@@ -290,12 +292,22 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
             size="icon"
             variant="ghost"
             className={cn(
-              "btn-3d p-0 flex items-center justify-center rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.05)] border-none transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent",
+              "btn-3d p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent",
+              expenseTheme ? "!border !border-[#E8C9CD]" : "shadow-[0_2px_4px_rgba(0,0,0,0.05)] border-none",
               isMobile ? "!h-[39px] w-[34px] text-sm" : "h-10 w-9 text-base"
             )}
-            style={{ "--cor-topo": "#FFFFFF", "--cor-base": "#F8FAFC", opacity: 1 } as any}
+            style={expenseTheme ? {
+              "--cor-topo": "#FFFFFF",
+              "--cor-base": "#FFFFFF",
+              boxShadow: "0 1px 2px rgba(217, 67, 77, 0.08)",
+              opacity: 1,
+            } as any : { "--cor-topo": "#FFFFFF", "--cor-base": "#F8FAFC", opacity: 1 } as any}
           >
-            <span className="text-base">✏️</span>
+            {expenseTheme ? (
+              <Pencil className="h-[15px] w-[15px] text-[#E6535B]" strokeWidth={2.3} />
+            ) : (
+              <span className="text-base">✏️</span>
+            )}
           </Button>
         </DialogTrigger>
         <DialogContent 

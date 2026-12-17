@@ -206,17 +206,24 @@ export const Navigation = () => {
                   "tracking-[0.5px]",
                   isMobile ? "text-[18px] leading-none font-[900]" : "text-[19px] leading-tight font-bold",
                   !isMobile && "transition-all duration-300",
-                  isMobile ? "text-[#0556C3]" : "text-white/95",
+                  isMobile ? "text-[#1675CC]" : "text-white/95",
                   isModalOpen && "shadow-none drop-shadow-none filter-none"
                 )}
                 style={{
                   fontFamily: "'Inter', sans-serif",
-                  filter: !isMobile ? "drop-shadow(0px 1px 1px rgba(0,0,0,0.1))" : "none",
-                  textShadow: isMobile
-                    ? "0px 1px 0px rgba(255,255,255,0.8)"
-                    : undefined
+                  filter: !isMobile ? "drop-shadow(0px 1px 1px rgba(0,0,0,0.1))" : undefined
                 }}>
-                  Minhas Finança<span style={{ color: "#22c55e", fontWeight: isMobile ? "600" : 500, textShadow: isMobile ? "0 0 10px rgba(34, 197, 94, 0.3)" : "0 0 10px rgba(34, 197, 94, 0.4)" }}>$</span>
+                  {isMobile ? (
+                    <span className="app-brand-title" style={{ filter: "none", textShadow: "none" }}>Minhas Finança</span>
+                  ) : (
+                    "Minhas Finança"
+                  )}
+                  <span
+                    className={isMobile ? "app-brand-dollar" : undefined}
+                    style={!isMobile ? { color: "#22B573", fontWeight: 500, textShadow: "0 0 10px rgba(34, 181, 115, 0.35)" } : { fontWeight: "600", textShadow: "none" }}
+                  >
+                    $
+                  </span>
                 </span>
                 <span className={cn(
                   "leading-none",
@@ -491,8 +498,8 @@ export const Navigation = () => {
                         <div className="flex items-center gap-2.5">
                           <img src="/icons/logo.png" alt="Logo" className="w-[34px] h-[34px] shrink-0" />
                           <div className="flex flex-col text-left">
-                            <span className="text-[15px] font-extrabold text-[#1E3A8B] tracking-tight leading-[1] mb-0.5">
-                              Minhas Finança<span className="text-[#22c55e]">$</span>
+                            <span className="text-[15px] font-extrabold text-[#1675CC] tracking-tight leading-[1] mb-0.5" style={{ fontFamily: "'Inter', sans-serif" }}>
+                              <span className="app-brand-title">Minhas Finança</span><span className="app-brand-dollar font-semibold">$</span>
                             </span>
                             <p className="text-[11px] text-slate-600 font-medium leading-tight mb-0">Controle Financeiro</p>
                             <p className="text-[10px] text-slate-400 leading-tight m-0">Versão 3.0.0</p>

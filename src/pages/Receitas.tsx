@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -193,10 +193,6 @@ export default function Receitas() {
       .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
   }, [fetchedCategories]);
 
-  useEffect(() => {
-    setStatus(isRecurring ? "Prevista" : "Pendente");
-  }, [isRecurring]);
-
   const handleToggleChange = (value: string) => {
     setIsRecurring(value === "recorrente");
   };
@@ -250,6 +246,9 @@ export default function Receitas() {
     try {
       if (isRecurring) {
         const recurrenceDay = getDate(data);
+        const initialStatus: ReceitaStatus =
+          status === "Recebida" ? "Recebida" : "Pendente";
+
         const { data: masterData, error: masterError } = await supabase
           .from("receitas")
           .insert({
@@ -259,7 +258,7 @@ export default function Receitas() {
             valor: valor as number,
             data: formattedDate,
             descricao,
-            status: "Prevista",
+            status: initialStatus,
             is_recurring_master: true,
             recurrence_day: recurrenceDay,
           })
@@ -287,7 +286,7 @@ export default function Receitas() {
             p_category_id:
               tipoReceitaId === UNSELECTED_VALUE ? null : tipoReceitaId,
             p_description: descricao,
-            p_status: "Prevista",
+            p_status: "Pendente",
             p_recurrence_day: recurrenceDay,
             p_total_installments: RECURRING_INSTALLMENTS_COUNT,
             p_forma_pagamento: null,
@@ -297,6 +296,16 @@ export default function Receitas() {
         );
 
         if (rpcError) throw rpcError;
+
+        if (initialStatus === "Recebida") {
+          const { error: statusUpdateError } = await supabase
+            .from("receitas")
+            .update({ status: "Recebida" })
+            .eq("id", masterRevenueId)
+            .eq("user_id", user.id);
+
+          if (statusUpdateError) throw statusUpdateError;
+        }
       } else {
         const newRevenueData = {
           user_id: user?.id,
@@ -356,20 +365,26 @@ export default function Receitas() {
             <ToggleGroupItem
               value="avulsa"
               className={cn(
-                "btn-3d flex-1 rounded-xl flex items-center justify-center border-none transition-all duration-200 shadow-[0_2px_4px_rgba(0,0,0,0.05)]",
-                  !isRecurring ? "!text-white font-bold" : "!text-slate-400 font-medium",
-                  isMobile && "!h-[39px] py-0.5 text-sm"
-                )}
-                style={!isRecurring
-                  ? { "--cor-topo": "#25AF6A", "--cor-base": "#1AA361", boxShadow: "inset 0px 1px 0px rgba(255, 255, 255, 0.2)" } as any
-                  : { "--cor-topo": "#FFFFFF", "--cor-base": "#F1F5F9", boxShadow: "inset 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0px -2px 3px rgba(0, 0, 0, 0.15)" } as any
-                }
+                "btn-3d flex-1 rounded-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20A66A]/45 focus-visible:ring-offset-1",
+                !isRecurring
+                  ? "!text-white font-bold border-none"
+                  : "toggle-btn-inset toggle-btn-inset-green !text-[#64748B] font-semibold",
+                isMobile && "!h-[39px] py-0.5 text-sm"
+              )}
+              style={!isRecurring
+                ? {
+                    "--cor-topo": "#20B978",
+                    "--cor-base": "#159B62",
+                    boxShadow: "0 3px 8px rgba(21, 155, 98, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(7, 138, 80, 0.24)",
+                  } as any
+                : undefined
+              }
             >
               <DynamicIcon
                 name="Zap"
                 className={cn(
                   "mr-2 h-4 w-4 transition-colors",
-                  !isRecurring ? "!text-white" : "!text-slate-400"
+                  !isRecurring ? "!text-white" : "!text-[#94A3B8]"
                 )}
               />{" "}
               Avulsa
@@ -377,20 +392,26 @@ export default function Receitas() {
             <ToggleGroupItem
               value="recorrente"
               className={cn(
-                "btn-3d flex-1 rounded-xl flex items-center justify-center border-none transition-all duration-200 shadow-[0_2px_4px_rgba(0,0,0,0.05)]",
-                  isRecurring ? "!text-white font-bold" : "!text-slate-400 font-medium",
-                  isMobile && "!h-[39px] py-0.5 text-sm"
-                )}
-                style={isRecurring
-                  ? { "--cor-topo": "#25AF6A", "--cor-base": "#1AA361", boxShadow: "inset 0px 1px 0px rgba(255, 255, 255, 0.2)" } as any
-                  : { "--cor-topo": "#FFFFFF", "--cor-base": "#F1F5F9", boxShadow: "inset 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0px -2px 3px rgba(0, 0, 0, 0.15)" } as any
-                }
+                "btn-3d flex-1 rounded-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20A66A]/45 focus-visible:ring-offset-1",
+                isRecurring
+                  ? "!text-white font-bold border-none"
+                  : "toggle-btn-inset toggle-btn-inset-green !text-[#64748B] font-semibold",
+                isMobile && "!h-[39px] py-0.5 text-sm"
+              )}
+              style={isRecurring
+                ? {
+                    "--cor-topo": "#20B978",
+                    "--cor-base": "#159B62",
+                    boxShadow: "0 3px 8px rgba(21, 155, 98, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(7, 138, 80, 0.24)",
+                  } as any
+                : undefined
+              }
             >
               <DynamicIcon
                 name="Repeat"
                 className={cn(
                   "mr-2 h-4 w-4 transition-colors",
-                  isRecurring ? "!text-white" : "!text-slate-400"
+                  isRecurring ? "!text-white" : "!text-[#94A3B8]"
                 )}
               />{" "}
               Recorrente
@@ -414,7 +435,7 @@ export default function Receitas() {
                   aria-expanded={isSubcategoryOpen}
                   type="button"
                   className={cn(
-                    "flex-1 min-w-0 justify-between font-medium transition-all duration-200 input-3d-premium input-white rounded-xl text-left border-slate-200 border",
+                    "flex-1 min-w-0 justify-between font-medium transition-all duration-200 input-3d-premium input-white rounded-xl text-left border-[#C8DFD4] border",
                     isMobile ? "!h-[39px] text-sm px-3" : "h-10 px-3",
                     getBorderClass({
                       isInvalid: validationErrors.tipoReceitaId,
@@ -501,7 +522,7 @@ export default function Receitas() {
                 "btn-3d p-0 flex items-center justify-center rounded-xl shadow-none border-none transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent",
                 isMobile ? "!h-[39px] w-[34px] text-sm" : "h-10 w-9 text-base"
               )}
-              style={{ "--cor-topo": "#25AF6A", "--cor-base": "#1AA361", opacity: 1, boxShadow: "inset 0px 1px 0px rgba(255, 255, 255, 0.2)" } as any}
+              style={{ "--cor-topo": "#20B978", "--cor-base": "#159B62", opacity: 1, boxShadow: "0 2px 6px rgba(21, 155, 98, 0.18), inset 0px 1px 0px rgba(255, 255, 255, 0.24)" } as any}
             >
               <Plus className="h-[18px] w-[18px] text-white" strokeWidth={3.5} />
             </Button>
@@ -586,15 +607,13 @@ export default function Receitas() {
           />
         </div>
 
-        {!isRecurring && (
-          <div style={isMobile ? { paddingTop: "7px", paddingBottom: "7px" } : {}}>
-            <RevenueStatusToggle
-              status={status}
-              setStatus={(val) => setStatus(val as ReceitaStatus)}
-              isMobile={isMobile}
-            />
-          </div>
-        )}
+        <div style={isMobile ? { paddingTop: "7px", paddingBottom: "7px" } : {}}>
+          <RevenueStatusToggle
+            status={status}
+            setStatus={(val) => setStatus(val as ReceitaStatus)}
+            isMobile={isMobile}
+          />
+        </div>
 
         {/* Submit Button Logic */}
         <div>
@@ -607,7 +626,12 @@ export default function Receitas() {
               isMobile ? "h-11 text-lg" : "h-12 text-lg",
               isExpired && "opacity-80"
             )}
-            style={{ "--cor-topo": "#25AF6A", "--cor-base": "#1AA361", fontFamily: "'Inter', sans-serif" } as any}
+            style={{
+              "--cor-topo": "#20B978",
+              "--cor-base": "#078A50",
+              fontFamily: "'Inter', sans-serif",
+              boxShadow: "0 4px 10px rgba(7, 138, 80, 0.22), 0 1px 2px rgba(7, 100, 58, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(5, 86, 50, 0.28)",
+            } as any}
             disabled={!isExpired && loading}
           >
             <Save className="h-5 w-5" strokeWidth={2.5} />
@@ -653,15 +677,15 @@ export default function Receitas() {
                 >
                   <DynamicIcon
                     name="TrendingUp"
-                    className="!text-[#1AA361] h-6 w-6"
+                    className="!text-[#159B62] h-6 w-6"
                     strokeWidth={4}
                   />
                 </Button>
                 <div className="flex flex-col">
-                  <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-2xl text-[#1AA361]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-2xl text-[#159B62]" style={{ fontFamily: "'Inter', sans-serif" }}>
                     Nova Receita
                   </h1>
-                  <p className="text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80">
+                  <p className="text-sm font-bold text-[#64748B] -mt-0.5 tracking-wider opacity-80">
                     Registre seus ganhos
                   </p>
                 </div>
@@ -670,7 +694,7 @@ export default function Receitas() {
 
             <button
               onClick={() => navigate(-1)}
-              className="flex items-center gap-1 font-bold text-sm !text-[#1AA361] hover:opacity-80 transition-colors bg-transparent border-none outline-none focus:outline-none shadow-none mt-2 pr-4 cursor-pointer"
+              className="flex items-center gap-1 font-bold text-sm !text-[#159B62] hover:opacity-80 transition-colors bg-transparent border-none outline-none focus:outline-none shadow-none mt-2 pr-4 cursor-pointer"
             >
               <DynamicIcon name="ArrowLeft" className="h-[18px] w-[18px]" strokeWidth={2.5} />
               Voltar
@@ -692,27 +716,33 @@ export default function Receitas() {
                 <div 
                   className="nova-receita-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden" 
                   style={{ 
-                    background: "#E8F8EF", 
-                    border: "1px solid rgba(255, 255, 255, 0.90)", 
+                    background: "linear-gradient(180deg, #F7FCF9 0%, #EFF9F3 50%, #E3F5EA 100%)", 
+                    border: "1px solid rgba(200, 223, 212, 0.78)", 
                     backgroundClip: "padding-box", 
-                    boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.95)", 
+                    boxShadow: "0 6px 20px rgba(21, 155, 98, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)", 
                     backdropFilter: "blur(14px)", 
                     WebkitBackdropFilter: "blur(14px)" 
                   }}
                 >
-                  {/* Faixas curvas, translúcidas e reflexos brancos — identidade verde receitas */}
+                  {/* Faixas curvas, translúcidas e reflexos suaves — identidade verde receitas */}
                   <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]" style={{ zIndex: 0 }}>
                     <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 480">
                       <defs>
+                        <linearGradient id="wave-grad-receitas-top" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stopColor="#E0F5E9" stopOpacity="0.55" />
+                          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.10" />
+                        </linearGradient>
                         <linearGradient id="wave-grad-receitas-form" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
-                          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.15" />
+                          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+                          <stop offset="100%" stopColor="#D4F0E0" stopOpacity="0.30" />
                         </linearGradient>
                       </defs>
                       {/* Curva suave superior */}
-                      <path d="M 60,0 C 150,85 240,110 380,30 L 400,0 Z" fill="rgba(255,255,255,0.50)" />
-                      {/* Onda suave diagonal inferior */}
-                      <path d="M 0,480 Q 120,320 220,360 T 400,240 L 400,480 Z" fill="url(#wave-grad-receitas-form)" />
+                      <path d="M 0,0 L 210,0 C 155,58 95,88 0,104 Z" fill="url(#wave-grad-receitas-top)" />
+                      <path d="M 0,98 C 92,82 152,52 204,0" fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.2" />
+                      {/* Onda suave inferior */}
+                      <path d="M 0,480 Q 120,340 235,375 T 400,295 L 400,480 Z" fill="url(#wave-grad-receitas-form)" />
+                      <path d="M 0,432 Q 128,332 238,370 T 400,295" fill="none" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.1" />
                     </svg>
                   </div>
 
@@ -730,12 +760,15 @@ export default function Receitas() {
                   />
 
                   <div style={{ position: "relative", zIndex: 1 }}>
-                    <div className="flex justify-between items-start mb-3">
+                    <div className="flex justify-between items-start mb-[19px]">
                       <div className="flex items-start gap-3">
                         <Button
                           variant="ghost"
                           className="w-9 h-9 p-0 flex items-center justify-center cursor-pointer rounded-xl border-none transition-all hover:scale-105 active:scale-90 shrink-0 mt-0"
-                          style={{ background: "#1AA361", filter: "saturate(0.95)" }}
+                          style={{
+                            background: "linear-gradient(180deg, #24B876 0%, #20A66A 55%, #159B62 100%)",
+                            boxShadow: "0 2px 6px rgba(21, 155, 98, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                          }}
                           onClick={() => navigate("/lancamentos?type=income")}
                         >
                           <DynamicIcon
@@ -745,10 +778,10 @@ export default function Receitas() {
                           />
                         </Button>
                         <div className="flex flex-col -translate-y-[4px]">
-                          <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#1AA361]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#159B62]" style={{ fontFamily: "'Inter', sans-serif" }}>
                             Nova Receita
                           </h1>
-                          <p className="font-medium -mt-0.5 leading-none text-xs text-slate-500">
+                          <p className="font-medium -mt-0.5 leading-none text-xs text-[#64748B]">
                             Registre seus ganhos
                           </p>
                         </div>
@@ -757,9 +790,9 @@ export default function Receitas() {
                       <Button
                         variant="ghost"
                         onClick={() => navigate(-1)}
-                        className="h-8 px-2 font-black text-sm transition-all active:scale-95 !text-[#1AA361] hover:bg-transparent bg-transparent border-none p-0 shadow-none"
+                        className="h-8 px-2 font-black text-sm transition-all active:scale-95 !text-[#159B62] hover:bg-transparent bg-transparent border-none p-0 shadow-none"
                       >
-                        <DynamicIcon name="ArrowLeft" className="mr-1.5 h-4 w-4 !text-[#1AA361]" strokeWidth={3} />
+                        <DynamicIcon name="ArrowLeft" className="mr-1.5 h-4 w-4 !text-[#159B62]" strokeWidth={3} />
                         Voltar
                       </Button>
                     </div>
@@ -778,7 +811,11 @@ export default function Receitas() {
             <div className="space-y-6">
               <Card
                 className="p-6 lg:px-6 rounded-[24px] shadow-sm card-receitas"
-                style={{ backgroundColor: "#FFFFFF" }}
+                style={{
+                  background: "linear-gradient(180deg, #F7FCF9 0%, #EFF9F3 50%, #E3F5EA 100%)",
+                  border: "1px solid rgba(200, 223, 212, 0.78)",
+                  boxShadow: "0 6px 20px rgba(21, 155, 98, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                }}
               >
                 {oneOffFormContent}
               </Card>

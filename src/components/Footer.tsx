@@ -63,7 +63,7 @@ export const Footer = ({ isMobile, forceMobileStyle, className, user }: FooterPr
                     filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.15))"
                   }}
                 >
-                  Minhas Finança<span style={{ color: "#22c55e", fontWeight: 500, textShadow: "0 0 10px rgba(34, 197, 94, 0.4)" }}>$</span>
+                  Minhas Finança<span style={{ color: "#22B573", fontWeight: 500, textShadow: "0 0 10px rgba(34, 181, 115, 0.35)" }}>$</span>
                 </span>
                 <span className="text-blue-100/50 text-[12.5px] max-w-[400px] mt-0 leading-tight font-normal">
                   Controle financeiro inteligente para gestão de receitas, despesas e investimentos

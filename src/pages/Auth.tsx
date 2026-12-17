@@ -9,7 +9,7 @@ import { useToast } from "@/contexts/ToastContext";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
 import DynamicIcon from "@/components/DynamicIcon";
-import { UserCheck } from "lucide-react";
+import { UserCheck, Mail, LockKeyhole } from "lucide-react";
 import { cn, getBorderClass } from "@/lib/utils";
 import { Footer } from "@/components/Footer";
 import {
@@ -355,9 +355,22 @@ export default function Auth() {
   const formContent = (
     <>
       <div className={cn("mb-4 text-center", isMobile && "-mt-[37px]")}>
-        <img src="/favicon.ico" alt="Controle Financeiro Logo" className={cn("mx-auto", isMobile ? "h-16 w-16" : "h-[56px] w-[56px] mb-1")} />
-        <h1 className="text-[26px] font-[900] tracking-[0.5px] mt-1 mb-0 text-primary" style={{ fontFamily: "'Inter', sans-serif" }}>
-          Minhas Finança<span style={{ color: "#22c55e", fontWeight: "600", textShadow: "0 0 10px rgba(34, 197, 94, 0.3)" }}>$</span>
+        {isMobile ? (
+          <div className="relative flex w-fit items-center justify-center mx-auto">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-full"
+              style={{
+                background: "radial-gradient(circle, rgba(22, 117, 204, 0.14) 0%, rgba(22, 117, 204, 0.04) 52%, transparent 72%)",
+              }}
+            />
+            <img src="/favicon.ico" alt="Controle Financeiro Logo" className="relative z-10 h-16 w-16" />
+          </div>
+        ) : (
+          <img src="/favicon.ico" alt="Controle Financeiro Logo" className="mx-auto h-[56px] w-[56px] mb-1" />
+        )}
+        <h1 className="text-[26px] font-[900] tracking-[0.5px] mt-1 mb-0 text-[#1675CC]" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <span className="auth-brand-title">Minhas Finança</span><span style={{ color: "#22B573", fontWeight: "600", textShadow: "0 0 10px rgba(34, 181, 115, 0.28)" }}>$</span>
         </h1>
         <p className="text-sm text-muted-foreground -mt-1">
           {viewMode === "login" && "Acesse sua conta para continuar"}
@@ -372,7 +385,7 @@ export default function Auth() {
           <div>
             <Label htmlFor="email" className="text-[#374151] font-medium mb-1.5 opacity-90">Email</Label>
             <div className="relative">
-              <DynamicIcon name="📧" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="email"
                 type="email"
@@ -386,14 +399,14 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="seu@email.com"
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.email, isValid: validationErrors.email === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.email, isValid: validationErrors.email === false }))}
               />
             </div>
           </div>
           <div>
             <Label htmlFor="password" className="text-[#374151] font-medium mb-1.5 opacity-90">Senha</Label>
             <div className="relative">
-              <DynamicIcon name="🔒" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="password"
                 type={showPassword ? "text" : "password"}
@@ -407,7 +420,7 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="Digite a senha..."
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.password, isValid: validationErrors.password === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 pr-10 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.password, isValid: validationErrors.password === false }))}
               />
               <button
                 type="button"
@@ -420,7 +433,7 @@ export default function Auth() {
           </div>
           <Button
             type="submit"
-            className="w-full rounded-xl text-xl font-bold transition-all duration-100 bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(30,64,175,0.1),inset_0_1px_1px_rgba(255,255,255,0.4),inset_0_-1px_0px_rgba(0,0,0,0.3)] hover:opacity-90 active:translate-y-[1px]"
+            className="w-full rounded-xl text-[19px] font-bold text-primary-foreground auth-primary-btn focus-visible:ring-2 focus-visible:ring-[#1675CC]/40 active:translate-y-[1px]"
             size="lg"
             disabled={loading}
             style={{ marginTop: "15px" }}
@@ -447,7 +460,7 @@ export default function Auth() {
                 setViewMode("signup");
                 setValidationErrors({});
               }}
-              className="text-primary hover:underline font-bold"
+              className="text-[#1675CC] hover:underline font-bold"
             >
               Cadastre-se
             </button>
@@ -473,13 +486,13 @@ export default function Auth() {
               disabled={loading}
               placeholder="Seu nome completo"
               maxLength={100}
-              className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.nome, isValid: validationErrors.nome === false }))}
+              className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.nome, isValid: validationErrors.nome === false }))}
             />
           </div>
           <div>
             <Label htmlFor="signup-email" className="text-[#374151] font-medium mb-1.5 opacity-90">Email</Label>
             <div className="relative">
-              <DynamicIcon name="📧" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="signup-email"
                 type="email"
@@ -493,14 +506,14 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="seu@email.com"
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.email, isValid: validationErrors.email === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.email, isValid: validationErrors.email === false }))}
               />
             </div>
           </div>
           <div>
             <Label htmlFor="signup-password" className="text-[#374151] font-medium mb-1.5 opacity-90">Senha</Label>
             <div className="relative">
-              <DynamicIcon name="🔒" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="signup-password"
                 type={showPassword ? "text" : "password"}
@@ -514,7 +527,7 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="Digite a senha..."
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.password, isValid: validationErrors.password === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 pr-10 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.password, isValid: validationErrors.password === false }))}
               />
               <button
                 type="button"
@@ -528,7 +541,7 @@ export default function Auth() {
           <div>
             <Label htmlFor="confirm-password" className="text-[#374151] font-medium mb-1.5 opacity-90">Confirmar Senha</Label>
             <div className="relative">
-              <DynamicIcon name="🔒" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="confirm-password"
                 type={showConfirmPassword ? "text" : "password"}
@@ -541,7 +554,7 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="Digite a senha novamente..."
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.confirmPassword, isValid: validationErrors.confirmPassword === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 pr-10 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.confirmPassword, isValid: validationErrors.confirmPassword === false }))}
               />
               <button
                 type="button"
@@ -554,7 +567,7 @@ export default function Auth() {
           </div>
           <Button
             type="submit"
-            className="w-full rounded-xl text-xl font-bold transition-all duration-100 bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(30,64,175,0.1),inset_0_1px_1px_rgba(255,255,255,0.4),inset_0_-1px_0px_rgba(0,0,0,0.3)] hover:opacity-90 active:translate-y-[1px]"
+            className="w-full rounded-xl text-[19px] font-bold text-primary-foreground auth-primary-btn focus-visible:ring-2 focus-visible:ring-[#1675CC]/40 active:translate-y-[1px]"
             size="lg"
             disabled={loading}
             style={{ marginTop: "15px" }}
@@ -568,7 +581,7 @@ export default function Auth() {
                 setViewMode("login");
                 setValidationErrors({});
               }}
-              className="text-primary hover:underline block w-full font-bold"
+              className="text-[#1675CC] hover:underline block w-full font-bold"
             >
               Já tenho conta
             </button>
@@ -581,7 +594,7 @@ export default function Auth() {
           <div>
             <Label htmlFor="forgot-email" className="text-[#374151] font-medium mb-1.5 opacity-90">Email</Label>
             <div className="relative">
-              <DynamicIcon name="📧" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="forgot-email"
                 type="email"
@@ -595,13 +608,13 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="seu@email.com"
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.email, isValid: validationErrors.email === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.email, isValid: validationErrors.email === false }))}
               />
             </div>
           </div>
           <Button
             type="submit"
-            className="w-full rounded-xl text-xl font-bold transition-all duration-100 bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(30,64,175,0.1),inset_0_1px_1px_rgba(255,255,255,0.4),inset_0_-1px_0px_rgba(0,0,0,0.3)] hover:opacity-90 active:translate-y-[1px]"
+            className="w-full rounded-xl text-[19px] font-bold text-primary-foreground auth-primary-btn focus-visible:ring-2 focus-visible:ring-[#1675CC]/40 active:translate-y-[1px]"
             size="lg"
             disabled={loading}
           >
@@ -614,7 +627,7 @@ export default function Auth() {
                 setViewMode("login");
                 setValidationErrors({});
               }}
-              className="text-primary hover:underline block w-full font-bold"
+              className="text-[#1675CC] hover:underline block w-full font-bold"
             >
               Voltar para login
 
@@ -628,7 +641,7 @@ export default function Auth() {
           <div>
             <Label htmlFor="new-password" className="text-[#374151] font-medium mb-1.5 opacity-90">Nova Senha</Label>
             <div className="relative">
-              <DynamicIcon name="🔒" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="new-password"
                 type={showPassword ? "text" : "password"}
@@ -642,7 +655,7 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="Digite a senha..."
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.password, isValid: validationErrors.password === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 pr-10 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.password, isValid: validationErrors.password === false }))}
               />
               <button
                 type="button"
@@ -656,7 +669,7 @@ export default function Auth() {
           <div>
             <Label htmlFor="new-confirm-password" className="text-[#374151] font-medium mb-1.5 opacity-90">Confirmar Nova Senha</Label>
             <div className="relative">
-              <DynamicIcon name="🔒" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-60" />
+              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#287ED1]" strokeWidth={1.9} aria-hidden="true" />
               <Input
                 id="new-confirm-password"
                 type={showConfirmPassword ? "text" : "password"}
@@ -669,7 +682,7 @@ export default function Auth() {
                 required
                 disabled={loading}
                 placeholder="Digite a senha novamente..."
-                className={cn(isMobile ? "!h-[48px] !min-h-[48px] !max-h-[48px]" : "!h-[46px] !min-h-[46px] !max-h-[46px]", "rounded-[11px] pl-9 font-medium placeholder:text-[#9ca3af] placeholder:font-normal transition-all duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium bg-white text-gray-800", getBorderClass({ isInvalid: validationErrors.confirmPassword, isValid: validationErrors.confirmPassword === false }))}
+                className={cn(isMobile ? "!h-[39px] text-sm" : "h-10", "w-full pl-9 pr-10 text-gray-800 font-medium transition-all duration-200 rounded-xl input-3d-premium input-white", getBorderClass({ isInvalid: validationErrors.confirmPassword, isValid: validationErrors.confirmPassword === false }))}
               />
               <button
                 type="button"
@@ -682,7 +695,7 @@ export default function Auth() {
           </div>
           <Button
             type="submit"
-            className="w-full rounded-xl text-xl font-bold transition-all duration-100 bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(30,64,175,0.1),inset_0_1px_1px_rgba(255,255,255,0.4),inset_0_-1px_0px_rgba(0,0,0,0.3)] hover:opacity-90 active:translate-y-[1px]"
+            className="w-full rounded-xl text-[19px] font-bold text-primary-foreground auth-primary-btn focus-visible:ring-2 focus-visible:ring-[#1675CC]/40 active:translate-y-[1px]"
             size="lg"
             disabled={loading}
           >
@@ -695,7 +708,7 @@ export default function Auth() {
                 setViewMode("login");
                 setValidationErrors({});
               }}
-              className="text-primary hover:underline block w-full font-bold"
+              className="text-[#1675CC] hover:underline block w-full font-bold"
             >
               Voltar para login
             </button>
@@ -709,25 +722,60 @@ export default function Auth() {
     <div 
       className={cn(
         "auth-page-container flex flex-col min-h-[100dvh] relative overflow-hidden",
-        isMobile ? "global-bg justify-center items-center p-4" : "min-h-screen bg-cover bg-center bg-no-repeat items-center justify-center p-4"
+        isMobile ? "justify-center items-center p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]" : "min-h-screen bg-cover bg-center bg-no-repeat items-center justify-center p-4"
       )}
       style={!isMobile ? { backgroundImage: "url('/backgrounds/login_desktop.webp')" } : undefined}
     >
       {!isMobile && (<div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(rgba(18,40,90,0.35), rgba(18,40,90,0.35))" }}></div>)}
-{isMobile && (
-          <div
-              className="absolute inset-0 z-10 pointer-events-none"
-              style={{
-                  background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 75%, #F8F9FB 88%, #FCFCFE 100%)"
-              }}
-          />
+      {isMobile && (
+        <>
+          {/* Ondas translúcidas suaves de fundo (topo-esquerdo e base) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 390 844"
+            preserveAspectRatio="none"
+            className="pointer-events-none select-none absolute inset-0 w-full h-full z-0"
+          >
+            <defs>
+              <linearGradient id="auth-wave-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#A9D2FF" stopOpacity="0.42" />
+                <stop offset="60%" stopColor="#CFE6FF" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#EAF4FF" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="auth-wave-bottom" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#B8DCFF" stopOpacity="0.34" />
+                <stop offset="55%" stopColor="#DCEEFF" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#C3E1FF" stopOpacity="0.32" />
+              </linearGradient>
+            </defs>
+            <path d="M 0,0 L 185,0 C 125,65 82,115 0,142 Z" fill="url(#auth-wave-top)" />
+            <path d="M 0,132 C 80,104 128,54 176,0" fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.2" />
+            <path d="M 0,748 C 95,708 195,768 305,786 C 345,792 372,786 390,778 L 390,844 L 0,844 Z" fill="url(#auth-wave-bottom)" />
+            <path d="M 0,748 C 95,708 195,768 305,786 C 345,792 372,786 390,778" fill="none" stroke="#FFFFFF" strokeOpacity="0.42" strokeWidth="1.2" />
+          </svg>
+          {/* Marca-d'água discreta de contorno de carteira */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#287ED1"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="pointer-events-none select-none absolute right-2 bottom-9 w-[148px] h-[148px] -rotate-12 z-0 opacity-[0.045]"
+          >
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            <circle cx="17.5" cy="14" r="0.6" />
+          </svg>
+        </>
       )}
       {isMobile ? (
         <div className="w-full max-w-md p-4 flex flex-col pb-16 relative z-10">
           {formContent}
           <Footer
             isMobile={isMobile}
-            className="fixed bottom-0 left-0 right-0 py-2 bg-transparent z-50 m-0 text-xs"
+            className="fixed bottom-0 left-0 right-0 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-transparent z-50 m-0 text-xs"
             user={null}
           />
         </div>
@@ -767,7 +815,7 @@ export default function Auth() {
                 className="btn-3d btn-3d-icon p-3 rounded-2xl flex items-center justify-center border-none cursor-default h-12 w-12"
                 style={{ "--cor-topo": "#FFFFFF", "--cor-base": "#F1F5F9" } as any}
               >
-                <UserCheck className="h-6 w-6 text-[#1E40AF] shrink-0" strokeWidth={2.2} />
+                <UserCheck className="h-6 w-6 text-[#1675CC] shrink-0" strokeWidth={2.2} />
               </div>
             </div>
             <AlertDialogTitle className="text-center text-xl font-black text-slate-800 m-0 leading-tight">
@@ -795,10 +843,10 @@ export default function Auth() {
             <AlertDialogCancel
               onClick={handleCancelDuplicate}
               className={cn(
-                "flex-1 rounded-xl btn-3d font-black !text-[#1E40AF] border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg mt-0 h-11",
+                "flex-1 rounded-xl btn-3d font-black !text-[#1675CC] border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg mt-0 h-11",
                 isMobile && "h-11 text-lg"
               )}
-              style={{ "--cor-topo": "#E0E7FF", "--cor-base": "#C7D2FE" } as any}
+              style={{ "--cor-topo": "#E4F0FC", "--cor-base": "#CCE2F8" } as any}
             >
               Cancelar
             </AlertDialogCancel>
@@ -808,7 +856,7 @@ export default function Auth() {
                 "flex-1 rounded-2xl btn-3d font-black text-white border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg h-11",
                 isMobile && "h-12 text-lg"
               )}
-              style={{ "--cor-topo": "#0556C3", "--cor-base": "#04469E" } as any}
+              style={{ "--cor-topo": "#1675CC", "--cor-base": "#115EA5" } as any}
             >
               Fazer login
             </AlertDialogAction>
