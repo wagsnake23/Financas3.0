@@ -18,7 +18,7 @@ import TransactionRow from "./TransactionRow";
 import { useNavigate } from "react-router-dom";
 import { CreditCardInvoiceSummary } from "@/components/CreditCardInvoiceSummary";
 import { Database } from "@/integrations/supabase/types";
-import { ArrowUp, ArrowDown, X, Filter } from "lucide-react"; // Importar ícones de seta, X
+import { ArrowUp, ArrowDown, X, Filter, Search, MapPin } from "lucide-react"; // Importar ícones de seta, X
 import { Skeleton } from "@/components/ui/skeleton";
 
 type ReceitaStatus = Database['public']['Enums']['receita_status'];
@@ -561,12 +561,16 @@ export const TransactionList = ({
             className={cn(
               "pl-10 pr-10 rounded-xl transition-all placeholder:font-normal",
               isMobile
-                ? "h-9 border border-solid border-[#B8BEC8] shadow-none outline-none ring-0 focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#B8BEC8] focus-within:ring-0 bg-[#FFFFFF] placeholder:text-gray-400 text-sm"
+                ? "h-9 border border-solid border-[#D5E3F2] shadow-[0_1px_3px_rgba(40,126,209,0.06),inset_0_1px_2px_rgba(15,23,42,0.04)] outline-none ring-0 focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#287ED1]/15 focus-visible:ring-offset-0 focus-visible:border-[#287ED1] bg-[#FFFFFF] placeholder:text-[#8995A5] placeholder:font-normal text-[#263548] text-[14px] font-normal leading-[20px] antialiased"
                 : "h-[42px] border-[#E2E8F0] shadow-sm bg-white focus-visible:ring-0 text-[15px] placeholder:text-slate-500"
             )}
           />
-          <div className="absolute left-4 inset-y-0 flex items-center pointer-events-none z-10">
-            <span className={cn("select-none leading-none", isMobile ? "text-sm text-gray-500" : "text-[16px] text-slate-500 font-medium")}>🔍</span>
+          <div className="absolute left-3.5 inset-y-0 flex items-center pointer-events-none z-10">
+            {isMobile ? (
+              <Search className="h-4 w-4 text-[#287ED1]" strokeWidth={2.1} aria-hidden="true" />
+            ) : (
+              <span className="select-none leading-none text-[16px] text-slate-500 font-medium">🔍</span>
+            )}
           </div>
           {localSearch && (
             <button
@@ -726,7 +730,7 @@ export const TransactionList = ({
         <div 
           ref={scrollContainerRef}
           className={cn(
-            isMobile ? "mt-0 bg-[#FFFFFF] flex-1 overflow-y-auto no-scrollbar" : "mt-1 w-full max-h-[68vh] overflow-y-auto no-scrollbar"
+            isMobile ? "mt-0 bg-transparent flex-1 overflow-y-auto no-scrollbar" : "mt-1 w-full max-h-[68vh] overflow-y-auto no-scrollbar"
           )}
           style={isMobile ? {
             marginLeft: "calc(-1 * clamp(18px, 4vw, 32px))",
@@ -769,12 +773,12 @@ export const TransactionList = ({
                           paddingRight: "clamp(18px, 4vw, 32px)"
                         }}
                       >
-                        <div className="h-[1px] bg-slate-200/60 flex-1"></div>
-                        <div className="flex items-center gap-1.5 text-[#2B75D6] text-[12px] font-semibold px-3 leading-none">
-                          <span className="text-[12px] leading-none">📍</span>
+                        <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
+                        <div className="flex items-center gap-1.5 text-[#2876B8] bg-[#F1F6FD] border border-[#D5E3F2] rounded-full text-[12px] font-semibold tracking-[-0.01em] px-3 py-1 leading-[16px] shadow-[0_1px_2px_rgba(40,126,209,0.06)] antialiased">
+                          <MapPin className="h-3 w-3 text-[#2876B8] shrink-0" strokeWidth={2.4} />
                           <span>{getTodayMarkerText()}</span>
                         </div>
-                        <div className="h-[1px] bg-slate-200/60 flex-1"></div>
+                        <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
                       </div>
                     )}
                     <TransactionRow
@@ -787,7 +791,7 @@ export const TransactionList = ({
                       queryClient={queryClient}
                       user={user}
                       onToggleStatus={onToggleTransactionStatus}
-                      isLastItem={index === finalDisplayTransactions.length - 1}
+                      isLastItem={index === finalDisplayTransactions.length - 1 || (isMobile && todayMarkerIndex === index + 1)}
                     />
                   </React.Fragment>
                 ))}
@@ -800,12 +804,12 @@ export const TransactionList = ({
                       paddingRight: "clamp(18px, 4vw, 32px)"
                     }}
                   >
-                    <div className="h-[1px] bg-slate-200/60 flex-1"></div>
-                    <div className="flex items-center gap-1.5 text-[#2B75D6] text-[12px] font-semibold px-3 leading-none">
-                      <span className="text-[12px] leading-none">📍</span>
+                    <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
+                    <div className="flex items-center gap-1.5 text-[#2876B8] bg-[#F1F6FD] border border-[#D5E3F2] rounded-full text-[12px] font-semibold tracking-[-0.01em] px-3 py-1 leading-[16px] shadow-[0_1px_2px_rgba(40,126,209,0.06)] antialiased">
+                      <MapPin className="h-3 w-3 text-[#2876B8] shrink-0" strokeWidth={2.4} />
                       <span>{getTodayMarkerText()}</span>
                     </div>
-                    <div className="h-[1px] bg-slate-200/60 flex-1"></div>
+                    <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
                   </div>
                 )}
               </>
@@ -858,7 +862,7 @@ export const TransactionList = ({
         {isMobile && (
           /* Mobile premium bottom bar */
           <div 
-            className="bg-[#FCFCFE] rounded-none overflow-hidden border-t border-slate-300 px-4 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))]"
+            className="bg-[#F8FAFD] rounded-none overflow-hidden border-t border-[#D7E0EA] px-4 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))]"
             style={{ 
               marginLeft: "calc(-1 * clamp(18px, 4vw, 32px))", 
               marginRight: "calc(-1 * clamp(18px, 4vw, 32px))" 
@@ -983,9 +987,9 @@ export const TransactionList = ({
               </div>
 
               {/* LINHAS 2 E 3: INDICADORES */}
-              <div className="grid grid-cols-3 w-full pt-1">
+              <div className="grid grid-cols-3 w-full pt-1 divide-x divide-[#D7E0EA]/80">
                 {/* Coluna 1 */}
-                <div className="flex flex-col items-start text-left">
+                <div className="flex flex-col items-start text-left pr-2">
                   <span className="text-[13px] text-slate-700 font-medium whitespace-nowrap">
                     {filterType === 'expense' ? 'Pago' : 'Receitas'}
                   </span>
@@ -995,7 +999,7 @@ export const TransactionList = ({
                 </div>
 
                 {/* Coluna 2 */}
-                <div className="flex flex-col items-center text-center">
+                <div className="flex flex-col items-center text-center px-2">
                   <span className="text-[13px] text-slate-700 font-medium whitespace-nowrap">
                     {filterType === 'income' ? 'Pendente' : 'Despesas'}
                   </span>
@@ -1008,7 +1012,7 @@ export const TransactionList = ({
                 </div>
 
                 {/* Coluna 3 */}
-                <div className="flex flex-col items-end text-right">
+                <div className="flex flex-col items-end text-right pl-2">
                   <span className="text-[13px] text-slate-700 font-medium whitespace-nowrap">
                     Saldo
                   </span>

@@ -151,8 +151,8 @@ export const Navigation = () => {
     };
   }, [isMobile]);
 
-  // Cor única fixa para o topo de todas as páginas no mobile (limitação do WebAPK)
-  const pageTopColor = "#FAFAFA";
+  // Cor única fixa para o topo de todas as páginas no mobile (integração contínua com status bar)
+  const pageTopColor = "#F8FAFD";
 
   // Texto/ícones sempre escuros pois o fundo agora é sempre claro
   const mobileTextColor = "text-slate-800";
@@ -178,7 +178,7 @@ export const Navigation = () => {
           : "h-[72px] text-white"
       )}
       style={isMobile ? {
-        backgroundColor: isDarkPage ? "transparent" : pageTopColor,
+        backgroundColor: pageTopColor,
         paddingTop: "env(safe-area-inset-top)",
         height: "calc(3.5rem + env(safe-area-inset-top))"
       } : {
@@ -372,7 +372,7 @@ export const Navigation = () => {
                       className="w-[85%] max-w-[340px] p-0 [&>button]:hidden flex flex-col h-full bg-white shadow-2xl border-l-0"
                     >
                       {/* Cabeçalho Integrado com Dashboard */}
-                      <div className="relative px-5 py-4 flex items-center w-full bg-[linear-gradient(to_bottom,#FAFAFA_0px,#FAFAFA_10px,#fcfdff_20px,#f9fbfe_30px,#f6fafe_40px,#f4f8ff_60px,#f4f8ff_100%)] border-b border-[rgba(180,200,230,0.5)] shadow-[0_4px_20px_rgba(15,23,42,0.04)] overflow-hidden shrink-0 rounded-bl-[20px] min-h-[90px]">
+                      <div className="relative px-5 py-4 flex items-center w-full bg-[linear-gradient(to_bottom,#F8FAFD_0%,#F6FAFE_45%,#F4F8FF_100%)] border-b border-[rgba(180,200,230,0.5)] shadow-[0_4px_20px_rgba(15,23,42,0.04)] overflow-hidden shrink-0 rounded-bl-[20px] min-h-[90px]">
                         <div className="relative z-10 flex items-center w-full gap-[11px] -ml-[3px]">
                           <div 
                             className="h-[56px] w-[56px] rounded-[16px] border-[1.5px] border-[rgba(180,200,230,0.5)] overflow-hidden bg-[#EEF4FF] flex items-center justify-center shrink-0"

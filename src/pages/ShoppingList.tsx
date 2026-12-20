@@ -15,7 +15,7 @@ export default function ShoppingList() {
       <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
-              background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 75%, #F8F9FB 88%, #FCFCFE 100%)"
+              background: isMobile ? "var(--app-background-mobile)" : "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 75%, #F8F9FB 88%, #FCFCFE 100%)"
           }}
       />
       <main className={cn("container-app relative z-20 flex-grow", isMobile ? "pt-4 pb-20 flex flex-col min-h-0 shrink" : "py-8")}>

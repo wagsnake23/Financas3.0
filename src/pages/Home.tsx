@@ -894,11 +894,21 @@ export default function Home() {
                                                 </p>
                                             </div>
                                             <Button
-                                                className="btn-3d px-4 rounded-[11px] font-bold transition-all duration-200 w-[135px] -mr-1 flex items-center justify-center gap-1"
-                                                style={{ "--cor-topo": "#FFFFFF", "--cor-base": "#FFF8F8", border: "1px solid rgba(232, 201, 205, 0.85)", boxShadow: "0 1px 2px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.95)", marginTop: isMobile ? "4px" : undefined, height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", color: "#D9434D" } as any}
+                                                className="px-3.5 rounded-[13px] font-bold transition-all duration-200 hover:-translate-y-[0.5px] active:scale-[0.98] w-[135px] -mr-1 flex items-center justify-center gap-1.5"
+                                                style={{
+                                                    backgroundColor: "rgba(255, 255, 255, 0.88)",
+                                                    backdropFilter: "blur(6px)",
+                                                    border: "1px solid rgba(217, 67, 77, 0.22)",
+                                                    boxShadow: "0 2px 6px rgba(217, 67, 77, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                                                    marginTop: isMobile ? "4px" : undefined,
+                                                    height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px",
+                                                    fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px",
+                                                    color: "#D9434D"
+                                                }}
                                                 onClick={() => navigate(`/lancamentos?type=expense&month=${format(selectedMonth, "yyyy-MM-dd")}`)}
                                             >
-                                                Ver Gastos <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={4} />
+                                                <span>Ver Gastos</span>
+                                                <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
                                             </Button>
                                         </div>
 
@@ -929,7 +939,7 @@ export default function Home() {
                                                 </div>
                                             </div>
                                             <Button
-                                                className="px-4 rounded-[11px] font-bold text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] w-[135px] -mr-1 flex items-center justify-center gap-1"
+                                                className="px-4 rounded-[13px] font-bold text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] w-[135px] -mr-1 flex items-center justify-center gap-1"
                                                 style={{ height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", background: "linear-gradient(180deg, #F0646B 0%, #D9434D 100%)", boxShadow: "0 1px 2px rgba(217, 67, 77, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(140, 32, 42, 0.18)" }}
                                                 onClick={() => navigate("/despesas")}
                                             >
@@ -979,11 +989,21 @@ export default function Home() {
                                                 </p>
                                             </div>
                                             <Button
-                                                className="btn-3d px-4 rounded-[11px] font-bold transition-all duration-200 w-[135px] -mr-1 flex items-center justify-center gap-1"
-                                                style={{ "--cor-topo": "#FFFFFF", "--cor-base": "#F7FCF9", border: "1px solid rgba(200, 223, 212, 0.85)", boxShadow: "0 1px 2px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.95)", marginTop: isMobile ? "4px" : undefined, height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", color: "#159B62" } as any}
+                                                className="px-3.5 rounded-[13px] font-bold transition-all duration-200 hover:-translate-y-[0.5px] active:scale-[0.98] w-[135px] -mr-1 flex items-center justify-center gap-1.5"
+                                                style={{
+                                                    backgroundColor: "rgba(255, 255, 255, 0.88)",
+                                                    backdropFilter: "blur(6px)",
+                                                    border: "1px solid rgba(21, 155, 98, 0.22)",
+                                                    boxShadow: "0 2px 6px rgba(21, 155, 98, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                                                    marginTop: isMobile ? "4px" : undefined,
+                                                    height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px",
+                                                    fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px",
+                                                    color: "#159B62"
+                                                }}
                                                 onClick={() => navigate(`/lancamentos?type=income&month=${format(selectedMonth, "yyyy-MM-dd")}`)}
                                             >
-                                                Ver Receitas <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={4} />
+                                                <span>Ver Receitas</span>
+                                                <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
                                             </Button>
                                         </div>
 
@@ -1014,7 +1034,7 @@ export default function Home() {
                                                 </div>
                                             </div>
                                             <Button
-                                                className="px-4 rounded-[11px] font-bold text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] w-[135px] -mr-1 flex items-center justify-center gap-1"
+                                                className="px-4 rounded-[13px] font-bold text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] w-[135px] -mr-1 flex items-center justify-center gap-1"
                                                 style={{ height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", background: "linear-gradient(180deg, #20B978 0%, #078A50 100%)", boxShadow: "0 1px 2px rgba(7, 138, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(5, 86, 50, 0.18)" }}
                                                 onClick={() => navigate("/receitas")}
                                             >

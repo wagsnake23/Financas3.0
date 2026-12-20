@@ -140,9 +140,9 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
     <div className={cn("space-y-3", isMobile && "w-full space-y-1.5")}>
       {/* Subcategoria */}
       <div className={cn("pb-[4px]", isMobile && "space-y-1 !pb-[7px]")}>
-        <Label htmlFor="category" className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>Subcategoria</Label>
+        <Label htmlFor="category" className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>Subcategoria</Label>
         <Select value={category} onValueChange={setCategory}>
-          <SelectTrigger className={cn("input-3d-premium input-white modal-edit-input !text-[#263449] !h-[40px] box-border", getBorderColor("category"), getBorderClass({ isInvalid: validationErrors.category, isValid: validationErrors.category === false }))}>
+          <SelectTrigger className={cn("input-3d-premium input-white modal-edit-input !text-[#263548] !h-[40px] box-border", getBorderColor("category"), getBorderClass({ isInvalid: validationErrors.category, isValid: validationErrors.category === false }))}>
             <SelectValue placeholder="Selecione a subcategoria" />
           </SelectTrigger>
           <SelectContent className="rounded-2xl border-none shadow-xl">
@@ -168,21 +168,21 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
       <div className={cn("grid gap-4 pb-[4px]", isMobile ? "grid-cols-2 gap-2 !pb-[7px]" : "grid-cols-2")}>
         {/* Valor */}
         <div className={cn(isMobile && "space-y-1")}>
-          <Label htmlFor="amount" className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>Valor (R$)</Label>
+          <Label htmlFor="amount" className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>Valor (R$)</Label>
           <CurrencyBR
             value={amount}
             onChange={(v) => {
               setAmount(v);
               setValidationErrors(prev => ({ ...prev, amount: false }));
             }}
-            className={cn("input-3d-premium input-white modal-edit-input !text-[#263449] !h-[40px] box-border", getBorderColor("amount"), getBorderClass({ isInvalid: validationErrors.amount, isValid: validationErrors.amount === false }))}
+            className={cn("input-3d-premium input-white modal-edit-input !text-[#263548] !h-[40px] box-border", getBorderColor("amount"), getBorderClass({ isInvalid: validationErrors.amount, isValid: validationErrors.amount === false }))}
           />
         </div>
 
         {/* Campo Informativo para Despesas (Sempre visível) */}
         {transactionType === "expense" && (
           <div className={cn(isMobile && "space-y-1")}>
-            <Label className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>
+            <Label className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>
               {showInstallmentField ? (tipoPagamento === 'fixo' ? "Recorrência" : "Parcela") : "Tipo"}
             </Label>
             <Input
@@ -197,7 +197,7 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
         {/* Tipo (para Receitas) */}
         {transactionType === "income" && (
           <div className={cn(isMobile && "space-y-1")}>
-            <Label className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>Tipo</Label>
+            <Label className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>Tipo</Label>
             <Input
               value={isRecurringTransaction ? "Recorrente" : "Avulsa"}
               readOnly
@@ -211,12 +211,12 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
       {/* Forma de Pagamento */}
       {transactionType === "expense" && (
         <div className={cn("pb-[4px]", isMobile && "space-y-1 !pb-[7px]")}>
-          <Label className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>Forma de Pagamento</Label>
+          <Label className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>Forma de Pagamento</Label>
           <Select
             value={selectValue}
             onValueChange={handleFormaPagamentoChange}
           >
-            <SelectTrigger className={cn("input-3d-premium input-white modal-edit-input !text-[#263449] !h-[40px] box-border", getBorderColor("formaPagamento"), getBorderColor("cartaoId"), getBorderClass({ isInvalid: validationErrors.formaPagamento || validationErrors.cartaoId, isValid: validationErrors.formaPagamento === false && validationErrors.cartaoId === false }))}>
+            <SelectTrigger className={cn("input-3d-premium input-white modal-edit-input !text-[#263548] !h-[40px] box-border", getBorderColor("formaPagamento"), getBorderColor("cartaoId"), getBorderClass({ isInvalid: validationErrors.formaPagamento || validationErrors.cartaoId, isValid: validationErrors.formaPagamento === false && validationErrors.cartaoId === false }))}>
               <SelectValue placeholder="Selecione a forma de pagamento" />
             </SelectTrigger>
             <SelectContent className="rounded-2xl border-none shadow-xl">
@@ -246,7 +246,7 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
 
       {/* Data (abaixo de Valor e Parcela) */}
       <div className={cn("relative pb-[4px]", isMobile && "space-y-1 !pb-[7px]")}>
-        <Label htmlFor="date" className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>Data</Label>
+        <Label htmlFor="date" className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>Data</Label>
 
         <div className="relative w-full">
           <Button
@@ -254,7 +254,7 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
             variant={"outline"}
             onClick={() => setIsCalendarOpen(!isCalendarOpen)}
             className={cn(
-              "w-full justify-start pl-3 text-left font-normal input-3d-premium input-white modal-edit-input !text-[#263449] !h-[40px] box-border",
+              "w-full justify-start pl-3 text-left font-medium input-3d-premium input-white modal-edit-input !text-[#263548] !h-[40px] box-border",
               !date && "text-muted-foreground",
               getBorderColor("date"),
               getBorderClass({ isInvalid: validationErrors.date, isValid: validationErrors.date === false })
@@ -275,7 +275,7 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
 
       {/* Campo de Descrição re-adicionado e verificado para editabilidade e exibição */}
       <div className={cn(isMobile && "space-y-1")}>
-        <Label htmlFor="description" className={cn("text-[#64748B] font-semibold", isMobile ? "text-xs -mb-[2px] block" : "mb-0.5 inline-block")}>Descrição</Label>
+        <Label htmlFor="description" className={cn("text-[#526174] font-semibold", isMobile ? "text-[13px] -mb-[2px] block" : "mb-0.5 inline-block")}>Descrição</Label>
         <div className="relative w-full">
           <Textarea
             id="description"
@@ -301,12 +301,13 @@ export const TransactionDetailsFields: React.FC<TransactionDetailsFieldsProps> =
             rows={2}
             maxLength={100}
             className={cn(
-              "resize-y input-3d-premium input-white modal-edit-input !text-[#263449] !pb-6",
+              "resize-y input-3d-premium input-white modal-edit-input !text-[#263548] !px-3 !py-2 !pb-6",
+              isMobile && "!min-h-[65px] h-[65px] !py-1.5 !pb-5",
               getBorderColor("description")
             )}
             disabled={false}
           />
-          <div className="absolute bottom-1.5 right-2 text-[11px] font-medium text-[#64748B] pointer-events-none">
+          <div className={cn("absolute right-2.5 text-[11px] font-medium text-[#8995A5] pointer-events-none", isMobile ? "bottom-1.5" : "bottom-2")}>
             {description.length}/100
           </div>
         </div>

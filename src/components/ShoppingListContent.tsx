@@ -623,8 +623,16 @@ export const ShoppingListContent: React.FC<ShoppingListContentProps> = ({
                     <img
                       src="/empty/cart.webp"
                       alt="Carrinho vazio"
-                      className="w-[340px] max-w-[90vw] h-auto object-contain opacity-95"
-                      style={{
+                      className={cn(
+                        "w-[340px] max-w-[90vw] h-auto object-contain",
+                        isMobile ? "opacity-100" : "opacity-95"
+                      )}
+                      style={isMobile ? {
+                        maskImage: "radial-gradient(ellipse at center, black 46%, transparent 88%)",
+                        WebkitMaskImage: "radial-gradient(ellipse at center, black 46%, transparent 88%)",
+                        mixBlendMode: "multiply",
+                        filter: "brightness(1.04) contrast(1.04)"
+                      } : {
                         maskImage: "radial-gradient(ellipse at center, black 50%, transparent 100%)",
                         WebkitMaskImage: "radial-gradient(ellipse at center, black 50%, transparent 100%)",
                         mixBlendMode: "multiply"

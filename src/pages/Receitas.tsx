@@ -659,7 +659,7 @@ export default function Receitas() {
         !isMobile && "global-bg"
       )}
       style={isMobile ? {
-        background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 48px, #FFFFFF 110px, #FFFFFF calc(100% - 120px), #FCFCFE 100%)"
+        background: "var(--app-background-mobile)"
       } : undefined}
     >
 

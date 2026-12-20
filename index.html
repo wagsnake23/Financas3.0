@@ -14,7 +14,7 @@
       })();
     </script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Controle Financeiro Pessoal</title>
     <meta
       name="description"
@@ -35,7 +35,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="theme-color" content="#FAFAFA" />
+    <meta name="theme-color" content="#F8FAFD" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Minhas Finanças" />
     <!-- End PWA and Favicon Configuration -->
 
     <!-- Font Preload -->
@@ -67,10 +72,11 @@
     <!-- Splash Screen institucional — HTML/CSS puro para exibição instantânea antes do React -->
     <div id="splash-screen" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.35s ease-out;will-change:opacity;">
       <img src="/icons/logo.png" alt="" width="80" height="80" style="margin-bottom:18px;" />
-      <div style="font-family:'Inter',system-ui,-apple-system,sans-serif;font-weight:800;font-size:22px;color:#0556C3;letter-spacing:0.3px;line-height:1;">Minhas Finança<span style="color:#22c55e;text-shadow:0 0 12px rgba(34,197,94,0.4);">$</span></div>
+      <div style="font-family:'Inter',system-ui,-apple-system,sans-serif;font-weight:900;font-size:22px;color:#1675CC;letter-spacing:0.3px;line-height:1;"><span class="splash-brand-title">Minhas Finança</span><span style="color:#22B573;font-weight:600;text-shadow:0 0 10px rgba(34,181,115,0.28);">$</span></div>
       <div style="font-family:'Inter',system-ui,-apple-system,sans-serif;font-weight:400;font-size:13px;color:#64748B;margin-top:6px;">Controle Financeiro</div>
       <div class="splash-spinner" style="margin-top:36px;"></div>
       <style>
+        .splash-brand-title{background:linear-gradient(180deg,#188CF2 0%,#096AD4 54%,#024DA8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,56,128,.24)) drop-shadow(0 2px 3px rgba(6,98,201,.12)) drop-shadow(0 0 5px rgba(6,98,201,.08))}
         .splash-spinner{width:26px;height:26px;border:3px solid #E2E8F0;border-top-color:#010856;border-radius:50%;animation:splash-spin .8s linear infinite}
         @keyframes splash-spin{to{transform:rotate(360deg)}}
       </style>

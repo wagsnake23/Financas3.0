@@ -226,7 +226,7 @@ export default function Profile() {
           <div
               className="absolute inset-0 z-10 pointer-events-none"
               style={{
-                  background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 75%, #F8F9FB 88%, #FCFCFE 100%)"
+                  background: "var(--app-background-mobile)"
               }}
           />
       )}

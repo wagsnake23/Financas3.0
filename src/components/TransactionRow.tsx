@@ -2,6 +2,7 @@ import React, { memo } from "react";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Transaction, AppCategory, TransactionType } from "@/types/finance";
 import DynamicIcon from "./DynamicIcon";
+import { getCardEmoji } from "@/lib/cardEmojis";
 import { cn, formatCurrency } from "@/lib/utils";
 import { Tables } from "@/integrations/supabase/types";
 import { format } from "date-fns";
@@ -82,45 +83,41 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
       if (fp === "cartao") {
         const cartao = cartoes.find(c => c.id === transaction.cartao_id);
         const name = cartao ? cartao.nome : "Cartão";
-        let icon = "💳";
-        const lowerName = name.toLowerCase();
-        if (lowerName.includes("pix")) {
-          icon = "🪙";
-        } else if (lowerName.includes("dinheiro") || lowerName.includes("cash")) {
-          icon = "💵";
-        } else if (lowerName.includes("boleto")) {
-          icon = "🧾";
-        } else if (lowerName.includes("conta") || lowerName.includes("banco") || lowerName.includes("bancária")) {
-          icon = "🏦";
-        }
+        const icon = cartao ? getCardEmoji(cartao) : "💳";
         return {
           icon,
-          name
+          name,
+          isCard: true,
         };
       } else if (fp === "pix") {
         return {
           icon: "🪙",
-          name: "Pix"
+          name: "Pix",
+          isCard: false,
         };
       } else if (fp === "dinheiro" || fp === "cash") {
         return {
           icon: "💵",
-          name: "Dinheiro"
+          name: "Dinheiro",
+          isCard: false,
         };
       } else if (fp === "boleto") {
         return {
           icon: "🧾",
-          name: "Boleto"
+          name: "Boleto",
+          isCard: false,
         };
       } else if (fp === "debit") {
         return {
           icon: "💳",
-          name: "Débito"
+          name: "Débito",
+          isCard: false,
         };
       } else if (fp === "credit") {
         return {
           icon: "💳",
-          name: "Crédito"
+          name: "Crédito",
+          isCard: false,
         };
       } else if (fp) {
         const name = fp.charAt(0).toUpperCase() + fp.slice(1);
@@ -137,12 +134,14 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
         }
         return {
           icon,
-          name
+          name,
+          isCard: false,
         };
       }
       return {
         icon: "",
-        name: ""
+        name: "",
+        isCard: false,
       };
     })();
 
@@ -159,6 +158,9 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
       }
       if (transaction.type === 'income') {
         return "Receita";
+      }
+      if (transaction.forma_pagamento === "cartao" || transaction.forma_pagamento === "pix") {
+        return "";
       }
       const isDebit =
         transaction.forma_pagamento === "debit" ||
@@ -179,8 +181,8 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
       <div
         onClick={() => onEditTransaction(transaction)}
         className={cn(
-          "py-[13px] flex flex-col justify-center animate-fade-in active:bg-gray-50 transition-colors bg-white",
-          !isLastItem && "border-b border-slate-300"
+          "py-[13px] flex flex-col justify-center animate-fade-in active:bg-[#EDF4FC]/60 transition-colors bg-transparent",
+          !isLastItem && "lancamentos-mobile-divider"
         )}
         style={{
           paddingLeft: "clamp(18px, 4vw, 32px)",
@@ -191,26 +193,40 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           
           {/* --- LINHA 1 --- */}
           {/* Data e Separador */}
-          <div className="col-start-1 row-start-1 flex items-baseline gap-[5px] shrink-0">
-            <span className="text-[13px] text-slate-700 font-medium whitespace-nowrap">
+          <div className="col-start-1 row-start-1 flex items-center gap-[5px] shrink-0">
+            <span className="text-[15px] font-semibold text-[#334155] leading-[19px] tracking-[-0.015em] whitespace-nowrap antialiased">
               {formattedDate}
             </span>
             <span className="text-[12px] text-slate-300 font-light">|</span>
           </div>
           
           {/* Pagamento e Parcela */}
-          <div className="col-start-2 row-start-1 flex items-baseline gap-[5px] min-w-0">
+          <div className="col-start-2 row-start-1 flex items-center gap-[5px] min-w-0">
             {paymentDetails.name && (
-              <span className="text-[13px] text-slate-700 font-medium truncate">
+              <span className="text-[13px] font-semibold text-[#2876B8] leading-[18px] tracking-[-0.01em] truncate antialiased">
                 {paymentDetails.name}
               </span>
+            )}
+            {paymentDetails.icon && (
+              paymentDetails.isCard ? (
+                <span className="shrink-0 inline-flex items-center justify-center w-[15px] h-[15px]">
+                  <DynamicIcon
+                    name={paymentDetails.icon}
+                    className="w-[14px] h-[14px] object-contain text-[13px] leading-none"
+                  />
+                </span>
+              ) : (
+                <span className="text-[12px] leading-none shrink-0 select-none">
+                  {paymentDetails.icon}
+                </span>
+              )
             )}
             {cardOrPaymentType && (
               <>
                 {paymentDetails.name && (
-                  <span className="text-[13px] text-slate-700 font-medium shrink-0">•</span>
+                  <span className="text-[12px] text-slate-400 font-medium shrink-0">•</span>
                 )}
-                <span className="text-[13px] text-slate-700 font-medium shrink-0">
+                <span className="text-[12.5px] font-medium text-[#5A6B82] leading-[18px] tabular-nums shrink-0 antialiased">
                   {cardOrPaymentType}
                 </span>
               </>
@@ -220,12 +236,12 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           {/* Valor */}
           <div className="col-start-3 row-start-1 flex items-baseline justify-end shrink-0">
             <span className={cn(
-              "font-semibold tracking-tight whitespace-nowrap leading-none flex items-baseline gap-[3px]",
+              "font-bold tracking-[-0.02em] whitespace-nowrap leading-[20px] flex items-baseline gap-[3px] tabular-nums antialiased",
               transaction.type === 'income' ? "text-[#059669]" :
               transaction.status === "Recebida" ? "text-slate-500" : "text-[#E15A5A]"
             )}>
-              <span className="text-[10.5px] font-medium opacity-[0.65]">{currencySymbol}</span>
-              <span className={cn("text-[14px]", transaction.type !== 'income' && transaction.status === "Recebida" && "text-slate-700")}>
+              <span className="text-[11px] font-semibold opacity-75">{currencySymbol}</span>
+              <span className={cn("text-[15px] font-bold", transaction.type !== 'income' && transaction.status === "Recebida" && "text-slate-700")}>
                 {valueStr}
               </span>
             </span>
@@ -243,12 +259,12 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           </div>
 
           {/* Título e Subtítulo */}
-          <div className="col-start-2 row-start-2 flex flex-col min-w-0 justify-center -mt-[2px]">
-            <span className="font-medium text-slate-700 text-[14px] tracking-tight leading-[16px] truncate">
+          <div className="col-start-2 row-start-2 flex flex-col min-w-0 justify-center -mt-[1px]">
+            <span className="font-semibold text-[#263548] text-[14px] tracking-[-0.01em] leading-[19px] truncate antialiased">
               {categoryName}
             </span>
             {transaction.description && (
-              <span className="text-[12px] text-slate-400 font-normal line-clamp-1 truncate mt-[6px] leading-none">
+              <span className="text-[12px] text-[#8995A5] font-normal line-clamp-1 truncate mt-[3px] leading-[16px] antialiased">
                 {transaction.description}
               </span>
             )}
@@ -257,8 +273,8 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           {/* Status Toggle */}
           <div className="col-start-3 row-start-2 flex flex-col items-end shrink-0 ml-3 justify-center">
             <span className={cn(
-              "text-[11px] tracking-wide leading-none mb-[5px] font-medium",
-              transaction.status === "Recebida" ? "text-[#10B955]/70" : "text-slate-500"
+              "text-[12px] tracking-[0.01em] leading-[14px] mb-[4px] font-medium antialiased",
+              transaction.status === "Recebida" ? "text-[#10B955]/80" : "text-slate-500"
             )}>
               {transaction.status === "Recebida" ? (transaction.type === "income" ? "Recebido" : "Pago") : "Pendente"}
             </span>
@@ -268,15 +284,20 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
                 onToggleStatus(transaction.id, transaction.type, newStatus);
               }}
               className={cn(
-                "w-[38px] h-[19px] rounded-full p-[2px] transition-all duration-300 cursor-pointer flex items-center",
+                "w-[38px] h-[19px] rounded-full p-[1px] border transition-all duration-300 cursor-pointer flex items-center",
                 transaction.status === "Recebida"
-                  ? "bg-[#22C55E]/90"
-                  : "bg-slate-300"
+                  ? "bg-[#22C55E] border-[#16A34A]/40"
+                  : "bg-[#E5EAF1] border-[#CBD5E1]"
               )}
+              style={{
+                boxShadow: transaction.status === "Recebida"
+                  ? "inset 0 2px 3px rgba(6, 78, 59, 0.20), inset 0 1px 1px rgba(6, 78, 59, 0.12)"
+                  : "inset 0 2px 3px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(15, 23, 42, 0.08)",
+              }}
             >
               <div
                 className={cn(
-                  "w-[15px] h-[15px] rounded-full transition-transform duration-300 bg-white",
+                  "w-[15px] h-[15px] rounded-full transition-transform duration-300 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.95)]",
                   transaction.status === "Recebida"
                     ? "translate-x-[19px]"
                     : "translate-x-0"

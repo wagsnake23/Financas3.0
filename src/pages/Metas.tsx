@@ -17,7 +17,7 @@ import { useCategories } from "@/hooks/useCategories";
 import { cn, getBorderClass, formatCurrency } from "@/lib/utils";
 import { format, addMonths, differenceInMonths } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, CheckCircle2 } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DatePickerModal } from "@/components/ui/DatePickerModal";
@@ -195,6 +195,10 @@ export default function Metas() {
       };
     });
   }, [metas, allCategories, realizadoMap]);
+
+  // Ordenação visual: metas pendentes primeiro, alcançadas depois (sem alterar os registros originais)
+  const metasEmAndamento = useMemo(() => calculatedMetas.filter(m => !m.concluida), [calculatedMetas]);
+  const metasAlcancadas = useMemo(() => calculatedMetas.filter(m => m.concluida), [calculatedMetas]);
 
   // Stats
   const stats = useMemo(() => {
@@ -701,7 +705,7 @@ export default function Metas() {
           <div
               className="absolute inset-0 z-10 pointer-events-none"
               style={{
-                  background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 75%, #F8F9FB 88%, #FCFCFE 100%)"
+                  background: "var(--app-background-mobile)"
               }}
           />
       )}
@@ -803,15 +807,9 @@ export default function Metas() {
 
             {/* Metas List */}
             <div className="mt-2">
-              <h2 className="text-xl font-extrabold text-[#B95521] mb-4 px-0.5">🎯 Minhas Metas</h2>
-              <div className="space-y-5 max-h-[560px] overflow-y-auto no-scrollbar px-1 py-1 -mx-1">
-                {calculatedMetas.length === 0 ? (
-                  <p className="text-muted-foreground text-center py-12 bg-white/50 rounded-2xl border border-dashed border-gray-200">
-                    Nenhuma meta cadastrada ainda.
-                  </p>
-                ) : (
-                  calculatedMetas.map((meta) => renderMetaCard(meta))
-                )}
+              <h2 className="text-xl font-extrabold text-[#B95521] mb-3 px-0.5">🎯 Minhas Metas</h2>
+              <div className="max-h-[560px] overflow-y-auto no-scrollbar px-1 py-1 -mx-1">
+                {renderGroupedMetas(false)}
               </div>
             </div>
 
@@ -916,15 +914,9 @@ export default function Metas() {
                   className="p-6 rounded-[24px] shadow-sm border border-[rgba(0,0,0,0.06)] card-saldo text-card-foreground h-full"
                   style={minhasMetasCardStyle}
                 >
-                  <h2 className="text-2xl font-extrabold text-[#B95521] mb-6">🎯 Minhas Metas</h2>
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start lg:max-h-[480px] lg:overflow-y-auto lg:pr-2 custom-scrollbar">
-                    {calculatedMetas.length === 0 ? (
-                      <p className="text-muted-foreground text-center py-12 bg-white/50 rounded-2xl border border-dashed border-gray-200 lg:col-span-2">
-                        Nenhuma meta cadastrada ainda.
-                      </p>
-                    ) : (
-                      calculatedMetas.map((meta) => renderMetaCard(meta))
-                    )}
+                  <h2 className="text-2xl font-extrabold text-[#B95521] mb-5">🎯 Minhas Metas</h2>
+                  <div className="lg:max-h-[480px] lg:overflow-y-auto lg:pr-2 custom-scrollbar">
+                    {renderGroupedMetas(true)}
                   </div>
                 </Card>
               </div>
@@ -1053,6 +1045,56 @@ export default function Metas() {
 
   // ==================== RENDER HELPERS ====================
 
+  function renderGroupedMetas(isDesktopGrid: boolean) {
+    if (calculatedMetas.length === 0) {
+      return (
+        <p className="text-muted-foreground text-center py-12 bg-white/50 rounded-2xl border border-dashed border-gray-200">
+          Nenhuma meta cadastrada ainda.
+        </p>
+      );
+    }
+
+    const listClass = isDesktopGrid
+      ? "grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start"
+      : "space-y-3";
+
+    return (
+      <div className="space-y-4">
+        {metasEmAndamento.length > 0 && (
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 px-0.5">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-[#287ED1]">
+                Metas em andamento
+              </span>
+              <span className="inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full bg-[#EFF6FD] border border-[#D5E3F2] text-[11px] font-bold text-[#287ED1] tabular-nums leading-none">
+                {metasEmAndamento.length}
+              </span>
+            </div>
+            <div className={listClass}>
+              {metasEmAndamento.map((meta) => renderMetaCard(meta))}
+            </div>
+          </div>
+        )}
+
+        {metasAlcancadas.length > 0 && (
+          <div className={cn("space-y-2.5", metasEmAndamento.length > 0 && "pt-3 border-t border-[#E3EAF2]")}>
+            <div className="flex items-center gap-2 px-0.5">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-[#159B70]">
+                Metas alcançadas
+              </span>
+              <span className="inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full bg-[#E4F4EC] border border-[#C6E9D8] text-[11px] font-bold text-[#159B70] tabular-nums leading-none">
+                {metasAlcancadas.length}
+              </span>
+            </div>
+            <div className={listClass}>
+              {metasAlcancadas.map((meta) => renderMetaCard(meta))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   function renderMetaCard(meta: typeof calculatedMetas[0]) {
     const catName = meta.subcategoria?.nome || "Meta";
     const catIcon = meta.subcategoria?.icone || "🎯";
@@ -1062,136 +1104,156 @@ export default function Metas() {
       <div
         key={meta.id}
         onClick={() => { if (isMobile) handleEditClick(meta); }}
-        className="relative group overflow-hidden transition-all duration-300 py-[14px] px-4 rounded-[16px] border border-[rgba(0,0,0,0.08)] shadow-sm cursor-pointer active:scale-[0.98] h-fit"
-        style={{ backgroundColor: "#FFFFFF" }}
+        className="relative group overflow-hidden transition-all duration-200 py-3 px-3.5 rounded-[16px] cursor-pointer active:scale-[0.985] h-fit"
+        style={{
+          backgroundColor: "#FFFFFF",
+          border: "1px solid #D5E3F2",
+          boxShadow: "0 4px 14px -4px rgba(40, 126, 209, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(213, 227, 242, 0.45)",
+        }}
       >
-        {/* Top: Icon, Name, Category + Edit button */}
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-start gap-[5px] -ml-1.5">
-            <DynamicIcon name={catIcon} className="h-9 w-9 text-[30px] leading-none" style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.15))" }} />
-            <div className="flex flex-col">
-              <h3 className="font-bold text-gray-800 leading-tight text-base">{catName}</h3>
-              <p className="text-xs text-gray-600 font-bold">{parentName}</p>
+        {/* Top: Icon, Name, Category + Edit & Delete buttons */}
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <div className="flex items-center justify-center shrink-0 h-8 w-8">
+              <DynamicIcon name={catIcon} className="h-7 w-7 text-[25px] leading-none" />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <h3 className="font-bold text-[#263548] leading-tight text-[15.5px] sm:text-[16px] truncate">
+                {catName}
+              </h3>
+              {parentName && (
+                <p className="text-[12px] text-[#8995A5] font-medium leading-none mt-[2px] truncate">
+                  {parentName}
+                </p>
+              )}
             </div>
           </div>
-          {isMobile ? (
+
+          <div className="flex items-center gap-1.5 shrink-0">
             <Button
               type="button"
               size="icon"
               onClick={(e) => { e.stopPropagation(); handleEditClick(meta); }}
-              className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium !border-slate-400/60 border hover:bg-slate-50 h-8 w-8 text-sm"
+              className="p-0 flex items-center justify-center rounded-[10px] transition-all active:scale-95 flex-shrink-0 !opacity-100 bg-[#EFF6FD] hover:bg-[#E1EFFB] border border-[#D5E3F2] shadow-[0_1px_2px_rgba(40,126,209,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] h-8 w-8"
+              title="Editar meta"
+              aria-label="Editar meta"
             >
-              <span className="text-base">✏️</span>
+              <DynamicIcon name="Pencil" className="text-[#287ED1] h-[14px] w-[14px]" strokeWidth={2.3} />
             </Button>
-          ) : (
-            <div className="flex gap-2.5">
-              <Button
-                type="button"
-                size="icon"
-                onClick={(e) => { e.stopPropagation(); handleEditClick(meta); }}
-                className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-slate-50 border border-slate-100 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-slate-100 h-9 w-9 text-[15px]"
-              >
-                <span>✏️</span>
-              </Button>
-              <Button
-                type="button"
-                size="icon"
-                onClick={(e) => { e.stopPropagation(); handleDeleteClick(meta); }}
-                className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-slate-50 border border-slate-100 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-slate-100 h-9 w-9 text-[15px]"
-              >
-                <DynamicIcon name="Trash2" className="text-red-500 h-[18px] w-[18px]" />
-              </Button>
-            </div>
-          )}
+            <Button
+              type="button"
+              size="icon"
+              onClick={(e) => { e.stopPropagation(); handleDeleteClick(meta); }}
+              className="p-0 flex items-center justify-center rounded-[10px] transition-all active:scale-95 flex-shrink-0 !opacity-100 bg-[#FFF0F1] hover:bg-[#FFE3E6] border border-[#F4CDD2] shadow-[0_1px_2px_rgba(217,67,77,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] h-8 w-8"
+              title="Excluir meta"
+              aria-label="Excluir meta"
+            >
+              <DynamicIcon name="Trash2" className="text-[#D9434D] h-[14px] w-[14px]" strokeWidth={2.3} />
+            </Button>
+          </div>
         </div>
 
-        {/* Values */}
-        <div className="flex flex-col gap-3">
-          <div className="space-y-2">
-            {/* Realizado / Objetivo */}
-            <div className="flex items-center justify-between">
-              <div className="flex flex-col">
-                <span className="text-[10px] text-slate-500 font-black uppercase tracking-wider leading-none mb-1">Realizado</span>
-                <span className="font-bold tracking-tight text-2xl" style={{ color: accentColor }}>
-                  {formatCurrency(meta.realizado)}
-                </span>
-              </div>
-              {isMobile && (
-                <Button
-                  type="button"
-                  size="icon"
-                  onClick={(e) => { e.stopPropagation(); handleDeleteClick(meta); }}
-                  className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] input-3d-premium !border-slate-400/60 border hover:bg-slate-50 h-8 w-8 text-sm"
-                >
-                  <DynamicIcon name="Trash2" className="text-red-500 h-[18px] w-[18px]" />
-                </Button>
-              )}
-            </div>
-
-            <div className="text-xs font-bold text-slate-500">
+        {/* Values + Progress */}
+        <div className="flex flex-col">
+          {/* Realizado + Objetivo na mesma linha compacta */}
+          <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5 mb-2">
+            <span className="inline-flex items-baseline gap-[3px] leading-none tabular-nums">
+              <span
+                className={cn(
+                  "text-[16px] font-semibold leading-none",
+                  meta.concluida ? "text-[#3B9E7B]" : "text-[#4B83B5]"
+                )}
+              >
+                R$
+              </span>
+              <span
+                className={cn(
+                  "font-bold tracking-tight text-[22px] sm:text-[23px] leading-none",
+                  meta.concluida ? "text-[#159B70]" : "text-[#2876B8]"
+                )}
+              >
+                {formatCurrency(meta.realizado).replace(/R\$\s?/i, "").trim()}
+              </span>
+            </span>
+            <span className="text-[12px] font-normal text-[#8995A5] leading-none tabular-nums">
               de {formatCurrency(meta.valor_objetivo)}
-            </div>
-
-            {/* Progress bar */}
-            <div className="w-full h-3 bg-orange-100 rounded-full overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-700 ease-out"
-                style={{
-                  width: `${meta.percentual}%`,
-                  background: meta.concluida
-                    ? "linear-gradient(90deg, #22c55e, #16a34a)"
-                    : "linear-gradient(90deg, #FB923C, #EA580C)"
-                }}
-              />
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className={cn("text-sm font-black", meta.concluida ? "text-green-600" : "text-slate-700")}>
-                {meta.concluida ? "🎉 Meta alcançada!" : `${meta.percentual.toFixed(1)}%`}
-              </span>
-              <span className="text-xs font-bold text-slate-400">
-                Faltam {formatCurrency(meta.restante)}
-              </span>
-            </div>
+            </span>
           </div>
 
-          {/* Bottom info */}
-          <div className="flex items-end justify-between">
-            {/* Planejado info */}
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-orange-200/50 shadow-[0_1px_2px_rgba(0,0,0,0.02)]" style={{ color: accentColor, background: accentColorLight }}>
-              <DynamicIcon name="Calendar" className="h-3.5 w-3.5" />
-              <div className="flex flex-col items-start leading-[1.1]">
-                <span className="text-[13px] font-black">{formatCurrency(meta.valor_mensal)}/mês</span>
-                {meta.realizadoMensal > 0 && (
-                  <span className="text-[10px] opacity-70 font-bold">
+          {/* Progress bar (8px) */}
+          <div
+            className="w-full h-2 rounded-full overflow-hidden mb-1.5"
+            style={{ backgroundColor: meta.concluida ? "#E4F4EC" : "#E8EEF5" }}
+          >
+            <div
+              className="h-full rounded-full transition-all duration-700 ease-out"
+              style={{
+                width: `${meta.percentual}%`,
+                background: meta.concluida
+                  ? "#159B70"
+                  : "linear-gradient(90deg, #4B9BE5 0%, #287ED1 100%)"
+              }}
+            />
+          </div>
+
+          {/* Progress info */}
+          <div className="flex items-center justify-between gap-2 min-h-[18px]">
+            {meta.concluida ? (
+              <span className="inline-flex items-center gap-[5px] text-[12.5px] font-bold text-[#159B70] leading-tight">
+                <CheckCircle2 className="h-[15px] w-[15px] text-[#159B70] shrink-0" strokeWidth={2.4} />
+                <span>Meta alcançada!</span>
+              </span>
+            ) : (
+              <>
+                <span className="text-[12.5px] font-bold text-[#287ED1] tabular-nums leading-none">
+                  {meta.percentual.toFixed(1)}%
+                </span>
+                <span className="text-[12px] font-medium text-[#8995A5] tabular-nums leading-none">
+                  Faltam {formatCurrency(meta.restante)}
+                </span>
+              </>
+            )}
+          </div>
+
+          {/* Bottom info: Planejamento mensal e previsão (linha limpa sem badge colorido) */}
+          <div className="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-[#EDF2F8]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <DynamicIcon name="Calendar" className="h-3.5 w-3.5 text-[#287ED1] shrink-0" strokeWidth={2.2} />
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="text-[12.5px] font-bold text-[#263548] tabular-nums truncate">
+                  {formatCurrency(meta.valor_mensal)}/mês
+                </span>
+                {meta.realizadoMensal > 0 && !meta.concluida && (
+                  <span className="text-[10.5px] font-normal text-[#8995A5] tabular-nums truncate">
                     Real: {formatCurrency(meta.realizadoMensal)}/mês
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Previsão */}
-            <div className="text-right">
+            <div className="text-right shrink-0">
               {meta.data_limite ? (
-                <div className="flex flex-col items-end">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase">Limite</span>
-                  <span className="text-[12px] text-slate-500 font-black uppercase tracking-widest">
-                    {format(new Date(meta.data_limite + "T12:00:00"), "MMM/yyyy", { locale: ptBR })}
+                <div className="flex flex-col items-end leading-tight">
+                  <span className="text-[11px] font-normal text-[#8995A5]">
+                    Limite:{" "}
+                    <strong className="font-semibold text-[#526174] uppercase">
+                      {format(new Date(meta.data_limite + "T12:00:00"), "MMM/yyyy", { locale: ptBR })}
+                    </strong>
                   </span>
-                  {meta.ritmoSuficiente !== null && (
-                    <span className={cn("text-[10px] font-bold mt-0.5", meta.ritmoSuficiente ? "text-green-600" : "text-amber-600")}>
-                      {meta.ritmoSuficiente ? "🟢 Ritmo ok" : `⚠️ Precisa ${formatCurrency(meta.valorMensalNecessario || 0)}/mês`}
+                  {meta.ritmoSuficiente !== null && !meta.concluida && (
+                    <span className={cn("text-[10.5px] font-medium mt-0.5", meta.ritmoSuficiente ? "text-[#159B70]" : "text-amber-600")}>
+                      {meta.ritmoSuficiente ? "Ritmo ok" : `Precisa ${formatCurrency(meta.valorMensalNecessario || 0)}/mês`}
                     </span>
                   )}
                 </div>
               ) : (
                 meta.previsaoRestante && !meta.concluida && (
-                  <div className="flex flex-col items-end">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Previsão</span>
-                    <span className="text-[12px] text-slate-500 font-black uppercase tracking-widest">
+                  <span className="text-[11px] font-normal text-[#8995A5] leading-tight">
+                    Previsão:{" "}
+                    <strong className="font-semibold text-[#526174] uppercase">
                       {format(meta.previsaoRestante, "MMM/yyyy", { locale: ptBR })}
-                    </span>
-                  </div>
+                    </strong>
+                  </span>
                 )
               )}
             </div>

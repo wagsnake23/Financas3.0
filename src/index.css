@@ -245,9 +245,14 @@ All colors MUST be HSL.
 
 
 
-  /* Ocultar o cabeÃ§alho da tabela em mobile */
+  /* Ocultar o cabeçalho da tabela em mobile */
   .lancamentos-table-header {
     display: none !important;
+  }
+
+  /* Divisória horizontal padronizada exatamente como o menu lateral mobile (1px solid #D7E3F4) */
+  .lancamentos-mobile-divider {
+    border-bottom: 1px solid #D7E3F4;
   }
 }
 
@@ -1243,20 +1248,37 @@ body {
 
 /* Ajuste de altura (+2px) para os botões de ação (Ver Gastos/Receitas e Nova Despesa/Receita) 
    na Home Mobile, sem afetar desktop nem os botões quadrados de ícone */
+:root {
+  --app-background-mobile: #F8FAFD;
+}
+
 @media (max-width: 767px) {
+  /* Padronização Global do Fundo Azul Gelo Premium — Exclusivamente Mobile (preservando telas de Auth) */
+  html:not(.dark):not(:has(.auth-page-container)) {
+    color-scheme: light;
+  }
+
+  html:not(:has(.auth-page-container)),
+  body:not(:has(.auth-page-container)) {
+    background-color: var(--app-background-mobile) !important;
+  }
+
+  .global-bg {
+    background: var(--app-background-mobile) !important;
+    background-color: var(--app-background-mobile) !important;
+  }
+
   html:has(.home-mobile-page) {
-    background-color: #FAFAFA !important;
+    background-color: var(--app-background-mobile) !important;
   }
 
   body:has(.home-mobile-page) {
-    background-color: #F3F7FC !important;
+    background-color: var(--app-background-mobile) !important;
   }
 
   .home-mobile-page {
-    background-color: #FAFAFA !important;
-    background-image: linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 112px, #F8FAFD 240px, #F6F9FD 62%, #F3F7FC 100%) !important;
-    background-repeat: no-repeat !important;
-    background-size: 100% 100% !important;
+    background-color: var(--app-background-mobile) !important;
+    background-image: none !important;
   }
 
   /* Refinamento visual Home Mobile — Soft Premium Fintech Gradients */
@@ -1694,4 +1716,205 @@ body {
 .editar-cartao-modal .input-3d-premium:disabled {
   opacity: 0.65 !important;
   cursor: not-allowed !important;
+}
+
+/* ==========================================================================
+   Modal Editar Lançamento - Repaginação Visual Premium Fintech
+   Escopo estrito ao modal de edição (.edit-lancamento-modal / #edit-transaction-form)
+   ========================================================================== */
+.edit-lancamento-modal,
+.editar-lancamento-modal {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+.edit-lancamento-modal > button,
+.editar-lancamento-modal > button {
+  background-color: #EE6B73 !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+  width: 30px !important;
+  height: 30px !important;
+  box-shadow: 0 2px 6px rgba(217, 67, 77, 0.18) !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.edit-lancamento-modal > button:hover,
+.editar-lancamento-modal > button:hover {
+  background-color: #E25861 !important;
+}
+
+.edit-lancamento-modal > button svg,
+.editar-lancamento-modal > button svg {
+  width: 15px !important;
+  height: 15px !important;
+  stroke-width: 3 !important;
+}
+
+@media (max-width: 767px) {
+  .edit-lancamento-modal > button svg,
+  .editar-lancamento-modal > button svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke-width: 3.6 !important;
+  }
+}
+
+/* ==========================================================================
+   Modais de Investimentos (Visualização e Novo Aporte) - Acabamento Premium
+   ========================================================================== */
+.view-investment-modal,
+.new-contribution-modal {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+.view-investment-modal > button,
+.new-contribution-modal > button {
+  background-color: #EE6B73 !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  width: 30px !important;
+  height: 30px !important;
+  box-shadow: 0 2px 6px rgba(217, 67, 77, 0.18) !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.view-investment-modal > button:hover,
+.new-contribution-modal > button:hover {
+  background-color: #E25861 !important;
+}
+
+.view-investment-modal > button svg,
+.new-contribution-modal > button svg {
+  width: 17px !important;
+  height: 17px !important;
+  stroke-width: 3.6 !important;
+}
+
+.new-contribution-modal .input-3d-premium {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #263548 !important;
+  border: 1px solid #D6E1ED !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+
+.new-contribution-modal .input-3d-premium::placeholder {
+  color: #A0AAB8 !important;
+  font-weight: 400 !important;
+}
+
+.new-contribution-modal .input-3d-premium:hover:not(:disabled):not(:focus) {
+  border-color: #BACCE0 !important;
+  background-color: #FFFFFF !important;
+}
+
+.new-contribution-modal .input-3d-premium:focus,
+.new-contribution-modal .input-3d-premium:focus-visible {
+  border-color: #287ED1 !important;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.04), 0 0 0 3px rgba(40, 126, 209, 0.14) !important;
+  outline: none !important;
+}
+
+.new-contribution-modal .input-3d-premium.border-destructive {
+  border-color: #ef4444 !important;
+  box-shadow: inset 0 1.5px 3px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.14) !important;
+}
+
+.edit-lancamento-modal label:not([for^="status-"]),
+.editar-lancamento-modal label:not([for^="status-"]),
+#edit-transaction-form label:not([for^="status-"]) {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #526174 !important;
+  line-height: 18px !important;
+  letter-spacing: -0.005em !important;
+  white-space: nowrap !important;
+}
+
+.edit-lancamento-modal .input-3d-premium,
+.editar-lancamento-modal .input-3d-premium,
+#edit-transaction-form .input-3d-premium,
+.edit-lancamento-modal .modal-edit-input,
+.editar-lancamento-modal .modal-edit-input,
+#edit-transaction-form .modal-edit-input {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #263548 !important;
+  font-weight: 500 !important;
+  border: 1px solid #D6E1ED !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+
+.edit-lancamento-modal .input-3d-premium::placeholder,
+.editar-lancamento-modal .input-3d-premium::placeholder,
+#edit-transaction-form .input-3d-premium::placeholder {
+  color: #8995A5 !important;
+  font-weight: 400 !important;
+}
+
+.edit-lancamento-modal .input-3d-premium:hover:not(:disabled):not(:focus):not([data-state="open"]),
+.editar-lancamento-modal .input-3d-premium:hover:not(:disabled):not(:focus):not([data-state="open"]),
+#edit-transaction-form .input-3d-premium:hover:not(:disabled):not(:focus):not([data-state="open"]),
+.edit-lancamento-modal .modal-edit-input:hover:not(:disabled):not(:focus):not([data-state="open"]),
+.editar-lancamento-modal .modal-edit-input:hover:not(:disabled):not(:focus):not([data-state="open"]) {
+  border-color: #BACCE0 !important;
+  background-color: #FFFFFF !important;
+}
+
+.edit-lancamento-modal .input-3d-premium:focus,
+.edit-lancamento-modal .input-3d-premium:focus-within,
+.edit-lancamento-modal .input-3d-premium[data-state="open"],
+.editar-lancamento-modal .input-3d-premium:focus,
+.editar-lancamento-modal .input-3d-premium:focus-within,
+.editar-lancamento-modal .input-3d-premium[data-state="open"],
+#edit-transaction-form .input-3d-premium:focus,
+#edit-transaction-form .input-3d-premium:focus-within,
+#edit-transaction-form .input-3d-premium[data-state="open"],
+.edit-lancamento-modal .modal-edit-input:focus,
+.edit-lancamento-modal .modal-edit-input:focus-within,
+.edit-lancamento-modal .modal-edit-input[data-state="open"] {
+  border-color: #287ED1 !important;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.04), 0 0 0 3px rgba(40, 126, 209, 0.14) !important;
+  outline: none !important;
+}
+
+.edit-lancamento-modal .input-3d-premium:disabled,
+.editar-lancamento-modal .input-3d-premium:disabled,
+#edit-transaction-form .input-3d-premium:disabled,
+.edit-lancamento-modal .modal-info-input,
+.editar-lancamento-modal .modal-info-input,
+#edit-transaction-form .modal-info-input,
+.modal-info-input:disabled {
+  background: #F5F7FA !important;
+  background-color: #F5F7FA !important;
+  border: 1px solid #E1E6ED !important;
+  border-radius: 12px !important;
+  color: #64748B !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+.edit-lancamento-modal .input-3d-premium.border-destructive,
+.edit-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
+.edit-lancamento-modal .input-3d-premium[aria-invalid="true"],
+.editar-lancamento-modal .input-3d-premium.border-destructive,
+.editar-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
+.editar-lancamento-modal .input-3d-premium[aria-invalid="true"],
+#edit-transaction-form .input-3d-premium.border-destructive,
+#edit-transaction-form .input-3d-premium.border-\[\#ef4444\],
+#edit-transaction-form .input-3d-premium[aria-invalid="true"],
+.edit-lancamento-modal .modal-edit-input.border-destructive,
+.edit-lancamento-modal .modal-edit-input.border-\[\#ef4444\],
+.edit-lancamento-modal .modal-edit-input[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+  border-top-color: #dc2626 !important;
+  box-shadow: inset 0 1.5px 3px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.14) !important;
 }

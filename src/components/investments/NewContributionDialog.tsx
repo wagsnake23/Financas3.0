@@ -146,49 +146,41 @@ export const NewContributionDialog: React.FC<NewContributionDialogProps> = ({
       <DialogContent
         className={cn(
           isMobile
-            ? "dialog-mobile w-[96%] max-w-[96%] !rounded-[22px] !px-4 !pb-4"
+            ? "dialog-mobile w-[96%] max-w-[96%] !rounded-[22px] !px-5 !pb-5 !pt-5"
             : "sm:max-w-[420px] !rounded-[22px] !p-6",
-          "shadow-xl border-none"
+          "shadow-none border-none bg-[#FFFFFF] new-contribution-modal"
         )}
         style={{
-          background: "linear-gradient(180deg, #FBFCFE 0%, #F6F8FB 100%)",
-          border: "1px solid rgba(0,0,0,0.06)",
-          boxShadow:
-            "inset 0 1px 0 rgba(255,255,255,0.8), 0 20px 25px -5px rgba(0, 0, 0, 0.1)",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid #E3EAF2",
+          boxShadow: "0 12px 32px rgba(15, 23, 42, 0.10)",
         }}
       >
-        <DialogHeader className="flex flex-row items-center justify-start gap-2.5 pb-2 border-b border-slate-100">
-          <div
-            className="flex items-center justify-center shrink-0 rounded-[12px] h-[38px] w-[38px]"
-            style={{ backgroundColor: "#F6F8FA" }}
-          >
+        <DialogHeader className="flex flex-row items-center justify-start gap-3 pb-3 border-b border-[#E3EAF2] pr-9 space-y-0">
+          <div className="flex items-center justify-center shrink-0 h-[36px] w-[36px]">
             <DynamicIcon
               name={categoryIcon || "TrendingUp"}
-              className="text-primary/80 leading-none h-8 w-8 text-[28px]"
-              style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.15))" }}
+              className="text-[#287ED1] leading-none h-8 w-8 text-[28px]"
             />
           </div>
           <div className="flex flex-col text-left min-w-0">
-            <DialogTitle
-              className="text-lg font-bold text-slate-800 leading-tight truncate"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
+            <DialogTitle className="text-[17px] sm:text-[18px] font-bold text-[#263548] leading-tight truncate">
               {displayName}
             </DialogTitle>
-            <DialogDescription className="text-xs text-slate-500 font-medium leading-normal mt-0.5">
+            <DialogDescription className="text-[12px] text-[#8995A5] font-medium leading-none mt-[3px]">
               Novo Aporte
             </DialogDescription>
           </div>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+        <form onSubmit={handleSubmit} className="space-y-4 pt-1">
           {/* Campo Valor do Aporte */}
           <div className="space-y-1.5">
             <Label
               htmlFor="aporte-amount"
-              className="text-xs font-bold text-slate-700 flex items-center gap-1.5"
+              className="text-[14px] font-medium text-[#64748B] flex items-center gap-1.5 leading-snug"
             >
-              <DynamicIcon name="DollarSign" className="h-3.5 w-3.5 text-blue-600" />
+              <DynamicIcon name="DollarSign" className="h-3.5 w-3.5 text-[#8995A5]" />
               Valor do Aporte
             </Label>
             <div className="relative">
@@ -200,14 +192,14 @@ export const NewContributionDialog: React.FC<NewContributionDialogProps> = ({
                 }}
                 placeholder="R$ 0,00"
                 className={cn(
-                  "w-full h-11 px-3 text-base font-bold rounded-xl border bg-white shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500",
-                  errors.amount ? "border-red-400 bg-red-50/20" : "border-slate-200"
+                  "input-3d-premium w-full h-11 px-3.5 text-[15px] font-semibold text-[#263548] rounded-[12px] bg-white transition-all tabular-nums",
+                  errors.amount && "border-destructive"
                 )}
                 autoFocus
               />
             </div>
             {errors.amount && (
-              <span className="text-[11px] font-semibold text-red-500">
+              <span className="text-[11px] font-medium text-red-500">
                 Informe um valor maior que zero.
               </span>
             )}
@@ -215,8 +207,8 @@ export const NewContributionDialog: React.FC<NewContributionDialogProps> = ({
 
           {/* Campo Data do Aporte */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <DynamicIcon name="Calendar" className="h-3.5 w-3.5 text-blue-600" />
+            <Label className="text-[14px] font-medium text-[#64748B] flex items-center gap-1.5 leading-snug">
+              <DynamicIcon name="Calendar" className="h-3.5 w-3.5 text-[#8995A5]" />
               Data do Aporte
             </Label>
             <Button
@@ -224,19 +216,19 @@ export const NewContributionDialog: React.FC<NewContributionDialogProps> = ({
               variant="outline"
               onClick={() => setIsDatePickerOpen(true)}
               className={cn(
-                "w-full h-11 justify-start text-left font-bold text-sm rounded-xl border bg-white shadow-sm px-3",
-                errors.date ? "border-red-400 bg-red-50/20" : "border-slate-200"
+                "input-3d-premium w-full h-11 justify-start text-left font-semibold text-[15px] text-[#263548] rounded-[12px] bg-white hover:bg-white px-3.5",
+                errors.date && "border-destructive"
               )}
             >
-              <DynamicIcon name="Calendar" className="mr-2 h-4 w-4 text-slate-400" />
+              <DynamicIcon name="Calendar" className="mr-2 h-4 w-4 text-[#287ED1] shrink-0" />
               {date ? (
                 formatInTimeZone(date, TARGET_TIMEZONE, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })
               ) : (
-                <span className="text-muted-foreground font-normal">Selecione a data</span>
+                <span className="text-[#A0AAB8] font-normal">Selecione a data</span>
               )}
             </Button>
             {errors.date && (
-              <span className="text-[11px] font-semibold text-red-500">
+              <span className="text-[11px] font-medium text-red-500">
                 Data do aporte é obrigatória e deve respeitar os limites do investimento.
               </span>
             )}
@@ -256,22 +248,24 @@ export const NewContributionDialog: React.FC<NewContributionDialogProps> = ({
           />
 
           {/* Rodapé com Botões */}
-          <div className="flex items-center gap-2.5 pt-3 border-t border-slate-100">
+          <div className="flex items-center gap-2.5 pt-3 border-t border-[#E3EAF2]">
             <Button
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
-              className="flex-1 rounded-xl btn-3d font-black !text-slate-700 border-none transition-all active:scale-95 h-11 text-sm"
-              style={{ "--cor-topo": "#F1F5F9", "--cor-base": "#E2E8F0" } as any}
+              className="flex-1 rounded-[12px] font-semibold !text-[#526174] bg-[#F5F7FA] hover:bg-[#EBEEF4] border border-[#E3EAF2] transition-all active:scale-[0.98] h-11 text-[14px] sm:text-[15px] shadow-[0_1px_2px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.85)]"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 rounded-xl btn-3d font-black text-white border-none transition-all active:scale-95 h-11 text-sm shadow-md"
-              style={{ "--cor-topo": "#2563EB", "--cor-base": "#1D4ED8" } as any}
+              className="flex-1 rounded-[12px] font-bold !text-white border-none transition-all active:scale-[0.98] hover:brightness-[1.05] h-11 text-[14px] sm:text-[15px]"
+              style={{
+                background: "linear-gradient(180deg, #287ED1 0%, #1768B5 100%)",
+                boxShadow: "0 2px 6px rgba(23, 104, 181, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24)",
+              }}
             >
               {isSubmitting ? "Salvando..." : "Salvar Aporte"}
             </Button>

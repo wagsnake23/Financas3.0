@@ -156,29 +156,22 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
     allSubcategories.find((c) => c.id === investmentToEdit.nome)?.nome || investmentToEdit.nome;
 
   return (
-    <div className={cn(isMobile ? "space-y-3.5" : "space-y-4", isMobile && "w-full mx-auto")}>
-      {/* Cabeçalho: Ícone alinhado ao topo do botão fechar + Bloco de identificação (Nome + Categoria) */}
-      <div className="flex items-start gap-2.5 w-full !mt-0 pr-9">
-        {/* Ícone do investimento: topo alinhado com o botão de fechar e acompanhando visualmente as duas linhas de identificação */}
-        <div
-          className="flex items-center justify-center shrink-0 rounded-[12px] h-[38px] w-[38px] bg-white border border-[rgba(0,0,0,0.06)] shadow-sm"
-        >
+    <div className={cn(isMobile ? "space-y-4" : "space-y-4", isMobile && "w-full mx-auto")}>
+      {/* Cabeçalho: Ícone original sem badge + Bloco de identificação (Nome + Categoria) */}
+      <div className="flex items-center gap-3 w-full !mt-0 pr-9">
+        <div className="flex items-center justify-center shrink-0 h-[36px] w-[36px]">
           <DynamicIcon
             name={allSubcategories.find((c) => c.id === investmentToEdit.nome)?.icone || "MoreHorizontal"}
-            className="h-8 w-8 text-[28px] leading-none text-[#0556C3]"
-            style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.15))" }}
+            className="h-8 w-8 text-[28px] leading-none text-[#287ED1]"
           />
         </div>
 
         {/* Bloco de identificação: Nome na 1ª linha + Categoria compacta na 2ª linha */}
-        <div className="flex flex-col justify-center min-h-[38px] flex-1 min-w-0">
-          <h2
-            className="text-base font-bold text-slate-800 leading-tight line-clamp-2 break-words text-left"
-            style={{ fontFamily: "'Inter', sans-serif" }}
-          >
+        <div className="flex flex-col justify-center flex-1 min-w-0">
+          <h2 className="text-[17px] sm:text-[18px] font-bold text-[#263548] leading-tight line-clamp-2 break-words text-left">
             {categoryDisplayName}
           </h2>
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider leading-none mt-1">
+          <span className="text-[11px] sm:text-[12px] font-semibold text-[#8995A5] uppercase tracking-wider leading-none mt-[3px]">
             {investmentTypes.find((t) => t.value === investmentToEdit.tipo)?.label || investmentToEdit.tipo}
           </span>
         </div>
@@ -186,118 +179,115 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
 
       <DialogDescription className="sr-only">Resumo e detalhes do investimento.</DialogDescription>
 
-      {/* Cartão com Informações e Resultados Financeiros */}
-      <div className="space-y-3">
+      {/* Informações e Resultados Financeiros diretamente sobre o fundo branco */}
+      <div className="flex flex-col">
+        {/* Informações Principais */}
+        <div className="flex flex-col py-1 gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <DynamicIcon name="DollarSign" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
+              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Valor Aplicado Total</span>
+            </div>
+            <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+              {formatCurrency(valorAplicadoExibido)}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <DynamicIcon name="TrendingUp" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
+              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Rentabilidade</span>
+            </div>
+            <span className="text-[14px] font-bold text-[#263548] text-right shrink-0">
+              {investmentToEdit.tipo_rentabilidade === "fixo" ? "Fixa" : "Indexada"}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <DynamicIcon name="BarChart3" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
+              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Indexador</span>
+            </div>
+            <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+              {investmentToEdit.tipo_rentabilidade === "fixo"
+                ? `${Number(investmentToEdit.taxa_fixa || 0).toFixed(2)}% a.a.`
+                : investmentToEdit.percentual_indexador
+                ? investmentToEdit.indexador === "IPCA"
+                  ? `${investmentToEdit.indexador} + ${investmentToEdit.percentual_indexador}%`
+                  : `${investmentToEdit.percentual_indexador}% ${investmentToEdit.indexador}`
+                : investmentToEdit.indexador || ""}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <DynamicIcon name="Calendar" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
+              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Data da 1ª Aplicação</span>
+            </div>
+            <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+              {dataAplicacaoExibida
+                ? format(parseISO(dataAplicacaoExibida.split("T")[0]), "dd/MM/yyyy", {
+                    locale: ptBR,
+                  })
+                : ""}
+            </span>
+          </div>
+
+          {/* Data de Vencimento: Exibida APENAS quando preenchida */}
+          {investmentToEdit.data_vencimento && (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <DynamicIcon name="Calendar" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
+                <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Data de Vencimento</span>
+              </div>
+              <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+                {formatVencimentoDate(investmentToEdit.data_vencimento)}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Divisória Horizontal Fina */}
         <div
-          className="rounded-[18px] flex flex-col overflow-hidden"
+          className="h-[1px] my-3.5"
           style={{
-            backgroundColor: "#FFFFFF",
-            border: "1px solid rgba(0,0,0,0.08)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(0,0,0,0.03)",
+            backgroundColor: "#E3EAF2",
+            boxShadow: "0 1px 0 rgba(255, 255, 255, 0.9)",
           }}
-        >
-          {/* List Items */}
-          <div className="flex flex-col p-4 gap-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <DynamicIcon name="DollarSign" className="h-[18px] w-[18px] text-slate-500" />
-                <span className="text-[13px] font-semibold text-slate-500">Valor Aplicado Total</span>
-              </div>
-              <span className="text-sm font-black text-slate-800">
-                {formatCurrency(valorAplicadoExibido)}
-              </span>
-            </div>
+        />
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <DynamicIcon name="TrendingUp" className="h-[18px] w-[18px] text-slate-500" />
-                <span className="text-[13px] font-semibold text-slate-500">Rentabilidade</span>
-              </div>
-              <span className="text-sm font-bold text-slate-700">
-                {investmentToEdit.tipo_rentabilidade === "fixo" ? "Fixa" : "Indexada"}
-              </span>
-            </div>
+        {/* Resumo Financeiro Consolidado */}
+        <div className="flex flex-col py-0.5 gap-3 select-none">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Rentabilidade líquida</span>
+            <span className="text-[#199D70] text-[14px] sm:text-[15px] font-bold tabular-nums leading-tight text-right">
+              {taxaLiquidaExibida.toFixed(2)}% a.a.
+            </span>
+          </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <DynamicIcon name="BarChart3" className="h-[18px] w-[18px] text-slate-500" />
-                <span className="text-[13px] font-semibold text-slate-500">Indexador</span>
-              </div>
-              <span className="text-sm font-bold text-slate-700">
-                {investmentToEdit.tipo_rentabilidade === "fixo"
-                  ? `${Number(investmentToEdit.taxa_fixa || 0).toFixed(2)}% a.a.`
-                  : investmentToEdit.percentual_indexador
-                  ? investmentToEdit.indexador === "IPCA"
-                    ? `${investmentToEdit.indexador} + ${investmentToEdit.percentual_indexador}%`
-                    : `${investmentToEdit.percentual_indexador}% ${investmentToEdit.indexador}`
-                  : investmentToEdit.indexador || ""}
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Imposto de renda total</span>
+            {tipoTributacao === "isento" ? (
+              <span className="text-[#199D70] text-[14px] sm:text-[15px] font-bold uppercase tracking-wider text-right">Isento</span>
+            ) : (
+              <span className="text-[#D65B68] text-[14px] sm:text-[15px] font-bold tabular-nums text-right">
+                -{formatCurrency(impostoExibido)}
               </span>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <DynamicIcon name="Calendar" className="h-[18px] w-[18px] text-slate-500" />
-                <span className="text-[13px] font-semibold text-slate-500">Data da 1ª Aplicação</span>
-              </div>
-              <span className="text-sm font-bold text-slate-700">
-                {dataAplicacaoExibida
-                  ? format(parseISO(dataAplicacaoExibida.split("T")[0]), "dd/MM/yyyy", {
-                      locale: ptBR,
-                    })
-                  : ""}
-              </span>
-            </div>
-
-            {/* Data de Vencimento: Exibida APENAS quando preenchida */}
-            {investmentToEdit.data_vencimento && (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <DynamicIcon name="Calendar" className="h-[18px] w-[18px] text-slate-500" />
-                  <span className="text-[13px] font-semibold text-slate-500">Data de Vencimento</span>
-                </div>
-                <span className="text-sm font-bold text-slate-700">
-                  {formatVencimentoDate(investmentToEdit.data_vencimento)}
-                </span>
-              </div>
             )}
           </div>
 
-          {/* Divisor Visual */}
-          <div className="h-[1px] bg-slate-100 mx-4" />
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Rendimento líquido total</span>
+            <span className="text-[#199D70] text-[14px] sm:text-[15px] font-bold tabular-nums leading-none text-right">
+              + {formatCurrency(rendimentoLiquidoExibido)}
+            </span>
+          </div>
 
-          {/* Resumo Financeiro Consolidado */}
-          <div className="flex flex-col p-4 pt-3 gap-3 select-none">
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-slate-500">Rentabilidade líquida</span>
-              <span className="text-success text-sm font-bold leading-tight">
-                {taxaLiquidaExibida.toFixed(2)}% a.a.
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-slate-500">Imposto de renda total</span>
-              {tipoTributacao === "isento" ? (
-                <span className="text-[#218C5C] text-sm font-black uppercase tracking-wider">Isento</span>
-              ) : (
-                <span className="text-red-500 text-sm font-bold">
-                  -{formatCurrency(impostoExibido)}
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-slate-500">Rendimento líquido total</span>
-              <span className="text-success text-sm font-bold leading-none">
-                + {formatCurrency(rendimentoLiquidoExibido)}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-slate-500">Saldo líquido total</span>
-              <span className="text-[#0556C3] text-sm font-black tracking-tight leading-none">
-                {formatCurrency(valorTotalLiquidoExibido)}
-              </span>
-            </div>
+          <div className="flex items-center justify-between gap-3 pt-0.5">
+            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#64748B]">Saldo líquido total</span>
+            <span className="text-[#1768B5] text-[15px] sm:text-[16px] font-bold tabular-nums tracking-tight leading-none text-right">
+              {formatCurrency(valorTotalLiquidoExibido)}
+            </span>
           </div>
         </div>
       </div>
@@ -307,29 +297,32 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
         investmentToEdit.status !== "resgatado" &&
         onRescueClick) ||
         consolidated) && (
-        <div className="flex flex-row items-center w-full pt-2 gap-2 mt-2">
+        <div className="flex flex-row items-center w-full pt-1 gap-2.5">
           {investmentToEdit.origem_investimento === "saldo_atual" &&
             investmentToEdit.status !== "resgatado" &&
             onRescueClick && (
               <Button
                 type="button"
                 onClick={onRescueClick}
-                className="flex-1 rounded-[14px] btn-3d font-black !text-[#9A3412] border-none transition-all active:scale-95 shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[16px] sm:text-[19px] h-11 flex items-center justify-center gap-1.5 px-1"
-                style={{ "--cor-topo": "#FFEDD5", "--cor-base": "#FED7AA" } as any}
+                className="flex-1 rounded-[12px] font-bold !text-[#A94F24] bg-[#FFF0E4] hover:bg-[#FFE6D3] border border-[#F4D2B5] transition-all active:scale-[0.98] text-[15px] sm:text-[16px] h-11 flex items-center justify-center gap-1.5 px-3 shadow-[0_1px_2px_rgba(169,79,36,0.06),inset_0_1px_0_rgba(255,255,255,0.75)]"
               >
-                <span>💰</span> <span className="truncate">Resgatar</span>
+                <DynamicIcon name="Wallet" className="h-[16px] w-[16px] text-[#A94F24] shrink-0" strokeWidth={2.3} />
+                <span className="truncate">Resgatar</span>
               </Button>
             )}
           {consolidated && (
             <Button
               type="button"
               onClick={() => setIsHistoryOpen(true)}
-              className="flex-1 rounded-[14px] btn-3d font-black !text-[#2447A5] transition-all active:scale-95 text-[16px] sm:text-[18px] h-11 flex items-center justify-center gap-1 px-2 !border-[1px] !border-[#BFDBFE]/70 shadow-[inset_0_2px_2px_rgba(255,255,255,0.8),inset_1.5px_0_1.5px_rgba(255,255,255,0.4),inset_-1.5px_0_1.5px_rgba(255,255,255,0.4),0_1px_2px_rgba(36,71,165,0.08)]"
-              style={{ "--cor-topo": "#EFF6FF", "--cor-base": "#DBEAFE" } as any}
+              className="flex-1 rounded-[12px] font-bold !text-white border-none transition-all active:scale-[0.98] hover:brightness-[1.05] text-[15px] sm:text-[16px] h-11 flex items-center justify-center gap-1.5 px-3"
+              style={{
+                background: "linear-gradient(180deg, #287ED1 0%, #1768B5 100%)",
+                boxShadow: "0 2px 6px rgba(23, 104, 181, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24)",
+              }}
               title="Ver histórico de aportes"
             >
-              <span className="truncate">Aportes ({totalAportes})</span>
-              <DynamicIcon name="ChevronRight" className="h-4 w-4 text-[#2447A5] shrink-0" strokeWidth={2.8} />
+              <DynamicIcon name="Plus" className="h-4 w-4 text-white shrink-0" strokeWidth={2.8} />
+              <span className="truncate">Aportes</span>
             </Button>
           )}
         </div>

@@ -86,12 +86,13 @@ export const MonthNavigator: React.FC<MonthNavigatorProps> = ({
           size="icon"
           onClick={onPreviousMonth}
           className={cn(
-            "rounded-xl border-none shadow-none text-primary shrink-0",
-            isMobile ? "h-8 w-8" : "h-10 w-10",
-            "hover:bg-primary/10 transition-all active:scale-90"
+            "rounded-xl shrink-0 transition-all active:scale-90",
+            isMobile
+              ? "h-8 w-8 border border-[#D5E3F2] bg-white text-[#287ED1] shadow-[0_1px_2px_rgba(40,126,209,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-[#F1F6FD]"
+              : "h-10 w-10 border-none shadow-none text-primary hover:bg-primary/10"
           )}
         >
-          <DynamicIcon name="ChevronLeft" className={cn("h-6 w-6", isMobile && "h-5 w-5")} strokeWidth={3} />
+          <DynamicIcon name="ChevronLeft" className={cn("h-6 w-6", isMobile && "h-4 w-4")} strokeWidth={2.75} />
         </Button>
 
         {/* Texto clicável com Popover */}
@@ -103,8 +104,10 @@ export const MonthNavigator: React.FC<MonthNavigatorProps> = ({
             <button
               type="button"
               className={cn(
-                "font-bold capitalize text-gray-700 whitespace-nowrap rounded-lg px-2 py-1 transition-colors hover:bg-primary/8 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
-                isMobile ? "text-base" : "text-xl",
+                "font-bold capitalize whitespace-nowrap rounded-lg px-2 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2",
+                isMobile
+                  ? "text-[16px] font-bold text-[#263548] leading-[22px] tracking-[-0.015em] antialiased hover:bg-[#F0F6FD] hover:text-[#287ED1] focus-visible:ring-[#287ED1]/30"
+                  : "text-xl text-gray-700 hover:bg-primary/8 hover:text-primary focus-visible:ring-primary/30",
                 "w-[190px] text-center"
               )}
               title="Selecionar mês e ano"
@@ -169,12 +172,13 @@ export const MonthNavigator: React.FC<MonthNavigatorProps> = ({
           size="icon"
           onClick={onNextMonth}
           className={cn(
-            "rounded-xl border-none shadow-none text-primary shrink-0",
-            isMobile ? "h-8 w-8" : "h-10 w-10",
-            "hover:bg-primary/10 transition-all active:scale-90"
+            "rounded-xl shrink-0 transition-all active:scale-90",
+            isMobile
+              ? "h-8 w-8 border border-[#D5E3F2] bg-white text-[#287ED1] shadow-[0_1px_2px_rgba(40,126,209,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-[#F1F6FD]"
+              : "h-10 w-10 border-none shadow-none text-primary hover:bg-primary/10"
           )}
         >
-          <DynamicIcon name="ChevronRight" className={cn("h-6 w-6", isMobile && "h-5 w-5")} strokeWidth={3} />
+          <DynamicIcon name="ChevronRight" className={cn("h-6 w-6", isMobile && "h-4 w-4")} strokeWidth={2.75} />
         </Button>
       </div>
 

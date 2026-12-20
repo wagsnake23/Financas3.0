@@ -1,7 +1,7 @@
 import React from "react";
 import { cn, formatInTimeZone, TARGET_TIMEZONE } from "@/lib/utils";
 import { ptBR } from "date-fns/locale";
-import { Check, Clock, ChevronDown } from "lucide-react";
+import { Check, CheckCircle2, Clock, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
     Popover,
@@ -50,35 +50,28 @@ export const TransactionStatusBar: React.FC<TransactionStatusBarProps> = ({
 
     return (
         <div className={cn(
-            "flex items-center justify-between transition-all duration-200 text-gray-800 border-b border-[#E2EAF5]",
-            "h-[35px]",
+            "flex items-center justify-between transition-all duration-200 text-gray-800 border-b border-[#E6EEF6]",
+            "h-[38px]",
             isMobile ? "-mt-[4px] mb-[10px]" : "-mt-[8px] mb-[14px]"
         )}>
             {/* Left side: Status and Info */}
-            <div className={cn("flex items-center whitespace-nowrap", isMobile ? "gap-1" : "gap-2")}>
-                <div className="flex items-center gap-1.5 shrink-0">
-                    <div className={cn(
-                        "relative flex items-center justify-center transition-all shrink-0",
-                        "w-[16px] h-[16px] rounded-full border",
-                        isPaid
-                            ? "bg-[#25D366] border-[#25D366]"
-                            : "bg-orange-50 border-orange-100"
-                    )}>
-                        {isPaid ? (
-                            <Check
-                                className="absolute text-white w-[12px] h-[12px]"
-                                strokeWidth={4}
-                            />
-                        ) : (
-                            <Clock
-                                className="absolute text-[#E58A16] w-[12px] h-[12px]"
-                                strokeWidth={4}
-                            />
-                        )}
-                    </div>
+            <div className={cn("flex items-center whitespace-nowrap", isMobile ? "gap-1.5" : "gap-2")}>
+                <div className={cn(
+                    "inline-flex items-center gap-1.5 shrink-0 rounded-full px-2.5 py-[4px] border",
+                    isPaid
+                        ? "bg-[#ECFDF5] border-[#C6F1DC]"
+                        : "bg-[#FFF8EB] border-[#F5DFC2]"
+                )}>
+                    {isPaid ? (
+                        <span className="flex items-center justify-center w-[14px] h-[14px] rounded-full bg-[#20AD75] shrink-0">
+                            <Check className="text-white w-[9px] h-[9px]" strokeWidth={3.5} />
+                        </span>
+                    ) : (
+                        <Clock className="text-[#E6A23C] w-[13.5px] h-[13.5px] shrink-0" strokeWidth={2.5} />
+                    )}
                     <span className={cn(
-                        "text-[13.5px] font-semibold leading-none",
-                        isPaid ? "text-[#1DA554]" : "text-[#E58A16]"
+                        "text-[12.5px] font-semibold leading-none",
+                        isPaid ? "text-[#119765]" : "text-[#C88218]"
                     )}>
                         {statusLabel}
                     </span>
@@ -88,8 +81,8 @@ export const TransactionStatusBar: React.FC<TransactionStatusBarProps> = ({
                     <div className={cn("flex items-center opacity-95", isMobile ? "gap-1" : "gap-1.5")}>
                         <span className="text-slate-300 text-[10px] shrink-0 font-bold">•</span>
                         <span className={cn(
-                            "text-slate-500 truncate leading-none pt-[1px]",
-                            isMobile ? "text-[10px] font-medium whitespace-nowrap" : "text-[11.5px] font-semibold"
+                            "text-[#8995A5] truncate leading-none pt-[1px]",
+                            isMobile ? "text-[10px] font-medium whitespace-nowrap" : "text-[11.5px] font-medium"
                         )}>
                             {formattedDate}
                         </span>
@@ -106,10 +99,11 @@ export const TransactionStatusBar: React.FC<TransactionStatusBarProps> = ({
                         size="sm"
                         onClick={() => handleStatusChange(true)}
                         className={cn(
-                            "text-primary font-semibold hover:bg-primary/5 h-7 px-2 rounded-xl",
-                            isMobile ? "text-xs" : "text-[13px]"
+                            "text-[#287ED1] hover:text-[#1E6BB8] font-semibold hover:bg-[#F0F6FD] h-7 px-2.5 rounded-[10px] flex items-center gap-1.5 transition-colors",
+                            isMobile ? "text-[12px]" : "text-[12.5px]"
                         )}
                     >
+                        <CheckCircle2 className="w-[14px] h-[14px] shrink-0" strokeWidth={2.3} />
                         Marcar como pago
                     </Button>
                 ) : (
@@ -120,8 +114,8 @@ export const TransactionStatusBar: React.FC<TransactionStatusBarProps> = ({
                                 variant="ghost"
                                 size="sm"
                                 className={cn(
-                                    "text-primary font-semibold hover:bg-primary/5 h-7 px-2 rounded-xl flex items-center gap-1",
-                                    isMobile ? "text-xs" : "text-[13px]"
+                                    "text-[#287ED1] hover:text-[#1E6BB8] font-semibold hover:bg-[#F0F6FD] h-7 px-2.5 rounded-[10px] flex items-center gap-1 transition-colors",
+                                    isMobile ? "text-[12px]" : "text-[12.5px]"
                                 )}
                             >
                                 Alterar

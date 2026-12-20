@@ -894,7 +894,7 @@ export default function Orcamentos() {
 
   return (
     <div
-      className={cn("flex flex-col min-h-screen relative", !isMobile ? "global-bg pt-[72px]" : "pt-[calc(3.5rem+env(safe-area-inset-top))]")}
+      className={cn("flex flex-col min-h-screen relative", !isMobile ? "global-bg pt-[72px]" : "bg-[var(--app-background-mobile)] pt-[calc(3.5rem+env(safe-area-inset-top))]")}
     >
 
       {/* HEADER PREMIUM — FINTECH STYLE (ORÇAMENTOS) */}
@@ -985,7 +985,7 @@ export default function Orcamentos() {
       <main
         className={cn("container-app flex-grow", isMobile ? "pt-0 pb-2" : "pt-0 pb-8 -mt-[86px] space-y-6")}
         style={isMobile ? {
-          background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 48px, #FFFFFF 110px, #FFFFFF calc(100% - 120px), #FCFCFE 100%)"
+          background: "var(--app-background-mobile)"
         } : undefined}
       >
         {/* Cabeçalho Mobile Reformulado */}

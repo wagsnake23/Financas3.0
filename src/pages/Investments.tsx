@@ -685,7 +685,7 @@ export default function Investments() { // Alterado para export default function
           <div
               className="absolute inset-0 z-10 pointer-events-none"
               style={{
-                  background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 75%, #F8F9FB 88%, #FCFCFE 100%)"
+                  background: "var(--app-background-mobile)"
               }}
           />
       )}
@@ -1170,10 +1170,9 @@ export default function Investments() { // Alterado para export default function
                         onClick={() => { if (isMobile) handleEditClick(investment); }}
                         className="pt-[14px] pb-[14px] px-[17px] cursor-pointer active:scale-[0.98] rounded-[18px] transition-all duration-300 relative group overflow-hidden"
                         style={{
-                          backgroundColor: "rgba(255, 255, 255, 0.92)",
-                          backdropFilter: "blur(8px)",
-                          border: "1px solid rgba(148, 163, 184, 0.24)",
-                          boxShadow: "0 6px 18px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(148, 163, 184, 0.12)"
+                          backgroundColor: "#FFFFFF",
+                          border: "1px solid #D5E3F2",
+                          boxShadow: "0 4px 14px -4px rgba(40, 126, 209, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(213, 227, 242, 0.45)"
                         }}
                       >
                           {/* 1. Top: Ícone e Nome (Esquerda) e Rentabilidade Percentual (Direita) */}
@@ -1184,13 +1183,12 @@ export default function Investments() { // Alterado para export default function
                               </div>
                               <div className="flex flex-col min-w-0">
                                 <h3
-                                  className="font-semibold text-slate-800 leading-none text-[15px] mb-1 truncate"
-                                  style={{ textShadow: "0 1px 0 rgba(255, 255, 255, 0.8)" }}
+                                  className="font-bold text-[#263548] leading-none text-[15px] mb-1 truncate"
                                 >
                                   {investmentNameDisplay}
                                 </h3>
                                 <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                  <span className="text-slate-500 font-semibold text-[11px] leading-none">
+                                  <span className="text-[#8995A5] font-medium text-[11px] leading-none">
                                     {typeLabel}
                                   </span>
                                   {investment.status === 'resgatado' && (
@@ -1203,28 +1201,30 @@ export default function Investments() { // Alterado para export default function
                             </div>
 
                             {/* Rentabilidade Percentual Superior Direita (Sem badge, fundo ou borda) */}
-                            <div className="flex items-center gap-1 text-[#0556C3] font-bold text-[13px] shrink-0 pt-0.5">
-                              <DynamicIcon name="TrendingUp" className="h-3.5 w-3.5 text-[#0556C3]" />
+                            <div className="flex items-center gap-1 text-[#287ED1] font-bold text-[13px] tabular-nums shrink-0 pt-0.5">
+                              <DynamicIcon name="TrendingUp" className="h-3.5 w-3.5 text-[#287ED1]" />
                               <span>{item.rentabilidadeLiquidaAnual.toFixed(2)}%</span>
                             </div>
                           </div>
 
                           {/* 2. Centro: Saldo Líquido Total */}
                           <div className="flex flex-col mb-2">
-                            <span className="text-slate-400 font-semibold uppercase tracking-wider leading-none text-[10px] mb-1">
+                            <span className="text-[#8995A5] font-semibold uppercase tracking-wider leading-none text-[10px] mb-1">
                               Saldo Líquido Total
                             </span>
-                            <span
-                              className="font-bold tracking-tight text-[#0556C3] text-[26px] leading-none mb-1.5"
-                              style={{ textShadow: "0 1px 2px rgba(5, 86, 195, 0.10)" }}
-                            >
-                              {formatCurrency(item.saldoLiquidoTotal)}
+                            <span className="inline-flex items-baseline gap-[4px] leading-none mb-1.5 tabular-nums">
+                              <span className="text-[16px] font-semibold text-[#4B83B5] leading-none">
+                                R$
+                              </span>
+                              <span className="font-bold tracking-tight text-[#287ED1] text-[24px] leading-none">
+                                {formatCurrency(item.saldoLiquidoTotal).replace(/R\$\s?/i, "").trim()}
+                              </span>
                             </span>
                           </div>
 
                           {/* 3. Rodapé: Rendimento Diário / Mensal (Esquerda) e Botão + Aporte (Direita) */}
                           <div className="flex items-center justify-between w-full">
-                            <div className={cn("flex items-center gap-1 font-bold text-[12px]", item.isVencido ? "text-amber-600/90" : "text-success/90")}>
+                            <div className={cn("flex items-center gap-1 font-bold text-[12px] tabular-nums", item.isVencido ? "text-amber-600/90" : "text-success/90")}>
                               <span className="text-[13px]">{item.isVencido ? "⏸️" : "🔥"}</span>
                               <span>
                                 {item.isVencido
@@ -1242,16 +1242,15 @@ export default function Investments() { // Alterado para export default function
                                   e.stopPropagation();
                                   handleNewContribution(investment);
                                 }}
-                                className="btn-3d h-7 px-3 text-[12px] font-bold !text-[#0556C3] rounded-full border border-blue-200/70 flex items-center gap-1.5 transition-all duration-150 active:scale-95 shrink-0 select-none hover:brightness-[1.02]"
+                                className="h-7 px-3 text-[12px] font-bold !text-white rounded-full border-none flex items-center gap-1.5 transition-all duration-150 active:scale-95 shrink-0 select-none hover:brightness-[1.05]"
                                 style={{
-                                  "--cor-topo": "#EFF6FF",
-                                  "--cor-base": "#DBEAFE",
-                                  boxShadow: "0px 1.5px 3px rgba(0, 0, 0, 0.07), inset 0px 1px 0.5px rgba(255, 255, 255, 0.7), inset 0px -1.5px 0px rgba(5, 86, 195, 0.2)",
-                                } as any}
+                                  background: "linear-gradient(180deg, #287ED1 0%, #1768B5 100%)",
+                                  boxShadow: "0 2px 6px rgba(23, 104, 181, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24)",
+                                }}
                                 title="Adicionar aporte"
                                 aria-label="Adicionar aporte"
                               >
-                                <DynamicIcon name="Plus" className="h-3.5 w-3.5 text-[#0556C3]" strokeWidth={2.8} />
+                                <DynamicIcon name="Plus" className="h-3.5 w-3.5 text-white" strokeWidth={2.8} />
                                 <span>Aporte</span>
                               </Button>
                             )}
@@ -1734,10 +1733,9 @@ export default function Investments() { // Alterado para export default function
                             isMobile ? "pt-[14px] pb-[14px] px-[17px] cursor-pointer active:scale-[0.98] rounded-[18px]" : "py-4 px-5 rounded-[16px]"
                           )}
                           style={{
-                            backgroundColor: "rgba(255, 255, 255, 0.92)",
-                            backdropFilter: "blur(8px)",
-                            border: "1px solid rgba(148, 163, 184, 0.24)",
-                            boxShadow: "0 6px 18px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(148, 163, 184, 0.12)"
+                            backgroundColor: "#FFFFFF",
+                            border: "1px solid #D5E3F2",
+                            boxShadow: "0 4px 14px -4px rgba(40, 126, 209, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(213, 227, 242, 0.45)"
                           }}
                         >
                           {/* 1. Top: Icon, Name, Type and Actions */}
@@ -1748,13 +1746,12 @@ export default function Investments() { // Alterado para export default function
                               </div>
                               <div className="flex flex-col">
                                 <h3
-                                  className={cn("font-semibold text-slate-800 leading-none", isMobile ? "text-[15px] mb-1" : "text-[1.05rem] mb-1.5")}
-                                  style={{ textShadow: "0 1px 0 rgba(255, 255, 255, 0.8)" }}
+                                  className={cn("font-bold text-[#263548] leading-none", isMobile ? "text-[15px] mb-1" : "text-[1.05rem] mb-1.5")}
                                 >
                                   {investmentNameDisplay}
                                 </h3>
                                 <div className="flex items-center gap-2">
-                                  <p className="text-[11px] text-slate-500 font-semibold leading-none">{typeLabel}</p>
+                                  <p className="text-[11px] text-[#8995A5] font-medium leading-none">{typeLabel}</p>
                                   {investment.status === 'resgatado' && (
                                     <span className="bg-slate-100 text-slate-500 text-[9px] px-1.5 py-0.5 rounded-md border border-slate-200">
                                       Resgatado {investment.data_resgate && `em ${format(new Date(investment.data_resgate), "dd/MM/yyyy")}`}
@@ -1773,16 +1770,15 @@ export default function Investments() { // Alterado para export default function
                                   e.stopPropagation();
                                   handleNewContribution(investment);
                                 }}
-                                className="btn-3d h-7 px-3 text-[12px] font-bold !text-[#047857] rounded-full border border-emerald-200/70 flex items-center gap-1.5 transition-all duration-150 active:scale-95 shrink-0 select-none hover:brightness-[1.02]"
+                                className="h-7 px-3 text-[12px] font-bold !text-white rounded-full border-none flex items-center gap-1.5 transition-all duration-150 active:scale-95 shrink-0 select-none hover:brightness-[1.05]"
                                 style={{
-                                  "--cor-topo": "#ECFDF5",
-                                  "--cor-base": "#D1FAE5",
-                                  boxShadow: "0px 1.5px 3px rgba(0, 0, 0, 0.07), inset 0px 1px 0.5px rgba(255, 255, 255, 0.7), inset 0px -1.5px 0px rgba(5, 150, 105, 0.2)",
-                                } as any}
+                                  background: "linear-gradient(180deg, #287ED1 0%, #1768B5 100%)",
+                                  boxShadow: "0 2px 6px rgba(23, 104, 181, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24)",
+                                }}
                                 title="Adicionar aporte"
                                 aria-label="Adicionar aporte"
                               >
-                                <DynamicIcon name="Plus" className="h-3.5 w-3.5 text-[#047857]" strokeWidth={2.8} />
+                                <DynamicIcon name="Plus" className="h-3.5 w-3.5 text-white" strokeWidth={2.8} />
                                 <span>Aporte</span>
                               </Button>
                             )}
@@ -1794,20 +1790,24 @@ export default function Investments() { // Alterado para export default function
                                   type="button"
                                   size="icon"
                                   onClick={(e) => { e.stopPropagation(); handleEditClick(investment); }}
-                                  className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-slate-50 border border-slate-100 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-slate-100 h-8 w-8 text-[14px]"
+                                  className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-slate-50 border border-[#D5E3F2] shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-slate-100 h-8 w-8 text-[14px]"
                                   title="Ver Detalhes"
                                 >
-                                  <DynamicIcon name="Eye" className="text-[#0556C3] h-4 w-4" />
+                                  <DynamicIcon name="Eye" className="text-[#287ED1] h-4 w-4" />
                                 </Button>
                                 {investment.status !== 'resgatado' && (
                                   <Button
                                     type="button"
                                     size="icon"
                                     onClick={(e) => { e.stopPropagation(); handleNewContribution(investment); }}
-                                    className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-emerald-50 border border-emerald-100 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-emerald-100 h-8 w-8 text-[14px]"
+                                    className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 border-none hover:brightness-[1.05] h-8 w-8 text-[14px]"
+                                    style={{
+                                      background: "linear-gradient(180deg, #287ED1 0%, #1768B5 100%)",
+                                      boxShadow: "0 2px 6px rgba(23, 104, 181, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24)",
+                                    }}
                                     title="Novo Aporte"
                                   >
-                                    <DynamicIcon name="Plus" className="text-emerald-700 h-4 w-4" />
+                                    <DynamicIcon name="Plus" className="text-white h-4 w-4" strokeWidth={2.8} />
                                   </Button>
                                 )}
                                 {investment.origem_investimento === 'saldo_atual' && investment.status !== 'resgatado' && (
@@ -1815,7 +1815,7 @@ export default function Investments() { // Alterado para export default function
                                     type="button"
                                     size="icon"
                                     onClick={(e) => { e.stopPropagation(); handleRescue(investment); }}
-                                    className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-slate-50 border border-slate-100 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-slate-100 h-8 w-8 text-[14px]"
+                                    className="p-0 flex items-center justify-center rounded-xl transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-slate-50 border border-[#D5E3F2] shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-slate-100 h-8 w-8 text-[14px]"
                                     title="Resgatar Investimento"
                                   >
                                     <span>💰</span>
@@ -1829,20 +1829,24 @@ export default function Investments() { // Alterado para export default function
                           <div className={cn("flex flex-col md:flex-row md:items-end justify-between", isMobile ? "gap-4" : "gap-4")}>
                             <div className="space-y-[7px] w-full">
                               <div className="flex flex-col">
-                                <span className={cn("text-slate-500 font-black uppercase tracking-wider leading-none", isMobile ? "text-[10px] mb-1" : "text-[9px] mb-0.5")}>Saldo Líquido Total</span>
-                                <span
-                                  className={cn(
-                                    "font-bold tracking-tight text-[#0556C3]",
-                                    isMobile ? "text-[26px] leading-none mb-1.5" : "text-[1.4rem]"
-                                  )}
-                                  style={{ textShadow: "0 1px 2px rgba(5, 86, 195, 0.10)" }}
-                                >
-                                  {formatCurrency(item.saldoLiquidoTotal)}
+                                <span className={cn("text-[#8995A5] font-semibold uppercase tracking-wider leading-none", isMobile ? "text-[10px] mb-1" : "text-[9px] mb-0.5")}>Saldo Líquido Total</span>
+                                <span className={cn("inline-flex items-baseline gap-[4px] tabular-nums", isMobile && "mb-1.5")}>
+                                  <span className="text-[16px] font-semibold text-[#4B83B5] leading-none">
+                                    R$
+                                  </span>
+                                  <span
+                                    className={cn(
+                                      "font-bold tracking-tight text-[#287ED1] leading-none",
+                                      isMobile ? "text-[24px]" : "text-[21px]"
+                                    )}
+                                  >
+                                    {formatCurrency(item.saldoLiquidoTotal).replace(/R\$\s?/i, "").trim()}
+                                  </span>
                                 </span>
                               </div>
 
                               {/* Rendimento Diário / Mensal */}
-                              <div className={cn("flex items-center gap-1 font-bold", item.isVencido ? "text-amber-600/90" : "text-success/90", "w-fit", isMobile ? "text-[12px] mb-3" : "text-[12px] ml-0.5")}>
+                              <div className={cn("flex items-center gap-1 font-bold tabular-nums", item.isVencido ? "text-amber-600/90" : "text-success/90", "w-fit", isMobile ? "text-[12px] mb-3" : "text-[12px] ml-0.5")}>
                                 <span className="text-[13px]">{item.isVencido ? "⏸️" : "🔥"}</span>
                                 <span>
                                   {item.isVencido
@@ -1857,15 +1861,15 @@ export default function Investments() { // Alterado para export default function
                               isMobile ? "flex-row justify-between items-center w-full" : "flex-col items-end gap-1.5"
                             )}>
                               {/* Profitability Badge */}
-                              <div className="inline-flex items-center gap-1.5 text-[#1E40AF] px-2.5 py-1 rounded-full bg-[#E6F0FF] border border-[#BFDBFE]/50 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-                                <DynamicIcon name="TrendingUp" className="h-3.5 w-3.5" />
-                                <span className="font-black text-[13px] leading-none">
+                              <div className="inline-flex items-center gap-1.5 text-[#287ED1] px-2.5 py-1 rounded-full bg-[#EEF5FC] border border-[#D5E3F2] shadow-[0_1px_2px_rgba(40,126,209,0.04)]">
+                                <DynamicIcon name="TrendingUp" className="h-3.5 w-3.5 text-[#287ED1]" />
+                                <span className="font-bold text-[13px] leading-none tabular-nums">
                                   {item.rentabilidadeLiquidaAnual.toFixed(2)}%
                                 </span>
                               </div>
 
                               {/* Data Bottom Right */}
-                              <div className={cn("font-black uppercase tracking-widest text-slate-500", isMobile ? "text-[11px]" : "text-[12px] whitespace-nowrap")}>
+                              <div className={cn("font-semibold uppercase tracking-widest text-[#8995A5]", isMobile ? "text-[11px]" : "text-[12px] whitespace-nowrap")}>
                                 {formattedDate}
                               </div>
                             </div>
@@ -1889,15 +1893,13 @@ export default function Investments() { // Alterado para export default function
       <Dialog open={isEditModalOpen} onOpenChange={setIsEditModalOpen}>
         <DialogContent
           className={cn(
-            isMobile ? "dialog-mobile w-[99%] max-w-[99%] !rounded-[22px] !px-4 !pb-4 !pt-4" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[22px] !pt-4 !px-5 !pb-5",
-            "shadow-none border-none"
+            isMobile ? "dialog-mobile w-[99%] max-w-[99%] !rounded-[22px] !px-5 !pb-5 !pt-5" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[22px] !pt-5 !px-5 !pb-5",
+            "shadow-none border-none bg-[#FFFFFF] view-investment-modal"
           )}
           style={{
-            background: "linear-gradient(180deg, #FBFCFE 0%, #F6F8FB 100%)",
-            backgroundBlendMode: "soft-light",
-            backdropFilter: "blur(6px)",
-            border: "1px solid rgba(0,0,0,0.06)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -8px 20px rgba(0,0,0,0.02), 0 20px 25px -5px rgba(0, 0, 0, 0.1)"
+            backgroundColor: "#FFFFFF",
+            border: "1px solid #E3EAF2",
+            boxShadow: "0 12px 32px rgba(15, 23, 42, 0.10)"
           }}
         >
           <DialogTitle className="sr-only">Detalhes do Investimento</DialogTitle>

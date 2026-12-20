@@ -43,29 +43,33 @@ export const TransactionEditActions: React.FC<TransactionEditActionsProps> = ({
   const isLoading = isSaving || isDeleting;
 
   return (
-    <div className={cn("grid grid-cols-2 gap-2 w-full pt-1", className)}>
+    <div className={cn("grid grid-cols-2 gap-2.5 w-full pt-1.5", className)}>
       <Button
         type="button"
         onClick={onTriggerDeleteConfirmation}
-        className="w-full rounded-[14px] font-extrabold tracking-[0.2px] border border-red-200 transition-all active:scale-95 text-[18px] h-[44px] flex items-center justify-center gap-[6px] bg-red-50 text-red-500 hover:bg-red-100"
+        className="w-full rounded-[12px] font-bold tracking-[0.1px] border border-[#F4CDD2] transition-all active:scale-[0.98] text-[16px] h-[44px] flex items-center justify-center gap-[6px] bg-[#FFF0F1] text-[#D9434D] hover:bg-[#FFE4E7] hover:border-[#EEBCC3] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
         disabled={isLoading}
       >
-        <Trash2 className="w-[18px] h-[18px]" strokeWidth={2.5} />
+        <Trash2 className="w-[17px] h-[17px] text-[#D9434D]" strokeWidth={2.3} />
         Excluir
       </Button>
 
       <Button
         type={isExpired ? "button" : "submit"}
         className={cn(
-          "w-full rounded-[14px] font-extrabold tracking-[0.2px] text-white border-none transition-all active:scale-95 text-[18px] h-[44px] flex items-center justify-center gap-[6px] bg-[#1AA361] hover:bg-[#158C52]",
+          "w-full rounded-[12px] font-bold tracking-[0.1px] text-white border-none transition-all active:scale-[0.98] text-[16px] h-[44px] flex items-center justify-center gap-[6px] hover:brightness-[0.97]",
           isExpired && "opacity-80"
         )}
+        style={{
+          background: "linear-gradient(180deg, #20AD75 0%, #119765 100%)",
+          boxShadow: "0 3px 8px rgba(17, 151, 101, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.26)",
+        }}
         disabled={!isExpired && isLoading}
         onClick={isExpired ? handleBlockedClick : onSave}
       >
         {isLoading && !isExpired ? "Salvando..." : (
           <>
-            <Save className="w-[18px] h-[18px]" strokeWidth={2.5} />
+            <Save className="w-[17px] h-[17px]" strokeWidth={2.3} />
             Salvar
           </>
         )}

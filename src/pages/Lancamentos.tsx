@@ -1,4 +1,4 @@
-﻿import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import DynamicIcon from "@/components/DynamicIcon";
 import Loading from "@/components/Loading";
@@ -84,8 +84,10 @@ const Lancamentos = () => {
     <div
       className={cn(
         "flex flex-col relative",
-        isMobile ? "pt-[calc(3.5rem+env(safe-area-inset-top))] bg-transparent text-black h-[100dvh] overflow-hidden" : "pt-[72px] global-bg min-h-screen"
-      )}>
+        isMobile ? "pt-[calc(3.5rem+env(safe-area-inset-top))] text-black h-[100dvh] overflow-hidden" : "pt-[72px] global-bg min-h-screen"
+      )}
+      style={isMobile ? { background: "var(--app-background-mobile)" } : undefined}
+    >
 
       {/* HEADER PREMIUM — FINTECH STYLE (LANCAMENTOS THEME) */}
       {!isMobile && (
@@ -127,7 +129,7 @@ const Lancamentos = () => {
           isMobile ? "pt-0 pb-0 flex flex-col flex-1 min-h-0" : "-mt-[86px] pb-8 space-y-6"
         )}
         style={isMobile ? {
-          background: "linear-gradient(180deg, #FAFAFA 0%, #FAFAFA 48px, #FFFFFF 110px, #FFFFFF 100%)"
+          background: "linear-gradient(180deg, var(--app-background-mobile) 0px, var(--app-background-mobile) 74px, #FAFDFE 112px, #FDFEFF 142px, #FFFFFF 168px, #FFFFFF 100%)"
         } : undefined}
       >
         <div className={cn("relative flex items-center justify-center w-full shrink-0", isMobile ? "mt-0 mb-[7px] h-8" : "-mt-[63px] mb-4 h-10")}>

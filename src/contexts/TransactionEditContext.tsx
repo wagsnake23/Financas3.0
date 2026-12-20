@@ -13,6 +13,7 @@ import DynamicIcon from "@/components/DynamicIcon";
 import { NfceDetailsModal } from "@/components/NfceDetailsModal";
 import { Button } from "@/components/ui/button";
 import { useCategories } from "@/hooks/useCategories";
+import { SquarePen } from "lucide-react";
 
 interface TransactionEditContextType {
   openEditModal: (transaction: Transaction) => void;
@@ -132,12 +133,12 @@ export const TransactionEditProvider: React.FC<{ children: React.ReactNode }> = 
           <DialogContent
             className={
               window.innerWidth < 768 
-                ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 pb-4 shadow-sm border-none bg-[#FAFAFA] edit-lancamento-modal editar-lancamento-modal" 
-                : "sm:max-w-[415px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[19px] sm:!px-[19px] shadow-sm border-none bg-[#FAFAFA] edit-lancamento-modal editar-lancamento-modal"
+                ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 pb-4 shadow-sm border-none bg-[#FFFFFF] edit-lancamento-modal editar-lancamento-modal" 
+                : "sm:max-w-[415px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[19px] sm:!px-[19px] shadow-sm border-none bg-[#FFFFFF] edit-lancamento-modal editar-lancamento-modal"
             }
             style={{
-              border: window.innerWidth < 768 ? "2px solid #FFFFFF" : "none",
-              boxShadow: "0 8px 30px rgba(0, 0, 0, 0.08)"
+              border: window.innerWidth < 768 ? "1px solid #E6EEF7" : "1px solid #E6EEF7",
+              boxShadow: "0 12px 36px rgba(15, 23, 42, 0.12)"
             }}
           >
             <div className={
@@ -146,14 +147,17 @@ export const TransactionEditProvider: React.FC<{ children: React.ReactNode }> = 
                   : "flex flex-col items-start justify-start mb-[2px] -mt-2"
               }
             >
-              <div className="flex flex-col w-full transition-all gap-[3px] md:gap-0 pr-6">
+              <div className="flex flex-col w-full transition-all gap-0 pr-6 leading-none md:leading-normal">
                 <div className="flex flex-row items-center justify-start gap-2 w-full">
-                  <h2 className="text-[19px] md:text-[21px] font-extrabold text-[#1765D8] tracking-[0.2px] pb-[1px] m-0 leading-none text-left shrink truncate" style={{ fontFamily: "'Inter', sans-serif" }}>Editar Lançamento</h2>
+                  <span className="hidden md:flex w-[26px] h-[26px] rounded-[8px] bg-[#EEF5FC] border border-[#D6E6F7] text-[#287ED1] items-center justify-center shrink-0">
+                    <SquarePen className="w-[14px] h-[14px]" strokeWidth={2.3} />
+                  </span>
+                  <h2 className="text-[18px] md:text-[20px] font-bold text-[#287ED1] tracking-[-0.01em] pb-0 md:pb-[1px] m-0 leading-none text-left shrink truncate" style={{ textShadow: "none" }}>Editar Lançamento</h2>
                   {linkedNfceId && (
                     <Button 
                       variant="outline" 
                       size="sm" 
-                      className="h-auto py-[4px] px-2 bg-white hover:bg-[#F8FAFC] text-[#0556C3] hover:text-[#04449C] shadow-none border border-[rgba(15,23,42,0.08)] hover:border-[rgba(15,23,42,0.15)] shrink-0 flex items-center gap-[3px] transition-colors rounded-[8px] mt-[1px]"
+                      className="h-auto py-[4px] px-2 bg-[#F8FBFF] hover:bg-[#EEF5FC] text-[#287ED1] hover:text-[#1D6AB5] shadow-none border border-[#D6E1ED] shrink-0 flex items-center gap-[3px] transition-colors rounded-[8px] mt-[1px]"
                       onClick={() => setViewNfceId(linkedNfceId)}
                     >
                       <DynamicIcon name="Receipt" className="w-[14px] h-[14px]" />
@@ -162,7 +166,7 @@ export const TransactionEditProvider: React.FC<{ children: React.ReactNode }> = 
                   )}
                 </div>
                 {editingTransaction.created_at && (
-                  <span className="text-[11px] font-medium text-[#718096] tracking-tight leading-none mt-1">
+                  <span className="text-[11px] font-medium text-[#8995A5] tracking-tight leading-none mt-[3px] md:mt-1.5 pl-0 md:pl-[34px]">
                     Registrado em: {format(new Date(editingTransaction.created_at), "ddMMMMyyyy 'as' HH:mm", { locale: ptBR })
                       .replace('janeiro', 'jan')
                       .replace('fevereiro', 'fev')

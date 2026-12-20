@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute"; // Importar ProtectedRoute
 import { AuthProvider } from "./hooks/useAuth";
 import { AppLayout } from "./components/AppLayout";
+import { PwaInstallPrompt } from "./components/PwaInstallPrompt";
 
 // Importações Dinâmicas (Lazy Loading) apenas para as páginas internas
 import Auth from "./pages/Auth";
@@ -63,6 +64,8 @@ const App = () => (
               {/* Catch-all route */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+            {/* Botão flutuante global de instalação PWA (disponível antes e depois do login) */}
+            <PwaInstallPrompt />
           </AuthProvider>
         </BrowserRouter>
       </ToastProvider>
