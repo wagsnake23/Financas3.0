@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { AppCategory } from "@/types/finance";
 import { toast } from "sonner";
-import { X } from "lucide-react";
+import { X, PlusCircle } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn, getBorderClass } from "@/lib/utils";
 import DynamicIcon from "./DynamicIcon";
@@ -33,6 +33,7 @@ interface CategoryFormProps {
   hideCardWrapper?: boolean;
   excludeCategoryIds?: string[];
   defaultParentId?: string;
+  compactDesktop?: boolean;
 }
 
 const UNSELECTED_VALUE = "unselected";
@@ -49,6 +50,7 @@ export const CategoryForm = ({
   hideCardWrapper = false,
   excludeCategoryIds = [],
   defaultParentId,
+  compactDesktop = false,
 }: CategoryFormProps) => {
   const [nome, setNome] = useState("");
   const [icone, setIcone] = useState("😀");
@@ -56,6 +58,7 @@ export const CategoryForm = ({
   const [selectedParentId, setSelectedParentId] = useState<string | null>(defaultParentId || null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const isMobile = useIsMobile();
+  const isCompact = compactDesktop && !isMobile;
 
   useEffect(() => {
     if (editingCategory) {
@@ -156,11 +159,13 @@ export const CategoryForm = ({
       <form
         id="category-form"
         onSubmit={handleSubmit}
-        className={cn(isMobile ? "space-y-2" : "space-y-[20px]")}
+        className={cn(
+          isMobile ? "space-y-2" : isCompact ? "flex flex-col flex-1 gap-[17px]" : "space-y-[20px]"
+        )}
       >
-        <div className="space-y-1">
-          <Label className={cn("text-gray-800 font-medium mb-0.5 inline-block", isMobile && "text-xs")}>
-            Categoria Principal
+        <div className={cn(isCompact ? "space-y-1.5" : "space-y-1")}>
+          <Label className={cn("font-medium mb-0.5 inline-block", isMobile ? "text-xs text-gray-800" : isCompact ? "text-[13px] text-[#334155]" : "text-gray-800")}>
+            Categoria Principal {isCompact && <span className="text-red-500 font-bold">*</span>}
           </Label>
           <Select
             value={selectedParentId || UNSELECTED_VALUE}
@@ -180,12 +185,16 @@ export const CategoryForm = ({
             <SelectTrigger
               id="parent_id"
               className={cn(
-                "rounded-xl text-gray-800 font-bold transition-all duration-200 input-3d-premium",
-                isMobile ? "h-9 text-sm" : "h-[46px] text-[15px]",
-                getBorderClass({ variant: "yellow" }),
-                "input-white"
+                "transition-all duration-200 input-3d-premium",
+                isCompact
+                  ? "h-[46px] rounded-xl text-[14px] font-medium text-[#1e293b]"
+                  : cn(
+                      "rounded-xl text-gray-800 font-bold input-white",
+                      isMobile ? "h-9 text-sm" : "h-[46px] text-[15px]",
+                      getBorderClass({ variant: "yellow" })
+                    )
               )}
-              style={!isMobile ? { height: '46px', minHeight: '46px', maxHeight: '46px' } : undefined}
+              style={!isMobile && !isCompact ? { height: '46px', minHeight: '46px', maxHeight: '46px' } : undefined}
             >
               <SelectValue placeholder="Selecione a Categoria Principal" />
             </SelectTrigger>
@@ -214,9 +223,9 @@ export const CategoryForm = ({
           </Select>
         </div>
 
-        <div className="space-y-1">
-          <Label htmlFor="nome" className={cn("text-gray-800 font-medium mb-0.5 inline-block", isMobile && "text-xs")}>
-            Nome da Subcategoria
+        <div className={cn(isCompact ? "space-y-1.5" : "space-y-1")}>
+          <Label htmlFor="nome" className={cn("font-medium mb-0.5 inline-block", isMobile ? "text-xs text-gray-800" : isCompact ? "text-[13px] text-[#334155]" : "text-gray-800")}>
+            Nome da Subcategoria {isCompact && <span className="text-red-500 font-bold">*</span>}
           </Label>
           <Input
             id="nome"
@@ -226,29 +235,39 @@ export const CategoryForm = ({
             placeholder="Ex: Academia, Pet, etc."
             required
             className={cn(
-              "rounded-xl text-gray-800 font-bold transition-all duration-200 input-3d-premium input-white",
-              isMobile ? "h-9 text-sm" : "h-[46px] text-[15px]",
-              getBorderClass({ variant: "yellow" })
+              "transition-all duration-200 input-3d-premium",
+              isCompact
+                ? "h-[46px] rounded-xl text-[14px] font-medium text-[#1e293b] placeholder:text-[#94A3B8] placeholder:font-normal"
+                : cn(
+                    "rounded-xl text-gray-800 font-bold input-white",
+                    isMobile ? "h-9 text-sm" : "h-[46px] text-[15px]",
+                    getBorderClass({ variant: "yellow" })
+                  )
             )}
-            style={!isMobile ? { height: '46px', minHeight: '46px', maxHeight: '46px' } : undefined}
+            style={!isMobile && !isCompact ? { height: '46px', minHeight: '46px', maxHeight: '46px' } : undefined}
             disabled={editingCategory?.user_id === null}
           />
         </div>
 
-        <div className="space-y-1 !mb-4">
-          <Label className={cn("text-gray-800 font-medium mb-0.5 inline-block", isMobile && "text-xs")}>Ícone / Emoji</Label>
+        <div className={cn(isCompact ? "space-y-1.5" : "space-y-1 !mb-4")}>
+          <Label className={cn("font-medium mb-0.5 inline-block", isMobile ? "text-xs text-gray-800" : isCompact ? "text-[13px] text-[#334155]" : "text-gray-800")}>Ícone / Emoji</Label>
           <div className="relative">
             <button
               type="button"
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
               className={cn(
-                "w-full rounded-xl flex items-center justify-center text-4xl transition-all duration-200 input-3d-premium input-white",
-                isMobile ? "p-2 text-3xl h-16" : "p-4 h-20",
-                getBorderClass({ variant: "yellow" })
+                "w-full flex items-center justify-center transition-all duration-200 input-3d-premium",
+                isCompact
+                  ? "h-[58px] rounded-xl text-2xl"
+                  : cn(
+                      "rounded-xl text-4xl input-white",
+                      isMobile ? "p-2 text-3xl h-16" : "p-4 h-20",
+                      getBorderClass({ variant: "yellow" })
+                    )
               )}
               disabled={editingCategory?.user_id === null}
             >
-              <DynamicIcon name={icone} className={cn(isMobile ? "w-10 h-10" : "w-12 h-12")} />
+              <DynamicIcon name={icone} className={cn(isMobile ? "w-10 h-10" : isCompact ? "w-7 h-7" : "w-12 h-12")} />
             </button>
 
             <IconPickerModal
@@ -261,7 +280,7 @@ export const CategoryForm = ({
         </div>
 
         {isMobile && <div className="h-4" />}
-        <div className={cn("flex gap-4 w-full", isMobile ? "mt-0" : "!mt-[38px]")}>
+        <div className={cn("flex gap-4 w-full", isMobile ? "mt-0" : isCompact ? "mt-auto pt-3" : "!mt-[38px]")}>
           {editingCategory && (
             <Button
               type="button"
@@ -279,13 +298,23 @@ export const CategoryForm = ({
           <Button
             type="submit"
             className={cn(
-              "flex-1 rounded-xl btn-3d font-black !text-[#374151] border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg",
-              isMobile && "h-11 text-lg"
+              "flex-1 rounded-xl btn-3d border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] flex items-center justify-center gap-1.5",
+              isCompact
+                ? "h-[46px] font-extrabold tracking-[0.3px] !text-[#263B63] text-[15.5px]"
+                : cn(
+                    "font-black !text-[#374151] text-lg",
+                    isMobile && "h-11 text-lg"
+                  )
             )}
-            style={{ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107" } as any}
+            style={
+              isCompact
+                ? ({ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107", fontFamily: "'Inter', sans-serif" } as any)
+                : ({ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107" } as any)
+            }
             size="lg"
             disabled={editingCategory?.user_id === null}
           >
+            {isCompact && !editingCategory && <PlusCircle className="h-[18px] w-[18px] text-[#263B63] shrink-0" strokeWidth={2.5} />}
             {editingCategory ? "Atualizar" : "Adicionar Subcategoria"}
           </Button>
         </div>

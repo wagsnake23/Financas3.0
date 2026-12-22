@@ -1327,10 +1327,13 @@ body {
       inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
-  /* Títulos nítidos dos 4 minicards mobile (sem halo colorido ou contorno branco) */
+  /* Títulos dos minicards mobile — tipografia limpa sem text-shadow */
   .home-mobile-card.card-saldo h2,
   .home-mobile-card.card-despesas h2,
-  .home-mobile-card.card-receitas h2,
+  .home-mobile-card.card-receitas h2 {
+    text-shadow: none !important;
+  }
+
   .home-mobile-card.card-cartoes h2 {
     text-shadow: 0 1px 0 rgba(15, 23, 42, 0.07) !important;
   }
@@ -1455,6 +1458,10 @@ body {
 #investment-form label,
 .novo-investimento-card #investment-form label,
 .novo-investimento-card label,
+.nova-meta-desktop-card #meta-form label,
+.nova-meta-desktop-card label,
+.nova-subcategoria-desktop #category-form label,
+.nova-subcategoria-desktop label,
 .edit-lancamento-modal label:not([for^="status-"]),
 .editar-lancamento-modal label:not([for^="status-"]),
 #edit-transaction-form label:not([for^="status-"]) {
@@ -1477,6 +1484,10 @@ body {
 .novo-investimento-card #investment-form .input-3d-premium,
 #investment-form .input-3d-premium,
 .novo-investimento-card .input-3d-premium,
+.nova-meta-desktop-card #meta-form .input-3d-premium,
+.nova-meta-desktop-card .input-3d-premium,
+.nova-subcategoria-desktop #category-form .input-3d-premium,
+.nova-subcategoria-desktop .input-3d-premium,
 .edit-lancamento-modal .input-3d-premium,
 .editar-lancamento-modal .input-3d-premium,
 #edit-transaction-form .input-3d-premium,
@@ -1493,6 +1504,10 @@ body {
 .novo-investimento-card #investment-form .input-3d-premium:hover:not(:disabled),
 #investment-form .input-3d-premium:hover:not(:disabled),
 .novo-investimento-card .input-3d-premium:hover:not(:disabled),
+.nova-meta-desktop-card #meta-form .input-3d-premium:hover:not(:disabled),
+.nova-meta-desktop-card .input-3d-premium:hover:not(:disabled),
+.nova-subcategoria-desktop #category-form .input-3d-premium:hover:not(:disabled),
+.nova-subcategoria-desktop .input-3d-premium:hover:not(:disabled),
 .edit-lancamento-modal .input-3d-premium:hover:not(:disabled),
 .editar-lancamento-modal .input-3d-premium:hover:not(:disabled),
 #edit-transaction-form .input-3d-premium:hover:not(:disabled) {
@@ -1521,6 +1536,18 @@ body {
 .novo-investimento-card .input-3d-premium:focus,
 .novo-investimento-card .input-3d-premium:focus-within,
 .novo-investimento-card .input-3d-premium[data-state="open"],
+.nova-meta-desktop-card #meta-form .input-3d-premium:focus,
+.nova-meta-desktop-card #meta-form .input-3d-premium:focus-within,
+.nova-meta-desktop-card #meta-form .input-3d-premium[data-state="open"],
+.nova-meta-desktop-card .input-3d-premium:focus,
+.nova-meta-desktop-card .input-3d-premium:focus-within,
+.nova-meta-desktop-card .input-3d-premium[data-state="open"],
+.nova-subcategoria-desktop #category-form .input-3d-premium:focus,
+.nova-subcategoria-desktop #category-form .input-3d-premium:focus-within,
+.nova-subcategoria-desktop #category-form .input-3d-premium[data-state="open"],
+.nova-subcategoria-desktop .input-3d-premium:focus,
+.nova-subcategoria-desktop .input-3d-premium:focus-within,
+.nova-subcategoria-desktop .input-3d-premium[data-state="open"],
 .edit-lancamento-modal .input-3d-premium:focus,
 .edit-lancamento-modal .input-3d-premium:focus-within,
 .edit-lancamento-modal .input-3d-premium[data-state="open"],
@@ -1596,6 +1623,33 @@ body {
   outline: none !important;
 }
 
+/* Fundo cinza suave com gradiente e acabamento 3D inset - Nova Meta Desktop */
+.nova-meta-desktop-card #meta-form .input-3d-premium,
+.nova-meta-desktop-card .input-3d-premium {
+  background: linear-gradient(180deg, #FAFBFC 0%, #F3F5F7 100%) !important;
+  border: 1px solid #E2E7ED !important;
+  border-top-color: #D9E0E8 !important;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.nova-meta-desktop-card #meta-form .input-3d-premium:where(:hover:not(:disabled):not(:focus):not([data-state="open"])),
+.nova-meta-desktop-card .input-3d-premium:where(:hover:not(:disabled):not(:focus):not([data-state="open"])) {
+  border-color: #CFD7E1 !important;
+  border-top-color: #C4CDD9 !important;
+}
+
+.nova-meta-desktop-card #meta-form .input-3d-premium:focus,
+.nova-meta-desktop-card #meta-form .input-3d-premium:focus-within,
+.nova-meta-desktop-card #meta-form .input-3d-premium[data-state="open"],
+.nova-meta-desktop-card .input-3d-premium:focus,
+.nova-meta-desktop-card .input-3d-premium:focus-within,
+.nova-meta-desktop-card .input-3d-premium[data-state="open"] {
+  border-color: rgba(234, 88, 12, 0.55) !important;
+  border-top-color: rgba(194, 65, 12, 0.55) !important;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.04), 0 0 0 3px rgba(234, 88, 12, 0.14) !important;
+  outline: none !important;
+}
+
 /* Preservar estado de erro (validação) - Formulários */
 .nova-despesa-card #expense-form .input-3d-premium.border-destructive,
 .nova-despesa-card #expense-form .input-3d-premium.border-\[\#ef4444\],
@@ -1618,6 +1672,12 @@ body {
 .novo-investimento-card .input-3d-premium.border-destructive,
 .novo-investimento-card .input-3d-premium.border-\[\#ef4444\],
 .novo-investimento-card .input-3d-premium[aria-invalid="true"],
+.nova-meta-desktop-card #meta-form .input-3d-premium.border-destructive,
+.nova-meta-desktop-card #meta-form .input-3d-premium.border-\[\#ef4444\],
+.nova-meta-desktop-card #meta-form .input-3d-premium[aria-invalid="true"],
+.nova-meta-desktop-card .input-3d-premium.border-destructive,
+.nova-meta-desktop-card .input-3d-premium.border-\[\#ef4444\],
+.nova-meta-desktop-card .input-3d-premium[aria-invalid="true"],
 .edit-lancamento-modal .input-3d-premium.border-destructive,
 .edit-lancamento-modal .input-3d-premium.border-\[\#ef4444\],
 .edit-lancamento-modal .input-3d-premium[aria-invalid="true"],
@@ -1643,6 +1703,8 @@ body {
 .novo-investimento-card #investment-form .input-3d-premium:disabled,
 #investment-form .input-3d-premium:disabled,
 .novo-investimento-card .input-3d-premium:disabled,
+.nova-meta-desktop-card #meta-form .input-3d-premium:disabled,
+.nova-meta-desktop-card .input-3d-premium:disabled,
 .edit-lancamento-modal .input-3d-premium:disabled,
 .editar-lancamento-modal .input-3d-premium:disabled,
 #edit-transaction-form .input-3d-premium:disabled,
@@ -1917,4 +1979,63 @@ body {
   border-color: #ef4444 !important;
   border-top-color: #dc2626 !important;
   box-shadow: inset 0 1.5px 3px rgba(239, 68, 68, 0.05), 0 0 0 3px rgba(239, 68, 68, 0.14) !important;
+}
+
+/* ==========================================================================
+   Módulo Categorias (Desktop) - Inputs com fundo cinza ultrassuave #F7F8FA e 3D inset
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nova-subcategoria-desktop .input-3d-premium,
+  .nova-subcategoria-desktop #category-form .input-3d-premium {
+    background: #F7F8FA !important;
+    background-color: #F7F8FA !important;
+    color: #334155 !important;
+    border: 1px solid #E6EAF0 !important;
+    border-top-color: #DCE1E9 !important;
+    box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.03), 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+  }
+
+  .nova-subcategoria-desktop .input-3d-premium::placeholder,
+  .nova-subcategoria-desktop #category-form .input-3d-premium::placeholder {
+    color: #94A3B8 !important;
+  }
+
+  .nova-subcategoria-desktop .input-3d-premium:hover:not(:disabled):not(:focus):not([data-state="open"]),
+  .nova-subcategoria-desktop #category-form .input-3d-premium:hover:not(:disabled):not(:focus):not([data-state="open"]) {
+    background-color: #F2F4F7 !important;
+    border-color: #D5DCE6 !important;
+  }
+
+  .nova-subcategoria-desktop .input-3d-premium:focus,
+  .nova-subcategoria-desktop .input-3d-premium:focus-within,
+  .nova-subcategoria-desktop .input-3d-premium[data-state="open"],
+  .nova-subcategoria-desktop #category-form .input-3d-premium:focus,
+  .nova-subcategoria-desktop #category-form .input-3d-premium:focus-within,
+  .nova-subcategoria-desktop #category-form .input-3d-premium[data-state="open"] {
+    background-color: #FAFBFC !important;
+    border-color: #287ED1 !important;
+    box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.025), 0 0 0 3px rgba(40, 126, 209, 0.14) !important;
+    outline: none !important;
+  }
+
+  /* Minicards de Subcategorias (Desktop) — Soft 3D Premium */
+  .subcategory-soft-3d {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F6F8FC 100%);
+    border: 1px solid #E3E8F0;
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .subcategory-soft-3d:hover {
+    transform: translateY(-2px);
+    border-color: #CBD7E6;
+    box-shadow:
+      0 6px 14px -3px rgba(36, 71, 165, 0.09),
+      0 2px 5px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
 }

@@ -72,18 +72,19 @@ const MiniFinanceBars = ({ expenses, revenues, balance, height = 32, showScaleLi
     );
 };
 
-const FormatCurrencyStyled = ({ value, prefixColor }: { value: number, prefixColor?: string }) => {
+const FormatCurrencyStyled = ({ value, prefixColor, prefixSize = "0.6em" }: { value: number, prefixColor?: string, prefixSize?: string }) => {
     const formatted = formatCurrency(value);
-    const match = formatted.match(/^(R\$)\s?(.*)$/);
+    const match = formatted.match(/^(-?)\s?(R\$)\s?(.*)$/);
     if (match) {
         return (
-            <>
-                <span style={{ color: prefixColor, opacity: prefixColor ? 1 : 0.85, fontSize: "0.6em", fontWeight: 600, marginRight: "4px", verticalAlign: "baseline" }}>{match[1]}</span>
-                {match[2]}
-            </>
+            <span className="inline-flex items-baseline whitespace-nowrap">
+                {match[1] && <span style={{ marginRight: "1px" }}>{match[1]}</span>}
+                <span style={{ color: prefixColor, opacity: prefixColor ? 1 : 0.85, fontSize: prefixSize, fontWeight: 600, marginRight: "3px", verticalAlign: "baseline" }}>{match[2]}</span>
+                <span>{match[3]}</span>
+            </span>
         );
     }
-    return <>{formatted}</>;
+    return <span className="whitespace-nowrap">{formatted}</span>;
 };
 
 const EMPTY_ARRAY: any[] = [];
@@ -711,11 +712,11 @@ export default function Home() {
                                     className="home-mobile-card rounded-[22px] relative overflow-hidden card-saldo h-full w-full flex flex-col justify-center"
                                     style={{
                                         borderRadius: "22px",
-                                        background: "radial-gradient(circle at top right, rgba(255,255,255,.60), transparent 65%), linear-gradient(135deg, #E2EDFC 0%, #E8F1FD 35%, #EEF5FF 70%, #E0EDFF 85%, #D1E1FF 100%)",
-                                        border: "1px solid rgba(255,255,255,0.85)",
+                                        background: "radial-gradient(circle at top right, rgba(255,255,255,0.68), transparent 62%), linear-gradient(135deg, #E8F5FF 0%, #D9EEFF 38%, #C8E3FF 72%, #B5D5FA 100%)",
+                                        border: "1px solid rgba(255,255,255,0.82)",
                                         backgroundClip: "padding-box",
                                         outline: "none",
-                                        boxShadow: "0 8px 24px rgba(37,99,235,0.06), 0 2px 6px rgba(37,99,235,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
+                                        boxShadow: "0 10px 26px -6px rgba(40,126,209,0.14), 0 2px 8px rgba(40,126,209,0.06), inset 0 1px 0 rgba(255,255,255,0.92)"
                                     }}
                                 >
                                     {/* Formas orgânicas temáticas de fundo */}
@@ -742,24 +743,28 @@ export default function Home() {
                                                 onClick={() => { if (!isSaldoLoading) setIsAjusteModalOpen(true); }}
                                             >
                                                 <div className="flex items-center gap-1.5 mb-1 md:-mt-[1px]" style={{ marginTop: "calc(var(--home-title-mt, 3px) + 10px)" }}>
-                                                    <h2 className="leading-none tracking-[0.5px]" style={{ color: "#1675CC", fontFamily: "'Inter', sans-serif", fontSize: "var(--home-title-text, 15px)", fontWeight: 700 }}>Saldo em conta</h2>
-                                                    <button 
-                                                        className="btn-3d w-7 h-7 flex items-center justify-center rounded-full border border-[#287ED1]/20 transition-all active:scale-95"
+                                                    <button
+                                                        className="h-7 w-6 -ml-0.5 p-0 bg-transparent border-none shadow-none flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1675CC]/40 rounded shrink-0"
                                                         aria-label="Ajustar saldo"
                                                         type="button"
                                                         disabled={isSaldoLoading}
-                                                        style={{ "--cor-topo": "#ffffff", "--cor-base": "#E8F2FF", boxShadow: "0 1px 2px rgba(40, 126, 209, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)" } as any}
                                                     >
-                                                        <DynamicIcon name="Wallet" className="h-4 w-4 text-[#287ED1]" style={{ filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.05))" }} />
+                                                        <DynamicIcon
+                                                            name="Wallet"
+                                                            className="h-[18px] w-[18px] text-[#1675CC]"
+                                                            strokeWidth={2.3}
+                                                            style={{ filter: "drop-shadow(0 1.5px 2px rgba(22, 117, 204, 0.28))" }}
+                                                        />
                                                     </button>
+                                                    <h2 className="whitespace-nowrap" style={{ color: "#1675CC", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontSize: "16.5px", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: "20px", textShadow: "none" }}>Saldo em conta</h2>
                                                 </div>
                                                 {isSaldoLoading ? (
                                                     <div className="h-[22px] w-[130px] rounded-[6px] bg-slate-200/70 animate-pulse mt-0.5" />
                                                 ) : isSaldoError ? (
                                                     <span className="text-[13px] font-bold text-red-500 leading-none">Erro ao carregar</span>
                                                 ) : (
-                                                    <p className="leading-none transition-all" style={{ marginTop: "var(--home-val-mt, -5px)", fontSize: "22px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: displayedCaixaAtual < 0 ? (isMobile ? "#ef4444" : "#b91c1c") : "#0F172A", letterSpacing: "-0.5px" }}>
-                                                        <FormatCurrencyStyled value={displayedCaixaAtual} prefixColor={displayedCaixaAtual < 0 ? (isMobile ? "#ef4444" : "#b91c1c") : "#0F172A"} />
+                                                    <p className="leading-none transition-all whitespace-nowrap" style={{ marginTop: "var(--home-val-mt, -5px)", fontSize: "22px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: displayedCaixaAtual < 0 ? "#ef4444" : "#0F172A", letterSpacing: "-0.5px" }}>
+                                                        <FormatCurrencyStyled value={displayedCaixaAtual} prefixColor={displayedCaixaAtual < 0 ? "#ef4444" : (isCurrentMonth ? "#1675CC" : undefined)} />
                                                     </p>
                                                 )}
                                             </div>
@@ -768,22 +773,52 @@ export default function Home() {
                                         {/* BASE: Saldo Mensal à esquerda e Sparkline à direita */}
                                         <div className="flex justify-between items-end w-full mt-2">
                                             {/* Informações Secundárias e Ações */}
-                                            <div className="w-[135px] md:w-auto shrink-0 flex flex-col items-start pb-0 z-10 mr-2 -mt-4">
+                                            <div className="min-w-[135px] max-w-[60%] md:w-auto shrink-0 flex flex-col items-start pb-0 z-10 mr-2 -mt-4">
                                                 {/* Saldo Mensal agrupado com Ícone Azul */}
-                                                <div className="flex items-center gap-2.5 mb-2.5">
+                                                <div className="flex items-center gap-2 mb-2.5 min-w-0 max-w-full">
                                                     <Button
                                                         onClick={() => navigate("/dashboard?filter=investments")}
-                                                        className="p-0 flex items-center justify-center rounded-xl border-none transition-all active:scale-90 shrink-0"
-                                                        style={{ width: "var(--home-btn-h, 36px)", height: "var(--home-btn-h, 36px)", background: "linear-gradient(180deg, #3592E8 0%, #287ED1 55%, #1D67B0 100%)", boxShadow: "0 1px 2px rgba(40,126,209,0.08), inset 0 1px 0 rgba(255,255,255,0.28)", transform: "translateY(-4px)" }}
+                                                        className="w-[30px] h-[30px] p-0 flex items-center justify-center rounded-[9px] transition-all duration-200 hover:scale-105 active:scale-95 shrink-0"
+                                                        style={{
+                                                            background: "linear-gradient(180deg, rgba(219, 238, 255, 0.92) 0%, rgba(196, 224, 252, 0.88) 100%)",
+                                                            border: "1px solid rgba(22, 117, 204, 0.14)",
+                                                            boxShadow: "0 1.5px 4px -1px rgba(22, 117, 204, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+                                                            transform: "translateY(-4px)"
+                                                        }}
                                                     >
-                                                        <DynamicIcon name="LineChart" className="h-[18px] w-[18px] text-white" strokeWidth={3} />
+                                                        <DynamicIcon
+                                                            name="LineChart"
+                                                            className="h-[15px] w-[15px] text-[#1675CC]"
+                                                            strokeWidth={2.6}
+                                                        />
                                                     </Button>
-                                                    <div className="flex flex-col items-start" style={{ transform: "translateY(-4px)" }}>
-                                                        <span className="text-[12px] font-medium leading-[1.2] tracking-normal text-[#64748B] mb-0.5 whitespace-nowrap">
-                                                            Saldo em {format(selectedMonth, "MMMM", { locale: ptBR }).replace(/^\w/, c => c.toUpperCase())}
+                                                    <div className="flex flex-col items-start min-w-0" style={{ transform: "translateY(-4px)" }}>
+                                                        <span className="text-[11.5px] font-medium leading-[1.2] tracking-normal text-[#0F172A]/90 mb-0.5 whitespace-nowrap">
+                                                            Previsão {format(selectedMonth, "MMM", { locale: ptBR }).replace(".", "").replace(/^\w/, c => c.toUpperCase())}/{format(selectedMonth, "yy")}
                                                         </span>
-                                                        <span className="text-[15px] font-bold text-[#334155] tracking-tight leading-none">
-                                                            {formatCurrency(dStats.currentBalance)}
+                                                        <span
+                                                            className="font-bold tracking-tight leading-none tabular-nums whitespace-nowrap"
+                                                            style={{
+                                                                fontSize: "clamp(13px, 3.8vw, 15px)",
+                                                                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                                                                color: dStats.currentBalance < 0
+                                                                    ? "#DC5656"
+                                                                    : dStats.currentBalance > 0
+                                                                        ? "#1675CC"
+                                                                        : "#64748B"
+                                                            }}
+                                                        >
+                                                            <FormatCurrencyStyled
+                                                                value={dStats.currentBalance}
+                                                                prefixSize="0.72em"
+                                                                prefixColor={
+                                                                    dStats.currentBalance < 0
+                                                                        ? "#E57C7C"
+                                                                        : dStats.currentBalance > 0
+                                                                            ? "#4B8FD1"
+                                                                            : "#94A3B8"
+                                                                }
+                                                            />
                                                         </span>
                                                     </div>
                                                 </div>
@@ -861,7 +896,7 @@ export default function Home() {
                                     style={{
                                         borderRadius: "22px",
                                         background: "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(239,68,68,.06) 0%, rgba(239,68,68,.10) 35%, rgba(239,68,68,.05) 70%, rgba(239,68,68,.07) 85%, rgba(239,68,68,.10) 100%), #FFF5F5",
-                                        border: "1px solid rgba(255,255,255,0.85)",
+                                        border: "1px solid rgba(217,67,77,0.16)",
                                         backgroundClip: "padding-box",
                                         outline: "none",
                                         boxShadow: "0 8px 24px rgba(239,68,68,0.06), 0 2px 6px rgba(239,68,68,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
@@ -883,23 +918,36 @@ export default function Home() {
                                         </svg>
                                     </div>
 
-                                    <div className="flex flex-col justify-center h-full w-full relative z-20">
-                                        <div className="flex justify-between items-start w-full mb-2">
+                                    <div className="flex flex-col justify-between h-full w-full relative z-20">
+                                        <div className="flex justify-between items-start w-full">
                                             <div className="flex flex-col md:mt-3">
                                                 <div className="flex items-center gap-1.5 mb-1 md:-mt-[1px] relative -top-[5px]" style={{ marginTop: "calc(var(--home-title-mt, 3px) + 10px)" }}>
-                                                    <h2 className="leading-none tracking-[0.5px]" style={{ color: "#D9434D", fontFamily: "'Inter', sans-serif", fontSize: "var(--home-title-text, 15px)", fontWeight: 700 }}>Despesas</h2>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => navigate("/dashboard?filter=expenses")}
+                                                        aria-label="Ver análises de despesas no Dashboard"
+                                                        title="Ver análises de despesas"
+                                                        className="h-6 w-5 p-0 bg-transparent border-none shadow-none inline-flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9434D]/40 rounded shrink-0"
+                                                    >
+                                                        <TrendingDown
+                                                            className="h-[17px] w-[17px] text-[#D9434D]"
+                                                            strokeWidth={2.7}
+                                                            style={{ filter: "drop-shadow(0 1.5px 2px rgba(217, 67, 77, 0.22))" }}
+                                                        />
+                                                    </button>
+                                                    <h2 className="whitespace-nowrap" style={{ color: "#D9434D", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontSize: "16.5px", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: "20px", textShadow: "none" }}>Despesas</h2>
                                                 </div>
                                                 <p className="leading-none transition-all relative -top-[3px]" style={{ marginTop: "var(--home-val-mt, -5px)", fontSize: "22px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: "#0F172A", letterSpacing: "-0.5px" }}>
                                                     <FormatCurrencyStyled value={dStats.currentExpenses} prefixColor={isCurrentMonth ? "#D9434D" : undefined} />
                                                 </p>
                                             </div>
                                             <Button
-                                                className="px-3.5 rounded-[13px] font-bold transition-all duration-200 hover:-translate-y-[0.5px] active:scale-[0.98] w-[135px] -mr-1 flex items-center justify-center gap-1.5"
+                                                className="px-3.5 rounded-[13px] font-bold transition-all duration-200 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] w-[135px] -mr-1 flex items-center justify-center gap-1.5"
                                                 style={{
-                                                    backgroundColor: "rgba(255, 255, 255, 0.88)",
+                                                    backgroundColor: "rgba(255, 255, 255, 0.94)",
                                                     backdropFilter: "blur(6px)",
-                                                    border: "1px solid rgba(217, 67, 77, 0.22)",
-                                                    boxShadow: "0 2px 6px rgba(217, 67, 77, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                                                    border: "1px solid rgba(217, 67, 77, 0.20)",
+                                                    boxShadow: "0 4px 10px -2px rgba(217, 67, 77, 0.12), 0 1px 2px rgba(217, 67, 77, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
                                                     marginTop: isMobile ? "4px" : undefined,
                                                     height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px",
                                                     fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px",
@@ -912,35 +960,26 @@ export default function Home() {
                                             </Button>
                                         </div>
 
-                                        <div className="flex items-center justify-between mt-2">
-                                            <div className="flex items-start gap-2">
-                                                <Button
-                                                    onClick={() => navigate("/dashboard?filter=expenses")}
-                                                    className="p-0 flex items-center justify-center rounded-xl border-none transition-all active:scale-90 shrink-0"
-                                                    style={{ width: "var(--home-btn-h, 36px)", height: "var(--home-btn-h, 36px)", background: "linear-gradient(180deg, #F0646B 0%, #E6535B 55%, #D9434D 100%)", boxShadow: "0 1px 2px rgba(217,67,77,0.08), inset 0 1px 0 rgba(255,255,255,0.28)" }}
+                                        <div className="flex items-end justify-between w-full">
+                                            <div className="flex flex-col items-start gap-0.5 mb-1">
+                                                <div 
+                                                     className={cn(
+                                                         "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none tracking-tight leading-none h-[18px]",
+                                                         dStats.expenseVar >= 0 ? "text-[#dc2626] bg-[#fef2f2]" : "text-[#16a34a] bg-[#f0fdf4]"
+                                                     )}
+                                                     style={{ 
+                                                         border: "1px solid rgba(255,255,255,.85)",
+                                                         backdropFilter: "blur(6px)",
+                                                         boxShadow: "0 2px 6px rgba(0,0,0,.04)"
+                                                     }}
                                                 >
-                                                    <TrendingDown className="h-[18px] w-[18px] text-white" strokeWidth={3} />
-                                                </Button>
-                                                <div className="flex flex-col items-start gap-0.5">
-                                                    <div 
-                                                         className={cn(
-                                                             "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none tracking-tight leading-none h-[18px]",
-                                                             dStats.expenseVar >= 0 ? "text-[#dc2626] bg-[#fef2f2]" : "text-[#16a34a] bg-[#f0fdf4]"
-                                                         )}
-                                                         style={{ 
-                                                             border: "1px solid rgba(255,255,255,.85)",
-                                                             backdropFilter: "blur(6px)",
-                                                             boxShadow: "0 2px 6px rgba(0,0,0,.04)"
-                                                         }}
-                                                    >
-                                                        {dStats.expenseVar >= 0 ? "↑" : "↓ "} {Math.abs(dStats.expenseVar).toFixed(1)}%
-                                                    </div>
-                                                    <span className="text-[10px] font-normal leading-tight" style={{ color: "#0F172A" }}>Mês anterior</span>
+                                                    {dStats.expenseVar >= 0 ? "↑" : "↓ "} {Math.abs(dStats.expenseVar).toFixed(1)}%
                                                 </div>
+                                                <span className="text-[10px] font-normal leading-tight" style={{ color: "#0F172A" }}>Mês anterior</span>
                                             </div>
                                             <Button
                                                 className="px-4 rounded-[13px] font-bold text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] w-[135px] -mr-1 flex items-center justify-center gap-1"
-                                                style={{ height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", background: "linear-gradient(180deg, #F0646B 0%, #D9434D 100%)", boxShadow: "0 1px 2px rgba(217, 67, 77, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(140, 32, 42, 0.18)" }}
+                                                style={{ marginBottom: isMobile ? "4px" : undefined, height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", background: "linear-gradient(180deg, #F0646B 0%, #D9434D 100%)", boxShadow: "0 1px 2px rgba(217, 67, 77, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(140, 32, 42, 0.18)" }}
                                                 onClick={() => navigate("/despesas")}
                                             >
                                                 <span className="text-[18px] leading-none mb-[2px] font-medium">+</span>
@@ -956,7 +995,7 @@ export default function Home() {
                                     style={{
                                         borderRadius: "22px",
                                         background: "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(34,197,94,.13) 0%, rgba(34,197,94,.10) 35%, rgba(34,197,94,.05) 70%, rgba(34,197,94,.07) 85%, rgba(34,197,94,.10) 100%), #F3FFF7",
-                                        border: "1px solid rgba(255,255,255,0.85)",
+                                        border: "1px solid rgba(21,155,98,0.16)",
                                         backgroundClip: "padding-box",
                                         outline: "none",
                                         boxShadow: "0 8px 24px rgba(34,197,94,0.06), 0 2px 6px rgba(34,197,94,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
@@ -978,23 +1017,36 @@ export default function Home() {
                                         </svg>
                                     </div>
 
-                                    <div className="flex flex-col justify-center h-full w-full relative z-20">
-                                        <div className="flex justify-between items-start w-full mb-2">
+                                    <div className="flex flex-col justify-between h-full w-full relative z-20">
+                                        <div className="flex justify-between items-start w-full">
                                             <div className="flex flex-col md:mt-3">
                                                 <div className="flex items-center gap-1.5 mb-1 md:-mt-[1px] relative -top-[5px]" style={{ marginTop: "calc(var(--home-title-mt, 3px) + 10px)" }}>
-                                                    <h2 className="leading-none tracking-[0.5px]" style={{ color: "#159B62", fontFamily: "'Inter', sans-serif", fontSize: "var(--home-title-text, 15px)", fontWeight: 700 }}>Receitas</h2>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => navigate("/dashboard?filter=revenues")}
+                                                        aria-label="Ver análises de receitas no Dashboard"
+                                                        title="Ver análises de receitas"
+                                                        className="h-6 w-5 p-0 bg-transparent border-none shadow-none inline-flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159B62]/40 rounded shrink-0"
+                                                    >
+                                                        <TrendingUp
+                                                            className="h-[17px] w-[17px] text-[#159B62]"
+                                                            strokeWidth={2.7}
+                                                            style={{ filter: "drop-shadow(0 1.5px 2px rgba(21, 155, 98, 0.22))" }}
+                                                        />
+                                                    </button>
+                                                    <h2 className="whitespace-nowrap" style={{ color: "#159B62", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontSize: "16.5px", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: "20px", textShadow: "none" }}>Receitas</h2>
                                                 </div>
                                                 <p className="leading-none transition-all relative -top-[3px]" style={{ marginTop: "var(--home-val-mt, -5px)", fontSize: "22px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: "#0F172A", letterSpacing: "-0.5px" }}>
                                                     <FormatCurrencyStyled value={dStats.currentIncome} prefixColor={isCurrentMonth ? "#159B62" : undefined} />
                                                 </p>
                                             </div>
                                             <Button
-                                                className="px-3.5 rounded-[13px] font-bold transition-all duration-200 hover:-translate-y-[0.5px] active:scale-[0.98] w-[135px] -mr-1 flex items-center justify-center gap-1.5"
+                                                className="px-3.5 rounded-[13px] font-bold transition-all duration-200 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] w-[135px] -mr-1 flex items-center justify-center gap-1.5"
                                                 style={{
-                                                    backgroundColor: "rgba(255, 255, 255, 0.88)",
+                                                    backgroundColor: "rgba(255, 255, 255, 0.94)",
                                                     backdropFilter: "blur(6px)",
-                                                    border: "1px solid rgba(21, 155, 98, 0.22)",
-                                                    boxShadow: "0 2px 6px rgba(21, 155, 98, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                                                    border: "1px solid rgba(21, 155, 98, 0.20)",
+                                                    boxShadow: "0 4px 10px -2px rgba(21, 155, 98, 0.12), 0 1px 2px rgba(21, 155, 98, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
                                                     marginTop: isMobile ? "4px" : undefined,
                                                     height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px",
                                                     fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px",
@@ -1007,35 +1059,26 @@ export default function Home() {
                                             </Button>
                                         </div>
 
-                                        <div className="flex items-center justify-between mt-2">
-                                            <div className="flex items-start gap-2">
-                                                <Button
-                                                    onClick={() => navigate("/dashboard?filter=revenues")}
-                                                    className="p-0 flex items-center justify-center rounded-xl border-none transition-all active:scale-90 shrink-0"
-                                                    style={{ width: "var(--home-btn-h, 36px)", height: "var(--home-btn-h, 36px)", background: "linear-gradient(180deg, #20B978 0%, #159B62 100%)", boxShadow: "0 1px 2px rgba(21,155,98,0.08), inset 0 1px 0 rgba(255,255,255,0.28)" }}
+                                        <div className="flex items-end justify-between w-full">
+                                            <div className="flex flex-col items-start gap-0.5 mb-1">
+                                                <div 
+                                                     className={cn(
+                                                         "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none tracking-tight leading-none h-[18px]",
+                                                         dStats.incomeVar >= 0 ? "text-[#16a34a] bg-[#f0fdf4]" : "text-[#dc2626] bg-[#fef2f2]"
+                                                     )}
+                                                     style={{ 
+                                                         border: "1px solid rgba(255,255,255,.85)",
+                                                         backdropFilter: "blur(6px)",
+                                                         boxShadow: "0 2px 6px rgba(0,0,0,.04)"
+                                                     }}
                                                 >
-                                                    <TrendingUp className="h-[18px] w-[18px] text-white" strokeWidth={3} />
-                                                </Button>
-                                                <div className="flex flex-col items-start gap-0.5">
-                                                    <div 
-                                                         className={cn(
-                                                             "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none tracking-tight leading-none h-[18px]",
-                                                             dStats.incomeVar >= 0 ? "text-[#16a34a] bg-[#f0fdf4]" : "text-[#dc2626] bg-[#fef2f2]"
-                                                         )}
-                                                         style={{ 
-                                                             border: "1px solid rgba(255,255,255,.85)",
-                                                             backdropFilter: "blur(6px)",
-                                                             boxShadow: "0 2px 6px rgba(0,0,0,.04)"
-                                                         }}
-                                                    >
-                                                        {dStats.incomeVar >= 0 ? "↑" : "↓ "} {Math.abs(dStats.incomeVar).toFixed(1)}%
-                                                    </div>
-                                                    <span className="text-[10px] font-normal leading-tight" style={{ color: "#0F172A" }}>Mês anterior</span>
+                                                    {dStats.incomeVar >= 0 ? "↑" : "↓ "} {Math.abs(dStats.incomeVar).toFixed(1)}%
                                                 </div>
+                                                <span className="text-[10px] font-normal leading-tight" style={{ color: "#0F172A" }}>Mês anterior</span>
                                             </div>
                                             <Button
                                                 className="px-4 rounded-[13px] font-bold text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] w-[135px] -mr-1 flex items-center justify-center gap-1"
-                                                style={{ height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", background: "linear-gradient(180deg, #20B978 0%, #078A50 100%)", boxShadow: "0 1px 2px rgba(7, 138, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(5, 86, 50, 0.18)" }}
+                                                style={{ marginBottom: isMobile ? "4px" : undefined, height: isMobile ? "calc(var(--home-btn-h, 36px) + 4px)" : "40px", fontSize: isMobile ? "var(--home-btn-text, 14px)" : "15px", background: "linear-gradient(180deg, #20B978 0%, #078A50 100%)", boxShadow: "0 1px 2px rgba(7, 138, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(5, 86, 50, 0.18)" }}
                                                 onClick={() => navigate("/receitas")}
                                             >
                                                 <span className="text-[18px] leading-none mb-[2px] font-medium">+</span>
@@ -1065,11 +1108,11 @@ export default function Home() {
                         <Card
                             className="rounded-[24px] relative overflow-hidden card-saldo h-full flex flex-col justify-center home-desk-card md:px-6 md:py-[18px] md:flex md:flex-col md:justify-between"
                             style={{
-                                background: "radial-gradient(circle at top right, rgba(255,255,255,.70), transparent 60%), linear-gradient(135deg, #E2EDFC 0%, #E8F1FD 35%, #EEF5FF 70%, rgba(37,99,235,0.11) 85%, rgba(37,99,235,0.15) 100%)",
-                                border: "1px solid rgba(255,255,255,0.85)",
+                                background: "radial-gradient(circle at top right, rgba(255,255,255,0.68), transparent 62%), linear-gradient(135deg, #E8F5FF 0%, #D9EEFF 38%, #C8E3FF 72%, #B5D5FA 100%)",
+                                border: "1px solid rgba(255,255,255,0.82)",
                                 backgroundClip: "padding-box",
                                 outline: "none",
-                                boxShadow: "0 8px 24px rgba(37,99,235,0.06), 0 2px 6px rgba(37,99,235,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
+                                boxShadow: "0 10px 26px -6px rgba(40,126,209,0.14), 0 2px 8px rgba(40,126,209,0.06), inset 0 1px 0 rgba(255,255,255,0.92)"
                             }}
                         >
                             {/* Formas orgânicas temáticas de fundo */}
@@ -1096,16 +1139,20 @@ export default function Home() {
                                         onClick={() => { if (!isSaldoLoading) setIsAjusteModalOpen(true); }}
                                     >
                                         <div className="flex items-center gap-2 mb-1">
-                                            <h2 className="text-[15px] tracking-[0.5px] md:text-[17px]" style={{ color: "#2563EB", fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>Saldo em conta</h2>
-                                            <button 
-                                                className="btn-3d w-7 h-7 flex items-center justify-center rounded-full border border-blue-200/50 transition-all active:scale-95 shadow-[0_2px_5px_rgba(37,99,235,0.15)]"
+                                            <button
+                                                className="h-7 w-6 -ml-0.5 p-0 bg-transparent border-none shadow-none flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 rounded shrink-0"
                                                 aria-label="Ajustar saldo"
                                                 type="button"
                                                 disabled={isSaldoLoading}
-                                                style={{ "--cor-topo": "#ffffff", "--cor-base": "#eff6ff" } as any}
                                             >
-                                                <DynamicIcon name="Wallet" className="h-4 w-4 text-[#2563EB]" style={{ filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.05))" }} />
+                                                <DynamicIcon
+                                                    name="Wallet"
+                                                    className="h-[19px] w-[19px] text-[#2563EB]"
+                                                    strokeWidth={2.3}
+                                                    style={{ filter: "drop-shadow(0 1.5px 2px rgba(37, 99, 235, 0.26))" }}
+                                                />
                                             </button>
+                                            <h2 className="text-[15px] md:text-[17px]" style={{ color: "#2563EB", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: 1.2, textShadow: "none" }}>Saldo em conta</h2>
                                         </div>
                                         {isSaldoLoading ? (
                                             <div className="h-[28px] w-[160px] rounded-[8px] bg-slate-200/70 animate-pulse mt-0.5" />
@@ -1113,7 +1160,7 @@ export default function Home() {
                                             <span className="text-[14px] font-bold text-red-500 leading-none">Erro ao carregar</span>
                                         ) : (
                                             <p className="leading-none transition-all" style={{ marginTop: "-3px", fontSize: "26px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: displayedCaixaAtual < 0 ? (isMobile ? "#ef4444" : "#b91c1c") : "#0F172A", letterSpacing: "-0.5px", WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale", fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', textRendering: "optimizeLegibility" }}>
-                                                <FormatCurrencyStyled value={displayedCaixaAtual} prefixColor={displayedCaixaAtual < 0 ? (isMobile ? "#ef4444" : "#b91c1c") : "#0F172A"} />
+                                                <FormatCurrencyStyled value={displayedCaixaAtual} prefixColor={displayedCaixaAtual < 0 ? (isMobile ? "#F08080" : "#DC686E") : "#64748B"} />
                                             </p>
                                         )}
                                     </div>
@@ -1202,17 +1249,46 @@ export default function Home() {
                                         <div className="flex items-center gap-3">
                                             <Button
                                                 onClick={() => setActiveTrendModal("saldo")}
-                                                className="w-9 h-9 p-0 flex items-center justify-center rounded-xl border-none transition-all active:scale-90 shrink-0"
-                                                style={{ background: "#2563EB", filter: "saturate(0.95)", boxShadow: "0 6px 14px rgba(37,99,235,0.15)", transform: "translateY(-4px)" }}
+                                                className="w-8 h-8 p-0 flex items-center justify-center rounded-[10px] transition-all duration-200 hover:scale-105 active:scale-95 shrink-0"
+                                                style={{
+                                                    background: "linear-gradient(180deg, rgba(219, 238, 255, 0.92) 0%, rgba(196, 224, 252, 0.88) 100%)",
+                                                    border: "1px solid rgba(37, 99, 235, 0.14)",
+                                                    boxShadow: "0 1.5px 4px -1px rgba(37, 99, 235, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+                                                    transform: "translateY(-4px)"
+                                                }}
                                             >
-                                                <DynamicIcon name="LineChart" className="h-[18px] w-[18px] text-white" strokeWidth={3} />
+                                                <DynamicIcon
+                                                    name="LineChart"
+                                                    className="h-[16px] w-[16px] text-[#2563EB]"
+                                                    strokeWidth={2.6}
+                                                />
                                             </Button>
-                                            <div className="flex flex-col items-start" style={{ transform: "translateY(-4px)" }}>
-                                                <span className="text-[12px] font-medium leading-[1.2] tracking-normal text-[#64748B] mb-1">
-                                                    Saldo em {format(selectedMonth, "MMMM", { locale: ptBR }).replace(/^\w/, c => c.toUpperCase())}
+                                            <div className="flex flex-col items-start min-w-0" style={{ transform: "translateY(-4px)" }}>
+                                                <span className="text-[11.5px] font-medium leading-[1.2] tracking-normal text-[#0F172A]/90 mb-1 whitespace-nowrap">
+                                                    Previsão {format(selectedMonth, "MMM", { locale: ptBR }).replace(".", "").replace(/^\w/, c => c.toUpperCase())}/{format(selectedMonth, "yy")}
                                                 </span>
-                                                <span className="text-[16px] font-bold text-[#334155] tracking-tight leading-none">
-                                                    {formatCurrency(dStats.currentBalance)}
+                                                <span
+                                                    className="text-[16px] font-bold tracking-tight leading-none tabular-nums whitespace-nowrap"
+                                                    style={{
+                                                        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                                                        color: dStats.currentBalance < 0
+                                                            ? "#DC5656"
+                                                            : dStats.currentBalance > 0
+                                                                ? "#2563EB"
+                                                                : "#64748B"
+                                                    }}
+                                                >
+                                                    <FormatCurrencyStyled
+                                                        value={dStats.currentBalance}
+                                                        prefixSize="0.72em"
+                                                        prefixColor={
+                                                            dStats.currentBalance < 0
+                                                                ? "#E57C7C"
+                                                                : dStats.currentBalance > 0
+                                                                    ? "#5B87E8"
+                                                                    : "#94A3B8"
+                                                        }
+                                                    />
                                                 </span>
                                             </div>
                                         </div>
@@ -1239,7 +1315,7 @@ export default function Home() {
                             className="rounded-[24px] relative overflow-hidden h-full flex flex-col justify-center home-desk-card md:px-6 md:py-[18px] md:flex md:flex-col md:justify-between"
                             style={{
                                 background: "radial-gradient(circle at top right, rgba(255,255,255,.70), transparent 60%), linear-gradient(135deg, rgba(239,68,68,.06) 0%, rgba(239,68,68,.10) 35%, rgba(239,68,68,.07) 70%, rgba(239,68,68,.12) 85%, rgba(239,68,68,.16) 100%), #FFF5F5",
-                                border: "1px solid rgba(255,255,255,0.85)",
+                                border: "1px solid rgba(217,67,77,0.16)",
                                 backgroundClip: "padding-box",
                                 outline: "none",
                                 boxShadow: "0 8px 24px rgba(239,68,68,0.06), 0 2px 6px rgba(239,68,68,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
@@ -1266,7 +1342,20 @@ export default function Home() {
                                 <div className="flex justify-between items-start w-full">
                                     <div className="flex flex-col">
                                         <div className="flex items-center gap-2 mb-1">
-                                            <h2 className="text-[15px] tracking-[0.5px] md:text-[17px]" style={{ color: "#b91c1c", fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>Despesas</h2>
+                                            <button
+                                                type="button"
+                                                onClick={() => setActiveTrendModal("despesas")}
+                                                aria-label="Ver tendência de despesas"
+                                                title="Ver tendência de despesas"
+                                                className="h-6 w-5 p-0 bg-transparent border-none shadow-none inline-flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c]/40 rounded shrink-0"
+                                            >
+                                                <TrendingDown
+                                                    className="h-[18px] w-[18px] text-[#b91c1c]"
+                                                    strokeWidth={2.7}
+                                                    style={{ filter: "drop-shadow(0 1.5px 2px rgba(185, 28, 28, 0.20))" }}
+                                                />
+                                            </button>
+                                            <h2 className="text-[15px] md:text-[17px]" style={{ color: "#b91c1c", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: 1.2, textShadow: "none" }}>Despesas</h2>
                                         </div>
                                         <p className="leading-none transition-all" style={{ marginTop: "-3px", fontSize: "26px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: "#0F172A", letterSpacing: "-0.5px", WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale", fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', textRendering: "optimizeLegibility" }}>
                                             <FormatCurrencyStyled value={dStats.currentExpenses} prefixColor={isCurrentMonth ? "#b91c1c" : undefined} />
@@ -1274,14 +1363,14 @@ export default function Home() {
                                     </div>
                                     <div className="shrink-0 flex items-start">
                                         <Button
-                                            className="btn-3d h-9 md:h-[40px] px-4 rounded-[11px] font-bold text-sm md:text-[15px] whitespace-nowrap w-[150px] transition-all duration-200 shadow-[0_2px_4px_rgba(0,0,0,0.05)] border-none"
-                                            style={{ 
-                                                "--cor-topo": "#FFFFFF", 
-                                                "--cor-base": "#F1F5F9", 
-                                                borderBottom: "1px solid rgba(0,0,0,0.12)",
-                                                boxShadow: "inset 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0px -2px 3px rgba(0, 0, 0, 0.15)",
+                                            className="h-9 md:h-[40px] px-4 rounded-[11px] font-bold text-sm md:text-[15px] whitespace-nowrap w-[150px] transition-all duration-200 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] hover:bg-white"
+                                            style={{
+                                                backgroundColor: "rgba(255, 255, 255, 0.94)",
+                                                backdropFilter: "blur(6px)",
+                                                border: "1px solid rgba(239, 68, 68, 0.20)",
+                                                boxShadow: "0 4px 10px -2px rgba(239, 68, 68, 0.11), 0 1px 2px rgba(239, 68, 68, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
                                                 color: "#ef4444"
-                                            } as any}
+                                            }}
                                             onClick={() => navigate(`/lancamentos?type=expense&month=${format(selectedMonth, "yyyy-MM-dd")}`)}
                                         >
                                             Ver Gastos <DynamicIcon name="ChevronRight" className="ml-1.5 h-3 w-3" strokeWidth={4} />
@@ -1291,23 +1380,14 @@ export default function Home() {
 
                                 {/* CONTENT/BASE */}
                                 <div className="flex items-end justify-between w-full mt-3">
-                                    <div className="flex items-center gap-2">
-                                        <Button
-                                            onClick={() => setActiveTrendModal("despesas")}
-                                            className="w-9 h-9 p-0 flex items-center justify-center rounded-xl border-none transition-all active:scale-90 shrink-0"
-                                            style={{ background: "#ef4444", filter: "saturate(0.95)", boxShadow: "0 6px 14px rgba(0,0,0,0.12)" }}
-                                        >
-                                            <TrendingDown className="h-[18px] w-[18px] text-white" strokeWidth={3} />
-                                        </Button>
-                                        <div className="flex flex-col items-start gap-0.5 mt-1">
-                                            <div className={cn(
-                                                 "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none",
-                                                 dStats.expenseVar >= 0 ? "text-[#dc2626] bg-[#fef2f2]" : "text-[#16a34a] bg-[#f0fdf4]"
-                                            )} style={{ border: "1px solid rgba(255,255,255,.85)", backdropFilter: "blur(6px)", boxShadow: "0 2px 6px rgba(0,0,0,.04)" }}>
-                                                {dStats.expenseVar >= 0 ? "↑" : "↓ "} {Math.abs(dStats.expenseVar).toFixed(1)}%
-                                            </div>
-                                            <span className="text-[10px] font-normal leading-tight md:text-[12px]" style={{ color: "#0F172A" }}>Mês anterior</span>
+                                    <div className="flex flex-col items-start gap-0.5 mt-1">
+                                        <div className={cn(
+                                             "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none",
+                                             dStats.expenseVar >= 0 ? "text-[#dc2626] bg-[#fef2f2]" : "text-[#16a34a] bg-[#f0fdf4]"
+                                        )} style={{ border: "1px solid rgba(255,255,255,.85)", backdropFilter: "blur(6px)", boxShadow: "0 2px 6px rgba(0,0,0,.04)" }}>
+                                            {dStats.expenseVar >= 0 ? "↑" : "↓ "} {Math.abs(dStats.expenseVar).toFixed(1)}%
                                         </div>
+                                        <span className="text-[10px] font-normal leading-tight md:text-[12px]" style={{ color: "#0F172A" }}>Mês anterior</span>
                                     </div>
                                     <div className="shrink-0 flex items-end">
                                         <Button
@@ -1328,7 +1408,7 @@ export default function Home() {
                             className="rounded-[24px] relative overflow-hidden h-full flex flex-col justify-center home-desk-card md:px-6 md:py-[18px] md:flex md:flex-col md:justify-between"
                             style={{
                                 background: "radial-gradient(circle at top right, rgba(255,255,255,.70), transparent 60%), linear-gradient(135deg, rgba(34,197,94,.13) 0%, rgba(34,197,94,.10) 35%, rgba(34,197,94,.07) 70%, rgba(34,197,94,.12) 85%, rgba(34,197,94,.16) 100%), #F3FFF7",
-                                border: "1px solid rgba(255,255,255,0.85)",
+                                border: "1px solid rgba(21,155,98,0.16)",
                                 backgroundClip: "padding-box",
                                 outline: "none",
                                 boxShadow: "0 8px 24px rgba(34,197,94,0.06), 0 2px 6px rgba(34,197,94,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
@@ -1355,7 +1435,20 @@ export default function Home() {
                                 <div className="flex justify-between items-start w-full">
                                     <div className="flex flex-col">
                                         <div className="flex items-center gap-2 mb-1">
-                                            <h2 className="text-[15px] tracking-[0.5px] md:text-[17px]" style={{ color: "#15803d", fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>Receitas</h2>
+                                            <button
+                                                type="button"
+                                                onClick={() => setActiveTrendModal("receitas")}
+                                                aria-label="Ver tendência de receitas"
+                                                title="Ver tendência de receitas"
+                                                className="h-6 w-5 p-0 bg-transparent border-none shadow-none inline-flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#15803d]/40 rounded shrink-0"
+                                            >
+                                                <TrendingUp
+                                                    className="h-[18px] w-[18px] text-[#15803d]"
+                                                    strokeWidth={2.7}
+                                                    style={{ filter: "drop-shadow(0 1.5px 2px rgba(21, 128, 61, 0.20))" }}
+                                                />
+                                            </button>
+                                            <h2 className="text-[15px] md:text-[17px]" style={{ color: "#15803d", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: 1.2, textShadow: "none" }}>Receitas</h2>
                                         </div>
                                         <p className="leading-none transition-all" style={{ marginTop: "-3px", fontSize: "26px", fontWeight: 700, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', color: "#0F172A", letterSpacing: "-0.5px", WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale", fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', textRendering: "optimizeLegibility" }}>
                                             <FormatCurrencyStyled value={dStats.currentIncome} prefixColor={isCurrentMonth ? "#15803d" : undefined} />
@@ -1363,14 +1456,14 @@ export default function Home() {
                                     </div>
                                     <div className="shrink-0 flex items-start">
                                         <Button
-                                            className="btn-3d h-9 md:h-[40px] px-4 rounded-[11px] font-bold text-sm md:text-[15px] whitespace-nowrap w-[150px] transition-all duration-200 shadow-[0_2px_4px_rgba(0,0,0,0.05)] border-none"
-                                            style={{ 
-                                                "--cor-topo": "#FFFFFF", 
-                                                "--cor-base": "#F1F5F9", 
-                                                borderBottom: "1px solid rgba(0,0,0,0.12)",
-                                                boxShadow: "inset 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0px -2px 3px rgba(0, 0, 0, 0.15)",
+                                            className="h-9 md:h-[40px] px-4 rounded-[11px] font-bold text-sm md:text-[15px] whitespace-nowrap w-[150px] transition-all duration-200 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] hover:bg-white"
+                                            style={{
+                                                backgroundColor: "rgba(255, 255, 255, 0.94)",
+                                                backdropFilter: "blur(6px)",
+                                                border: "1px solid rgba(21, 128, 61, 0.20)",
+                                                boxShadow: "0 4px 10px -2px rgba(21, 128, 61, 0.11), 0 1px 2px rgba(21, 128, 61, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
                                                 color: "#15803d"
-                                            } as any}
+                                            }}
                                             onClick={() => navigate(`/lancamentos?type=income&month=${format(selectedMonth, "yyyy-MM-dd")}`)}
                                         >
                                             Ver Receitas <DynamicIcon name="ChevronRight" className="ml-1.5 h-3 w-3" strokeWidth={4} />
@@ -1380,23 +1473,14 @@ export default function Home() {
 
                                 {/* CONTENT/BASE */}
                                 <div className="flex items-end justify-between w-full mt-3">
-                                    <div className="flex items-center gap-2">
-                                        <Button
-                                            onClick={() => setActiveTrendModal("receitas")}
-                                            className="w-9 h-9 p-0 flex items-center justify-center rounded-xl border-none transition-all active:scale-90 shrink-0"
-                                            style={{ background: "#22c55e", filter: "saturate(0.95)", boxShadow: "0 6px 14px rgba(0,0,0,0.12)" }}
-                                        >
-                                            <TrendingUp className="h-[18px] w-[18px] text-white" strokeWidth={3} />
-                                        </Button>
-                                        <div className="flex flex-col items-start gap-0.5 mt-1">
-                                            <div className={cn(
-                                                 "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none",
-                                                 dStats.incomeVar >= 0 ? "text-[#16a34a] bg-[#f0fdf4]" : "text-[#dc2626] bg-[#fef2f2]"
-                                            )} style={{ border: "1px solid rgba(255,255,255,.85)", backdropFilter: "blur(6px)", boxShadow: "0 2px 6px rgba(0,0,0,.04)" }}>
-                                                {dStats.incomeVar >= 0 ? "↑ +" : "↓ "} {Math.abs(dStats.incomeVar).toFixed(1)}%
-                                            </div>
-                                            <span className="text-[10px] font-normal leading-tight md:text-[12px]" style={{ color: "#0F172A" }}>Mês anterior</span>
+                                    <div className="flex flex-col items-start gap-0.5 mt-1">
+                                        <div className={cn(
+                                             "flex items-center px-2 py-0.5 rounded-[10px] text-[10px] font-bold border-none",
+                                             dStats.incomeVar >= 0 ? "text-[#16a34a] bg-[#f0fdf4]" : "text-[#dc2626] bg-[#fef2f2]"
+                                        )} style={{ border: "1px solid rgba(255,255,255,.85)", backdropFilter: "blur(6px)", boxShadow: "0 2px 6px rgba(0,0,0,.04)" }}>
+                                            {dStats.incomeVar >= 0 ? "↑ +" : "↓ "} {Math.abs(dStats.incomeVar).toFixed(1)}%
                                         </div>
+                                        <span className="text-[10px] font-normal leading-tight md:text-[12px]" style={{ color: "#0F172A" }}>Mês anterior</span>
                                     </div>
                                     <div className="shrink-0 flex items-end">
                                         <Button

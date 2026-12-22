@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import DynamicIcon from "@/components/DynamicIcon";
 import { EditCategoryModal } from "@/components/EditCategoryModal";
 import { Card } from "@/components/ui/card";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn, getBorderClass } from "@/lib/utils";
 import { useCategories } from "@/hooks/useCategories";
@@ -330,10 +330,10 @@ const Categories = () => {
                   <span className="text-xl">📚</span>
                 </Button>
                 <div className="flex flex-col">
-                  <h1 className="text-2xl font-extrabold tracking-tight -mt-0.5 text-[#1e3a8a]" style={{ color: '#1e3a8a' }}>
+                  <h1 className="text-2xl font-extrabold tracking-tight -mt-0.5 text-[#1e3a8a]">
                     Categorias
                   </h1>
-                  <p className="text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80">
+                  <p className="text-[13px] font-medium text-[#64748B] mt-0.5">
                     Gerencie suas categorias e subcategorias
                   </p>
                 </div>
@@ -354,42 +354,51 @@ const Categories = () => {
       <main
         className={cn(
           "container-app relative z-20 space-y-6 flex-grow",
-          isMobile ? "pt-[calc(4rem+env(safe-area-inset-top))] pb-0" : "-mt-14 pb-[40px]"
+          isMobile ? "pt-[calc(4rem+env(safe-area-inset-top))] pb-0" : "-mt-16 pb-[40px]"
         )}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-4 items-stretch">
-          <div className={cn("flex flex-col", isMobile ? "gap-4" : "gap-[21px] max-w-[420px]")}>
+        <div className={cn(
+          "grid grid-cols-1 gap-4 items-stretch",
+          !isMobile && "lg:grid-cols-[minmax(250px,22fr)_minmax(0,78fr)]"
+        )}>
+          <div className={cn("flex flex-col", isMobile ? "gap-4" : "gap-4 h-full")}>
             {!isMobile && (
-              <Card
-                className="nova-subcategoria-card p-[14px] pb-[18px] rounded-[17px] border border-[rgba(15,23,42,0.10)] shadow-sm relative overflow-hidden"
-                style={{ backgroundColor: "#F6F8FA" }}
-              >
-                <div className="flex items-center gap-2 mb-3 px-1">
-                  <Search className="h-4 w-4 text-[#374151]" strokeWidth={3} />
-                  <h4 className="text-xs font-black text-[#374151] uppercase tracking-widest">Buscar Categoria</h4>
+              <Card className="nova-subcategoria-desktop shrink-0 rounded-[20px] p-5 bg-white border border-[#E5EAF1] shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+                <div className="flex items-center gap-2 mb-3.5 px-0.5">
+                  <Search className="h-[18px] w-[18px] text-[#1e3a8a] shrink-0" strokeWidth={2.5} />
+                  <h2 className="text-[19px] font-extrabold text-[#1e3a8a] tracking-[-0.015em] leading-tight">
+                    Buscar Categoria
+                  </h2>
                 </div>
                 <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#94A3B8] pointer-events-none" strokeWidth={2.2} />
                   <Input
                     type="text"
-                    placeholder="O que você procura?"
+                    placeholder="Buscar categoria..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className={cn(
-                      "w-full rounded-xl text-gray-800 font-bold transition-all duration-200 input-3d-premium input-white px-4",
-                      "h-[42px] text-[15px]",
-                      getBorderClass({ variant: "yellow" })
-                    )}
+                    className="w-full h-[44px] pl-9 pr-8 rounded-xl text-[13.5px] font-medium text-[#1e293b] placeholder:text-[#94A3B8] placeholder:font-normal input-3d-premium"
                   />
+                  {searchTerm && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchTerm("")}
+                      aria-label="Limpar busca"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                    >
+                      <X className="h-3.5 w-3.5" strokeWidth={2.4} />
+                    </button>
+                  )}
                 </div>
               </Card>
             )}
 
             <Card
               className={cn(
-                "rounded-[24px] relative overflow-hidden transition-all duration-300",
+                "relative overflow-hidden transition-all duration-300",
                 isMobile 
-                  ? "p-[24px_20px]" 
-                  : "nova-subcategoria-card card-despesas p-[28px_20px] border border-[rgba(15,23,42,0.10)] shadow-sm"
+                  ? "rounded-[24px] p-[24px_20px]" 
+                  : "nova-subcategoria-desktop flex-1 flex flex-col rounded-[20px] p-5 bg-white border border-[#E5EAF1] shadow-[0_2px_10px_rgba(15,23,42,0.04)]"
               )}
               style={
                 isMobile
@@ -400,10 +409,7 @@ const Categories = () => {
                       outline: "none",
                       boxShadow: "0 4px 12px rgba(124,58,237,0.06), 0 1px 3px rgba(124,58,237,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
                     }
-                  : {
-                      backgroundColor: "#F6F8FA",
-                      backgroundImage: "none"
-                    }
+                  : undefined
               }
             >
               {isMobile && (
@@ -421,15 +427,29 @@ const Categories = () => {
                 </div>
               )}
               <div className="relative z-10 w-full h-full flex flex-col">
-                <div className={cn("flex items-center mb-6", isMobile ? "gap-1.5" : "gap-2")}>
+                <div className={cn("flex items-center", isMobile ? "mb-6 gap-1.5" : "gap-2.5 pb-3 mb-5 border-b border-[#F1F5F9]")}>
                   {!isMobile ? (
-                    <div className="p-2 rounded-full bg-[#374151]/10 flex items-center justify-center">
-                      <span className="text-xl">🗂️</span>
+                    <div className="w-8 h-8 rounded-[10px] bg-[#FEF3C7]/70 flex items-center justify-center shrink-0">
+                      <span className="text-[16px] leading-none">🗂️</span>
                     </div>
                   ) : (
                     <span className="text-xl">🗂️</span>
                   )}
-                  <h2 className={cn("font-extrabold text-[#1e3a8a]", isMobile ? "text-xl" : "text-2xl")} style={{ color: '#1e3a8a' }}>Nova Subcategoria</h2>
+                  <div className="flex flex-col min-w-0">
+                    <h2
+                      className={cn(
+                        isMobile ? "font-extrabold text-[#1e3a8a] text-xl" : "text-[19px] font-extrabold text-[#1e3a8a] tracking-[-0.015em] leading-tight"
+                      )}
+                      style={isMobile ? { color: '#1e3a8a' } : undefined}
+                    >
+                      Nova Subcategoria
+                    </h2>
+                    {!isMobile && (
+                      <span className="text-[11.5px] font-normal text-[#94A3B8] leading-tight mt-0.5">
+                        Adicione uma nova subcategoria
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <CategoryForm
                   key={formKey}
@@ -439,55 +459,21 @@ const Categories = () => {
                   onCancelEdit={handleCancelEdit}
                   allCategories={allCategories}
                   hideCardWrapper={true}
+                  compactDesktop={!isMobile}
                 />
               </div>
             </Card>
           </div>
 
-          <div className={cn(isMobile ? "max-w-sm mx-auto w-full" : "h-full")}>
-            <Card
-              className={cn(
-                "rounded-[24px] overflow-hidden relative transition-all duration-300",
-                isMobile 
-                  ? "px-2 pt-4 pb-0 mb-1" 
-                  : "card-despesas py-5 px-[15px] border border-[rgba(15,23,42,0.10)] shadow-sm min-h-unset pb-0 h-full"
-              )}
-              style={
-                isMobile
-                  ? {
-                      background: "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(124,58,237,.20) 0%, rgba(124,58,237,.12) 35%, rgba(124,58,237,.06) 70%, transparent 100%), #F7F2FF",
-                      border: "1px solid rgba(255,255,255,0.85)",
-                      backgroundClip: "padding-box",
-                      outline: "none",
-                      boxShadow: "0 4px 12px rgba(124,58,237,0.06), 0 1px 3px rgba(124,58,237,0.03), inset 0 1px 0 rgba(255,255,255,.95)"
-                    }
-                  : {
-                      backgroundColor: "#F6F8FA",
-                      backgroundImage: "none"
-                    }
-              }
-            >
-              {isMobile && (
-                <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden rounded-[24px]" style={{ zIndex: 0 }}>
-                    <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 180">
-                        <defs>
-                            <linearGradient id="wave-grad-cat-list-mob" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
-                                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.15" />
-                            </linearGradient>
-                        </defs>
-                        <path d="M 60,0 C 150,55 240,65 380,15 L 400,0 Z" fill="rgba(255,255,255,0.5)" />
-                        <path d="M 0,180 Q 120,115 220,135 T 400,85 L 400,180 Z" fill="url(#wave-grad-cat-list-mob)" />
-                    </svg>
+          <div className={cn(isMobile ? "w-full" : "h-full min-w-0")}>
+            {isMobile ? (
+              <div className="w-full flex flex-col pt-4 pb-2">
+                <div className="flex items-center px-1 mb-3 gap-2">
+                  <span className="text-xl leading-none">🗃️</span>
+                  <h2 className="text-[19px] font-extrabold text-[#263B63] tracking-[-0.015em] leading-tight">
+                    Categorias Cadastradas
+                  </h2>
                 </div>
-              )}
-              <div className="relative z-10 w-full h-full flex flex-col">
-                {isMobile && (
-                  <div className={cn("flex items-center px-4 pb-0 gap-1.5")}>
-                    <span className="text-xl">🗃️</span>
-                    <h2 className="text-[19px] font-extrabold text-[#374151]">Categorias Cadastradas</h2>
-                  </div>
-                )}
                 <React.Suspense fallback={
                   <div className="p-12 text-center text-muted-foreground animate-pulse font-medium">
                     Carregando lista de categorias...
@@ -508,7 +494,27 @@ const Categories = () => {
                   />
                 </React.Suspense>
               </div>
-            </Card>
+            ) : (
+              <React.Suspense fallback={
+                <div className="p-12 text-center text-muted-foreground animate-pulse font-medium bg-white rounded-[20px] border border-[#E5EAF1]">
+                  Carregando lista de categorias...
+                </div>
+              }>
+                <CategoriesList
+                  categories={hierarchicalCategories}
+                  onDeleteCategory={handleDeleteCategory}
+                  onEditCategory={handleEditCategory}
+                  isMobile={false}
+                  allFlatCategories={allCategories}
+                  hideCardWrapper={true}
+                  hideTitle={true}
+                  searchTerm={searchTerm}
+                  onSearchChange={setSearchTerm}
+                  selectedCategoryId={selectedCategoryId}
+                  onSelectCategory={setSelectedCategoryId}
+                />
+              </React.Suspense>
+            )}
           </div>
         </div>
       </main>

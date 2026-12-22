@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Transaction, AppCategory, TransactionType } from "@/types/finance";
 import DynamicIcon from "./DynamicIcon";
 import { cn, isValidUuid, formatCurrency, formatInTimeZone, TARGET_TIMEZONE } from "@/lib/utils";
+import { getCardEmoji } from "@/lib/cardEmojis";
 import { Tables } from "@/integrations/supabase/types";
 import { format, isValid, setDate, getMonth, getYear, addMonths, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -30,6 +31,7 @@ interface Cartao {
   ultimos_digitos: string;
   dia_fechamento: number;
   dia_vencimento: number;
+  icone?: string | null;
 }
 
 interface TransactionListProps {
@@ -400,6 +402,7 @@ export const TransactionList = ({
       formattedClosingDate,
       formattedDueDate,
       cardLastDigits: selectedCard.ultimos_digitos,
+      cardIcon: getCardEmoji(selectedCard),
     };
   }, [filterPaymentOptionId, selectedMonth, cartoes]);
 
@@ -718,6 +721,7 @@ export const TransactionList = ({
             formattedDueDate={cardDetails?.formattedDueDate || null}
             formattedClosingDate={cardDetails?.formattedClosingDate || null}
             cardLastDigits={cardDetails?.cardLastDigits || null}
+            cardIcon={cardDetails?.cardIcon || null}
             selectedMonth={selectedMonth} /* Passando selectedMonth */
             onPayInvoice={handlePayInvoice}
             loadingPayInvoice={loadingPayInvoice}
@@ -774,8 +778,8 @@ export const TransactionList = ({
                         }}
                       >
                         <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
-                        <div className="flex items-center gap-1.5 text-[#2876B8] bg-[#F1F6FD] border border-[#D5E3F2] rounded-full text-[12px] font-semibold tracking-[-0.01em] px-3 py-1 leading-[16px] shadow-[0_1px_2px_rgba(40,126,209,0.06)] antialiased">
-                          <MapPin className="h-3 w-3 text-[#2876B8] shrink-0" strokeWidth={2.4} />
+                        <div className="flex items-center gap-1.5 text-[#278ED8] bg-[#F3F8FE] border border-[#DCEAF8] rounded-full text-[12px] font-semibold tracking-[-0.01em] px-3 py-1 leading-[16px] shadow-[0_1px_2px_rgba(39,142,216,0.06)] antialiased">
+                          <MapPin className="h-3 w-3 text-[#278ED8] shrink-0" strokeWidth={2.4} />
                           <span>{getTodayMarkerText()}</span>
                         </div>
                         <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
@@ -805,8 +809,8 @@ export const TransactionList = ({
                     }}
                   >
                     <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
-                    <div className="flex items-center gap-1.5 text-[#2876B8] bg-[#F1F6FD] border border-[#D5E3F2] rounded-full text-[12px] font-semibold tracking-[-0.01em] px-3 py-1 leading-[16px] shadow-[0_1px_2px_rgba(40,126,209,0.06)] antialiased">
-                      <MapPin className="h-3 w-3 text-[#2876B8] shrink-0" strokeWidth={2.4} />
+                    <div className="flex items-center gap-1.5 text-[#278ED8] bg-[#F3F8FE] border border-[#DCEAF8] rounded-full text-[12px] font-semibold tracking-[-0.01em] px-3 py-1 leading-[16px] shadow-[0_1px_2px_rgba(39,142,216,0.06)] antialiased">
+                      <MapPin className="h-3 w-3 text-[#278ED8] shrink-0" strokeWidth={2.4} />
                       <span>{getTodayMarkerText()}</span>
                     </div>
                     <div className="h-[1px] bg-[#D7E3F4] flex-1"></div>
@@ -876,23 +880,23 @@ export const TransactionList = ({
                 </span>
 
                 <div className={cn(
-                  "flex items-center rounded-full border shadow-[inset_0_1px_2px_rgba(255,255,255,0.8)] h-[29px] max-w-[55vw] transition-all mt-[3px]",
+                  "flex items-center rounded-full border h-[29px] max-w-[55vw] transition-all mt-[3px]",
                   activeFilterNames.length > 0
-                    ? "bg-[#EFF6FF] border-[#BFDBFE]"
-                    : "border-black/[0.08] bg-white/60"
+                    ? "bg-[#F3F8FE] border-[#DCEAF8] shadow-[0_1px_2px_rgba(39,142,216,0.06)]"
+                    : "border-black/[0.08] bg-white/60 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8)]"
                 )}>
                   <Popover>
                     <PopoverTrigger asChild>
                       <button className={cn(
-                        "h-full py-0 text-xs font-bold flex items-center gap-1.5 focus:outline-none min-w-0 transition-all",
+                        "h-full py-0 text-xs flex items-center gap-1.5 focus:outline-none min-w-0 transition-all",
                         activeFilterNames.length > 0 
-                          ? "pl-3 pr-2 rounded-l-full border-r border-[#BFDBFE] hover:bg-blue-100/50 text-[#1D4ED8]" 
-                          : "px-3 rounded-full hover:bg-slate-50 text-slate-700"
+                          ? "pl-3 pr-2.5 rounded-l-full border-r border-[#DCEAF8] hover:bg-[#EAF4FD]/70 text-[#278ED8] font-semibold" 
+                          : "px-3 rounded-full hover:bg-slate-50 text-slate-700 font-bold"
                       )}>
                         <Filter 
                           className={cn(
                             "h-3 w-3 shrink-0", 
-                            activeFilterNames.length > 0 ? "text-[#1D4ED8]" : "text-slate-400"
+                            activeFilterNames.length > 0 ? "text-[#278ED8]" : "text-slate-400"
                           )} 
                           strokeWidth={2.5} 
                         />
@@ -1016,7 +1020,7 @@ export const TransactionList = ({
                   <span className="text-[13px] text-slate-700 font-medium whitespace-nowrap">
                     Saldo
                   </span>
-                  <span className="text-sm xs:text-[15px] font-bold text-primary mt-0.5 whitespace-nowrap">
+                  <span className="text-sm xs:text-[15px] font-bold text-[#246BC0] mt-0.5 whitespace-nowrap">
                     {formatCurrency(accumulatedValue, true)}
                   </span>
                 </div>

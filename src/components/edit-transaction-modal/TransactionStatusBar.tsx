@@ -60,18 +60,18 @@ export const TransactionStatusBar: React.FC<TransactionStatusBarProps> = ({
                     "inline-flex items-center gap-1.5 shrink-0 rounded-full px-2.5 py-[4px] border",
                     isPaid
                         ? "bg-[#ECFDF5] border-[#C6F1DC]"
-                        : "bg-[#FFF8EB] border-[#F5DFC2]"
+                        : "bg-[#F1F6FD] border-[#D5E3F2]"
                 )}>
                     {isPaid ? (
                         <span className="flex items-center justify-center w-[14px] h-[14px] rounded-full bg-[#20AD75] shrink-0">
                             <Check className="text-white w-[9px] h-[9px]" strokeWidth={3.5} />
                         </span>
                     ) : (
-                        <Clock className="text-[#E6A23C] w-[13.5px] h-[13.5px] shrink-0" strokeWidth={2.5} />
+                        <Clock className="text-[#2876B8] w-[13.5px] h-[13.5px] shrink-0" strokeWidth={2.5} />
                     )}
                     <span className={cn(
                         "text-[12.5px] font-semibold leading-none",
-                        isPaid ? "text-[#119765]" : "text-[#C88218]"
+                        isPaid ? "text-[#119765]" : "text-[#2876B8]"
                     )}>
                         {statusLabel}
                     </span>

@@ -203,7 +203,7 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           {/* Pagamento e Parcela */}
           <div className="col-start-2 row-start-1 flex items-center gap-[5px] min-w-0">
             {paymentDetails.name && (
-              <span className="text-[13px] font-semibold text-[#2876B8] leading-[18px] tracking-[-0.01em] truncate antialiased">
+              <span className="text-[13px] font-semibold text-[#278ED8] leading-[18px] tracking-[-0.01em] truncate antialiased">
                 {paymentDetails.name}
               </span>
             )}
@@ -286,13 +286,13 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
               className={cn(
                 "w-[38px] h-[19px] rounded-full p-[1px] border transition-all duration-300 cursor-pointer flex items-center",
                 transaction.status === "Recebida"
-                  ? "bg-[#22C55E] border-[#16A34A]/40"
-                  : "bg-[#E5EAF1] border-[#CBD5E1]"
+                  ? "bg-[#42C47D] border-[#35B66F]"
+                  : "bg-[#E8F3FC] border-[#D5E7F6]"
               )}
               style={{
                 boxShadow: transaction.status === "Recebida"
-                  ? "inset 0 2px 3px rgba(6, 78, 59, 0.20), inset 0 1px 1px rgba(6, 78, 59, 0.12)"
-                  : "inset 0 2px 3px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(15, 23, 42, 0.08)",
+                  ? "inset 0 1.5px 2.5px rgba(20, 83, 45, 0.16), inset 0 1px 1px rgba(20, 83, 45, 0.08)"
+                  : "inset 0 1.5px 2.5px rgba(40, 118, 184, 0.12), inset 0 1px 1px rgba(40, 118, 184, 0.06)",
               }}
             >
               <div
@@ -452,18 +452,18 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
                 "flex items-center justify-center rounded-full cursor-pointer select-none transition-all border shadow-sm relative h-[16px] w-[16px] shrink-0",
                 transaction.status === "Recebida"
                   ? "bg-[#25D366] border-[#25D366]"
-                  : "bg-[#FEF3C7] border-[#FEF3C7]"
+                  : "bg-[#F1F6FD] border-[#D5E3F2]"
               )}
             >
               {transaction.status === "Recebida" ? (
                 <Check className="absolute text-white w-[11px] h-[11px]" strokeWidth={4} />
               ) : (
-                <Clock className="absolute text-[#D97706] w-[11px] h-[11px]" strokeWidth={4} />
+                <Clock className="absolute text-[#2876B8] w-[11px] h-[11px]" strokeWidth={4} />
               )}
             </div>
             <span className={cn(
               "text-[11px] font-medium leading-none whitespace-nowrap",
-              transaction.status === "Recebida" ? "text-[#10B955]" : "text-[#EF4444]/80"
+              transaction.status === "Recebida" ? "text-[#10B955]" : "text-[#2876B8]"
             )}>
               {transaction.status === "Recebida"
                 ? (transaction.type === "income" ? "Recebido" : "Pago")

@@ -723,7 +723,7 @@ export default function Metas() {
                   <span className="text-xl select-none">🎯</span>
                 </div>
                 <div className="flex flex-col">
-                  <h1 className="text-2xl font-extrabold text-[#1e3a8a] tracking-[0.5px] -mt-0.5" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <h1 className="text-2xl font-extrabold text-[#C2410C] tracking-[0.5px] -mt-0.5" style={{ fontFamily: "'Inter', sans-serif" }}>
                     Minhas Metas
                   </h1>
                   <p className="text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80">
@@ -735,7 +735,7 @@ export default function Metas() {
 
             <button
               onClick={() => navigate(-1)}
-              className="flex items-center gap-1 font-bold text-sm !text-[#1e3a8a] hover:opacity-80 transition-colors bg-transparent border-none outline-none focus:outline-none shadow-none mt-2 pr-4 cursor-pointer"
+              className="flex items-center gap-1 font-bold text-sm !text-[#C2410C] hover:opacity-80 transition-colors bg-transparent border-none outline-none focus:outline-none shadow-none mt-2 pr-4 cursor-pointer"
             >
               <DynamicIcon name="ArrowLeft" className="h-[18px] w-[18px]" strokeWidth={2.5} />
               Voltar
@@ -852,33 +852,112 @@ export default function Metas() {
         ) : (
           /* ==================== DESKTOP LAYOUT ==================== */
           <>
-            {/* Desktop Summary Bar */}
+            {/* Desktop Summary Indicators — 4 Minicards Soft 3D Premium */}
             {calculatedMetas.length > 0 && (
-              <div className="rounded-[24px] p-6 shadow-sm mb-8 hidden lg:flex items-center border border-transparent" style={{ background: "linear-gradient(135deg, #fffaf5 0%, #fdf7ef 100%)", borderColor: "rgba(234, 88, 12, 0.08)", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03)" }}>
-                <div className="grid grid-cols-4 items-center gap-x-6 w-full">
-                  {renderDesktopSummaryItem("🎯", "Metas Ativas", stats.ativas.toString())}
-                  {renderDesktopSummaryItem("💰", "Total Objetivos", formatCurrency(stats.totalObjetivo), true)}
-                  {renderDesktopSummaryItem("📈", "Total Realizado", formatCurrency(stats.totalRealizado), true)}
-                  <div className="flex items-center justify-start gap-4 border-l border-slate-200 h-10 pl-6">
-                    <DynamicIcon name="Percent" className="h-5 w-5" style={{ color: accentColor }} strokeWidth={3} />
-                    <div className="flex flex-col">
-                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] mb-1 leading-none opacity-90" style={{ color: accentColor }}>Progresso</h4>
-                      <p className="text-xl font-bold text-slate-700 tracking-tight leading-none">{stats.progressoGeral.toFixed(1)}%</p>
-                    </div>
+              <div className="hidden lg:grid grid-cols-4 gap-4 mb-7">
+                {/* 1. Metas Ativas — Pêssego suave */}
+                <div
+                  className="rounded-[18px] px-5 py-4 flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-[2px]"
+                  style={{
+                    background: "linear-gradient(135deg, #FFF5ED 0%, #FFFFFF 100%)",
+                    border: "1px solid #F6E0CE",
+                    boxShadow: "0 4px 12px -4px rgba(234, 88, 12, 0.09), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                  }}
+                >
+                  <div className="w-11 h-11 rounded-[13px] bg-[#FFEBD9]/80 border border-[#F6E0CE] flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                    <span className="text-[22px] leading-none">🎯</span>
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#C2410C] leading-none mb-1.5">
+                      Metas Ativas
+                    </span>
+                    <span className="text-[23px] font-extrabold text-[#263548] tracking-tight leading-none tabular-nums">
+                      {stats.ativas}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 2. Total Objetivos — Amarelo/dourado muito claro */}
+                <div
+                  className="rounded-[18px] px-5 py-4 flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-[2px]"
+                  style={{
+                    background: "linear-gradient(135deg, #FFF9E6 0%, #FFFFFF 100%)",
+                    border: "1px solid #F3E5B5",
+                    boxShadow: "0 4px 12px -4px rgba(217, 119, 6, 0.09), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                  }}
+                >
+                  <div className="w-11 h-11 rounded-[13px] bg-[#FEF0C3]/85 border border-[#F3E5B5] flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                    <span className="text-[22px] leading-none">💰</span>
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#B47612] leading-none mb-1.5">
+                      Total Objetivos
+                    </span>
+                    <span className="text-[21px] font-extrabold text-[#263548] tracking-tight leading-none tabular-nums truncate">
+                      {formatCurrency(stats.totalObjetivo)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 3. Total Realizado — Laranja pastel ultrassuave */}
+                <div
+                  className="rounded-[18px] px-5 py-4 flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-[2px]"
+                  style={{
+                    background: "linear-gradient(135deg, #FFF7F2 0%, #FFFFFF 100%)",
+                    border: "1px solid #F5E2D3",
+                    boxShadow: "0 4px 12px -4px rgba(234, 88, 12, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                  }}
+                >
+                  <div className="w-11 h-11 rounded-[13px] bg-[#FFF0E4]/85 border border-[#F5E2D3] flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                    <span className="text-[22px] leading-none">📈</span>
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#C2410C] leading-none mb-1.5">
+                      Total Realizado
+                    </span>
+                    <span className="text-[21px] font-extrabold text-[#263548] tracking-tight leading-none tabular-nums truncate">
+                      {formatCurrency(stats.totalRealizado)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 4. Progresso — Verde muito claro */}
+                <div
+                  className="rounded-[18px] px-5 py-4 flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-[2px]"
+                  style={{
+                    background: "linear-gradient(135deg, #EAF9F1 0%, #FFFFFF 100%)",
+                    border: "1px solid #C8ECDA",
+                    boxShadow: "0 4px 12px -4px rgba(21, 155, 112, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                  }}
+                >
+                  <div className="w-11 h-11 rounded-[13px] bg-[#D5F3E3]/85 border border-[#C8ECDA] flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                    <DynamicIcon name="Percent" className="h-5 w-5 text-[#159B70]" strokeWidth={2.8} />
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#158B65] leading-none mb-1.5">
+                      Progresso
+                    </span>
+                    <span className="text-[23px] font-extrabold text-[#263548] tracking-tight leading-none tabular-nums">
+                      {stats.progressoGeral.toFixed(1)}%
+                    </span>
                   </div>
                 </div>
               </div>
             )}
 
-            <div className={cn("grid gap-8 lg:mb-8", "grid-cols-1 lg:grid-cols-[0.9fr_1.6fr]")}>
+            <div className={cn("grid gap-6 lg:mb-8", "grid-cols-1 lg:grid-cols-[0.83fr_1.67fr]")}>
               {/* Form */}
               <div className="h-full">
-                <Card
-                  className="p-6 lg:p-8 rounded-[24px] shadow-sm border border-[rgba(0,0,0,0.06)] card-saldo h-full"
-                  style={novaMetaCardStyle}
-                >
-                  <h2 className="text-2xl font-extrabold mb-6 lg:mb-8 text-[#B95521]">🎯 Nova Meta</h2>
-                  <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-6">
+                <Card className="nova-meta-desktop-card p-6 rounded-[22px] bg-white border border-[#EFE6DE] shadow-[0_2px_12px_rgba(15,23,42,0.04)] h-full flex flex-col">
+                  <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-[#F5ECE4]">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[22px] leading-none">🎯</span>
+                      <h2 className="text-[21px] font-extrabold text-[#C2410C] tracking-[-0.015em] leading-none">
+                        Nova Meta
+                      </h2>
+                    </div>
+                  </div>
+                  <form id="meta-form" onSubmit={handleSubmit} className="flex flex-col flex-1 gap-[21px]">
                     {renderFormFields(
                       selectedParentId, setSelectedParentId,
                       nomeMeta, setNomeMeta,
@@ -891,31 +970,37 @@ export default function Metas() {
                       validationErrors, setValidationErrors,
                       ""
                     )}
-                    <Button
-                      type={isExpired ? "button" : "submit"}
-                      onClick={isExpired ? handleBlockedClick : undefined}
-                      className={cn(
-                        "w-full rounded-xl btn-3d font-extrabold tracking-[0.5px] text-white border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg flex items-center justify-center h-11 lg:h-12",
-                        isExpired && "opacity-80"
-                      )}
-                      style={{ "--cor-topo": "#EA580C", "--cor-base": "#C2410C", fontFamily: "'Inter', sans-serif" } as any}
-                      disabled={!isExpired && loadingForm}
-                    >
-                      {loadingForm && !isExpired ? "Criando..." : "Criar Meta"}
-                      {isExpired && <span className="ml-1.5 text-base">🔒</span>}
-                    </Button>
+                    <div className="mt-auto pt-2">
+                      <Button
+                        type={isExpired ? "button" : "submit"}
+                        onClick={isExpired ? handleBlockedClick : undefined}
+                        className={cn(
+                          "w-full rounded-xl btn-3d font-extrabold tracking-[0.5px] text-white border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg flex items-center justify-center h-11 lg:h-12",
+                          isExpired && "opacity-80"
+                        )}
+                        style={{ "--cor-topo": "#EA580C", "--cor-base": "#C2410C", fontFamily: "'Inter', sans-serif" } as any}
+                        disabled={!isExpired && loadingForm}
+                      >
+                        {loadingForm && !isExpired ? "Criando..." : "Criar Meta"}
+                        {isExpired && <span className="ml-1.5 text-base">🔒</span>}
+                      </Button>
+                    </div>
                   </form>
                 </Card>
               </div>
 
               {/* Metas List */}
-              <div className="h-full">
-                <Card
-                  className="p-6 rounded-[24px] shadow-sm border border-[rgba(0,0,0,0.06)] card-saldo text-card-foreground h-full"
-                  style={minhasMetasCardStyle}
-                >
-                  <h2 className="text-2xl font-extrabold text-[#B95521] mb-5">🎯 Minhas Metas</h2>
-                  <div className="lg:max-h-[480px] lg:overflow-y-auto lg:pr-2 custom-scrollbar">
+              <div className="h-full min-w-0">
+                <Card className="p-6 rounded-[22px] bg-white border border-[#EFE6DE] shadow-[0_2px_12px_rgba(15,23,42,0.04)] text-card-foreground h-full flex flex-col">
+                  <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#F5ECE4]">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[22px] leading-none">🎯</span>
+                      <h2 className="text-[21px] font-extrabold text-[#C2410C] tracking-[-0.015em] leading-none">
+                        Minhas Metas
+                      </h2>
+                    </div>
+                  </div>
+                  <div className="lg:max-h-[520px] lg:overflow-y-auto no-scrollbar flex-1">
                     {renderGroupedMetas(true)}
                   </div>
                 </Card>
@@ -1055,42 +1140,231 @@ export default function Metas() {
     }
 
     const listClass = isDesktopGrid
-      ? "grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start"
+      ? "grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start pt-0.5 pb-1 px-0.5"
       : "space-y-3";
 
     return (
-      <div className="space-y-4">
+      <div className={cn(isDesktopGrid ? "space-y-5" : "space-y-4")}>
         {metasEmAndamento.length > 0 && (
-          <div className="space-y-2.5">
+          <div className={cn(isDesktopGrid ? "space-y-3" : "space-y-2.5")}>
             <div className="flex items-center gap-2 px-0.5">
-              <span className="text-[12px] font-bold uppercase tracking-wider text-[#287ED1]">
+              <span className={cn(
+                "font-bold uppercase tracking-wider text-[#C2410C]",
+                isDesktopGrid ? "text-[11.5px] tracking-[0.08em]" : "text-[12px]"
+              )}>
                 Metas em andamento
               </span>
-              <span className="inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full bg-[#EFF6FD] border border-[#D5E3F2] text-[11px] font-bold text-[#287ED1] tabular-nums leading-none">
+              <span className="inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full border text-[11px] font-bold tabular-nums leading-none bg-[#FFF5EE] border-[#F5DEC9] text-[#C2410C]">
                 {metasEmAndamento.length}
               </span>
             </div>
             <div className={listClass}>
-              {metasEmAndamento.map((meta) => renderMetaCard(meta))}
+              {metasEmAndamento.map((meta) => isDesktopGrid ? renderDesktopMetaCard(meta) : renderMetaCard(meta))}
             </div>
           </div>
         )}
 
         {metasAlcancadas.length > 0 && (
-          <div className={cn("space-y-2.5", metasEmAndamento.length > 0 && "pt-3 border-t border-[#E3EAF2]")}>
+          <div className={cn(
+            isDesktopGrid ? "space-y-3" : "space-y-2.5",
+            metasEmAndamento.length > 0 && "pt-4 border-t border-[#F3EAE2]"
+          )}>
             <div className="flex items-center gap-2 px-0.5">
-              <span className="text-[12px] font-bold uppercase tracking-wider text-[#159B70]">
+              <span className={cn(
+                "font-bold uppercase tracking-wider text-[#C2410C]",
+                isDesktopGrid ? "text-[11.5px] tracking-[0.08em]" : "text-[12px]"
+              )}>
                 Metas alcançadas
               </span>
-              <span className="inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full bg-[#E4F4EC] border border-[#C6E9D8] text-[11px] font-bold text-[#159B70] tabular-nums leading-none">
+              <span className="inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full border text-[11px] font-bold tabular-nums leading-none bg-[#FFF5EE] border-[#F5DEC9] text-[#C2410C]">
                 {metasAlcancadas.length}
               </span>
             </div>
             <div className={listClass}>
-              {metasAlcancadas.map((meta) => renderMetaCard(meta))}
+              {metasAlcancadas.map((meta) => isDesktopGrid ? renderDesktopMetaCard(meta) : renderMetaCard(meta))}
             </div>
           </div>
         )}
+      </div>
+    );
+  }
+
+  function renderDesktopMetaCard(meta: typeof calculatedMetas[0]) {
+    const catName = meta.subcategoria?.nome || "Meta";
+    const catIcon = meta.subcategoria?.icone || "🎯";
+    const parentName = meta.parentCat?.nome || "";
+
+    return (
+      <div
+        key={meta.id}
+        className="relative group overflow-hidden transition-all duration-200 hover:-translate-y-[2px] p-4 rounded-[16px] h-fit"
+        style={{
+          background: meta.concluida
+            ? "linear-gradient(180deg, #FFFFFF 0%, #F5FCF8 100%)"
+            : "linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%)",
+          border: meta.concluida ? "1px solid #CBEAD9" : "1px solid #F3E2D4",
+          boxShadow: meta.concluida
+            ? "0 3px 10px -3px rgba(21, 155, 112, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)"
+            : "0 3px 10px -3px rgba(234, 88, 12, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+        }}
+      >
+        {/* 4.1 Cabeçalho da Meta */}
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div
+              className={cn(
+                "flex items-center justify-center shrink-0 h-9 w-9 rounded-[11px] border",
+                meta.concluida
+                  ? "bg-[#E5F7EE] border-[#C8ECDA]"
+                  : "bg-[#FFF5ED] border-[#F5E0CE]"
+              )}
+            >
+              <DynamicIcon name={catIcon} className="h-[22px] w-[22px] text-[21px] leading-none" />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <h3 className="font-bold text-[#263548] leading-tight text-[15.5px] truncate">
+                {catName}
+              </h3>
+              {parentName && (
+                <p className="text-[12px] text-[#8995A5] font-medium leading-tight mt-0.5 truncate">
+                  {parentName}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Button
+              type="button"
+              size="icon"
+              onClick={(e) => { e.stopPropagation(); handleEditClick(meta); }}
+              className="p-0 flex items-center justify-center rounded-[10px] transition-all active:scale-95 flex-shrink-0 !opacity-100 bg-[#EFF6FD] hover:bg-[#E1EFFB] border border-[#D5E3F2] shadow-[0_1px_2px_rgba(40,126,209,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] h-8 w-8"
+              title="Editar meta"
+              aria-label="Editar meta"
+            >
+              <DynamicIcon name="Pencil" className="text-[#287ED1] h-[14px] w-[14px]" strokeWidth={2.3} />
+            </Button>
+            <Button
+              type="button"
+              size="icon"
+              onClick={(e) => { e.stopPropagation(); handleDeleteClick(meta); }}
+              className="p-0 flex items-center justify-center rounded-[10px] transition-all active:scale-95 flex-shrink-0 !opacity-100 bg-[#FFF0F1] hover:bg-[#FFE3E6] border border-[#F4CDD2] shadow-[0_1px_2px_rgba(217,67,77,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] h-8 w-8"
+              title="Excluir meta"
+              aria-label="Excluir meta"
+            >
+              <DynamicIcon name="Trash2" className="text-[#D9434D] h-[14px] w-[14px]" strokeWidth={2.3} />
+            </Button>
+          </div>
+        </div>
+
+        {/* 4.2 Valor Acumulado (espaço vertical do rótulo preservado sem deslocamento) */}
+        <div className="flex flex-col mb-2.5">
+          <span className="block h-[10px] mb-1" aria-hidden="true" />
+          <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
+            <span className="inline-flex items-baseline gap-[3px] leading-none tabular-nums">
+              <span
+                className={cn(
+                  "text-[15px] font-semibold leading-none",
+                  meta.concluida ? "text-[#3B9E7B]" : "text-[#DC6B32]"
+                )}
+              >
+                R$
+              </span>
+              <span
+                className={cn(
+                  "font-extrabold tracking-tight text-[22px] leading-none",
+                  meta.concluida ? "text-[#159B70]" : "text-[#C2410C]"
+                )}
+              >
+                {formatCurrency(meta.realizado).replace(/R\$\s?/i, "").trim()}
+              </span>
+            </span>
+            <span className="text-[12.5px] font-medium text-[#8995A5] leading-none tabular-nums">
+              de {formatCurrency(meta.valor_objetivo)}
+            </span>
+          </div>
+        </div>
+
+        {/* 4.3 Barra de Progresso — Soft 3D Inset */}
+        <div
+          className="w-full h-[10px] rounded-full overflow-hidden mb-1.5"
+          style={{
+            background: "linear-gradient(180deg, #E9EDF2 0%, #F5F7F9 100%)",
+            border: "1px solid #E0E5EC",
+            boxShadow:
+              "inset 0 1.5px 3px rgba(15, 23, 42, 0.08), inset 0 -1px 1.5px rgba(255, 255, 255, 0.85)",
+          }}
+        >
+          <div
+            className="h-full rounded-full"
+            style={{
+              width: `${meta.percentual}%`,
+              background: "linear-gradient(180deg, #F97316 0%, #EA580C 52%, #C2410C 100%)",
+              boxShadow:
+                meta.percentual > 0
+                  ? "inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1.5px rgba(154, 52, 18, 0.28), 0 1px 2px rgba(194, 65, 12, 0.22)"
+                  : "none",
+              transition: "width 600ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-2 min-h-[18px]">
+          {meta.concluida ? (
+            <span className="inline-flex items-center gap-[5px] text-[12.5px] font-bold text-[#159B70] leading-tight">
+              <CheckCircle2 className="h-[15px] w-[15px] text-[#159B70] shrink-0" strokeWidth={2.4} />
+              <span>Meta alcançada!</span>
+            </span>
+          ) : (
+            <>
+              <span className="text-[12.5px] font-bold text-[#C2410C] tabular-nums leading-none">
+                {meta.percentual.toFixed(1).replace(".", ",")}%
+              </span>
+              <span className="text-[12px] font-medium text-[#8995A5] tabular-nums leading-none">
+                Faltam {formatCurrency(meta.restante)}
+              </span>
+            </>
+          )}
+        </div>
+
+        {/* 4.4 Rodapé do Cartão */}
+        <div className="flex items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-[#F4ECE6]">
+          <div className="flex flex-col leading-tight min-w-0">
+            <span className="text-[12.5px] font-bold text-[#263548] tabular-nums truncate">
+              {formatCurrency(meta.valor_mensal)}/mês
+            </span>
+            <span className="text-[10.5px] font-normal text-[#8995A5] tabular-nums truncate">
+              {meta.realizadoMensal > 0 && !meta.concluida
+                ? `Real: ${formatCurrency(meta.realizadoMensal)}/mês`
+                : "Aporte mensal"}
+            </span>
+          </div>
+
+          <div className="text-right shrink-0">
+            {meta.data_limite ? (
+              <div className="flex flex-col items-end leading-tight">
+                <span className="text-[10.5px] font-normal text-[#8995A5]">Data limite</span>
+                <span className="text-[12px] font-bold text-[#526174] uppercase">
+                  {format(new Date(meta.data_limite + "T12:00:00"), "MMM/yyyy", { locale: ptBR })}
+                </span>
+                {meta.ritmoSuficiente !== null && !meta.concluida && (
+                  <span className={cn("text-[10px] font-semibold mt-0.5", meta.ritmoSuficiente ? "text-[#159B70]" : "text-amber-600")}>
+                    {meta.ritmoSuficiente ? "Ritmo ok" : `Precisa ${formatCurrency(meta.valorMensalNecessario || 0)}/mês`}
+                  </span>
+                )}
+              </div>
+            ) : (
+              meta.previsaoRestante && !meta.concluida && (
+                <div className="flex flex-col items-end leading-tight">
+                  <span className="text-[10.5px] font-normal text-[#8995A5]">Previsão</span>
+                  <span className="text-[12px] font-bold text-[#526174] uppercase">
+                    {format(meta.previsaoRestante, "MMM/yyyy", { locale: ptBR })}
+                  </span>
+                </div>
+              )
+            )}
+          </div>
+        </div>
       </div>
     );
   }
@@ -1106,9 +1380,13 @@ export default function Metas() {
         onClick={() => { if (isMobile) handleEditClick(meta); }}
         className="relative group overflow-hidden transition-all duration-200 py-3 px-3.5 rounded-[16px] cursor-pointer active:scale-[0.985] h-fit"
         style={{
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #D5E3F2",
-          boxShadow: "0 4px 14px -4px rgba(40, 126, 209, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(213, 227, 242, 0.45)",
+          background: meta.concluida
+            ? "linear-gradient(180deg, #FFFFFF 0%, #F5FCF8 100%)"
+            : "linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%)",
+          border: meta.concluida ? "1px solid #CBEAD9" : "1px solid #F3E2D4",
+          boxShadow: meta.concluida
+            ? "0 4px 14px -4px rgba(21, 155, 112, 0.10), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(203, 234, 217, 0.45)"
+            : "0 4px 14px -4px rgba(234, 88, 12, 0.09), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(243, 226, 212, 0.45)",
         }}
       >
         {/* Top: Icon, Name, Category + Edit & Delete buttons */}
@@ -1161,7 +1439,7 @@ export default function Metas() {
               <span
                 className={cn(
                   "text-[16px] font-semibold leading-none",
-                  meta.concluida ? "text-[#3B9E7B]" : "text-[#4B83B5]"
+                  meta.concluida ? "text-[#3B9E7B]" : "text-[#DC6B32]"
                 )}
               >
                 R$
@@ -1169,7 +1447,7 @@ export default function Metas() {
               <span
                 className={cn(
                   "font-bold tracking-tight text-[22px] sm:text-[23px] leading-none",
-                  meta.concluida ? "text-[#159B70]" : "text-[#2876B8]"
+                  meta.concluida ? "text-[#159B70]" : "text-[#C2410C]"
                 )}
               >
                 {formatCurrency(meta.realizado).replace(/R\$\s?/i, "").trim()}
@@ -1180,18 +1458,26 @@ export default function Metas() {
             </span>
           </div>
 
-          {/* Progress bar (8px) */}
+          {/* Progress bar — Soft 3D Inset (padrão desktop) */}
           <div
-            className="w-full h-2 rounded-full overflow-hidden mb-1.5"
-            style={{ backgroundColor: meta.concluida ? "#E4F4EC" : "#E8EEF5" }}
+            className="w-full h-[10px] rounded-full overflow-hidden mb-1.5"
+            style={{
+              background: "linear-gradient(180deg, #E9EDF2 0%, #F5F7F9 100%)",
+              border: "1px solid #E0E5EC",
+              boxShadow:
+                "inset 0 1.5px 3px rgba(15, 23, 42, 0.08), inset 0 -1px 1.5px rgba(255, 255, 255, 0.85)",
+            }}
           >
             <div
-              className="h-full rounded-full transition-all duration-700 ease-out"
+              className="h-full rounded-full"
               style={{
                 width: `${meta.percentual}%`,
-                background: meta.concluida
-                  ? "#159B70"
-                  : "linear-gradient(90deg, #4B9BE5 0%, #287ED1 100%)"
+                background: "linear-gradient(180deg, #F97316 0%, #EA580C 52%, #C2410C 100%)",
+                boxShadow:
+                  meta.percentual > 0
+                    ? "inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1.5px rgba(154, 52, 18, 0.28), 0 1px 2px rgba(194, 65, 12, 0.22)"
+                    : "none",
+                transition: "width 600ms cubic-bezier(0.22, 1, 0.36, 1)",
               }}
             />
           </div>
@@ -1205,7 +1491,7 @@ export default function Metas() {
               </span>
             ) : (
               <>
-                <span className="text-[12.5px] font-bold text-[#287ED1] tabular-nums leading-none">
+                <span className="text-[12.5px] font-bold text-[#C2410C] tabular-nums leading-none">
                   {meta.percentual.toFixed(1)}%
                 </span>
                 <span className="text-[12px] font-medium text-[#8995A5] tabular-nums leading-none">
@@ -1215,20 +1501,17 @@ export default function Metas() {
             )}
           </div>
 
-          {/* Bottom info: Planejamento mensal e previsão (linha limpa sem badge colorido) */}
-          <div className="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-[#EDF2F8]">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <DynamicIcon name="Calendar" className="h-3.5 w-3.5 text-[#287ED1] shrink-0" strokeWidth={2.2} />
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-[12.5px] font-bold text-[#263548] tabular-nums truncate">
-                  {formatCurrency(meta.valor_mensal)}/mês
-                </span>
-                {meta.realizadoMensal > 0 && !meta.concluida && (
-                  <span className="text-[10.5px] font-normal text-[#8995A5] tabular-nums truncate">
-                    Real: {formatCurrency(meta.realizadoMensal)}/mês
-                  </span>
-                )}
-              </div>
+          {/* Bottom info: Planejamento mensal e previsão */}
+          <div className="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-[#F4ECE6]">
+            <div className="flex flex-col leading-tight min-w-0">
+              <span className="text-[12.5px] font-bold text-[#263548] tabular-nums truncate">
+                {formatCurrency(meta.valor_mensal)}/mês
+              </span>
+              <span className="text-[10.5px] font-normal text-[#8995A5] tabular-nums truncate">
+                {meta.realizadoMensal > 0 && !meta.concluida
+                  ? `Real: ${formatCurrency(meta.realizadoMensal)}/mês`
+                  : "Aporte mensal"}
+              </span>
             </div>
 
             <div className="text-right shrink-0">
