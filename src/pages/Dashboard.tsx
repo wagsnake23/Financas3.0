@@ -45,6 +45,7 @@ import { MonthlyProjectedYieldChart } from "@/components/MonthlyProjectedYieldCh
 import { InvestmentsYieldChart } from "@/components/InvestmentsYieldChart";
 import { WealthProjection } from "@/components/WealthProjection";
 import { MonthlyEvolutionCard } from "@/components/MonthlyEvolutionCard";
+import { MobileInvestmentSummaryCard } from "@/components/investments/MobileInvestmentSummaryCard";
 import { Investment } from "@/types/finance";
 import { useInvestmentsData } from "@/hooks/useInvestmentsData";
 import { calcularCaixaAtual } from "@/lib/caixaAtual";
@@ -396,10 +397,10 @@ export default function Dashboard() {
                   <span className="text-xl select-none">📊</span>
                 </div>
                 <div className="flex flex-col">
-                  <h1 className="text-2xl font-extrabold text-[#1e3a8a] tracking-[0.5px] -mt-0.5" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <h1 className="text-2xl font-bold text-[#1e3a8a] tracking-[-0.02em] -mt-0.5" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                     Dashboard Financeiro
                   </h1>
-                  <p className="text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80">
+                  <p className="text-sm font-medium text-slate-500 -mt-0.5 tracking-normal opacity-85" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                     Visão Geral das Finanças
                   </p>
                 </div>
@@ -614,64 +615,12 @@ export default function Dashboard() {
 
                 {/* 4. Card de Resumo (Investment Cockpit) */}
                 <div className="animate-in fade-in slide-in-from-top-4 duration-500">
-                  <div className="py-6 px-[22px] shadow-sm rounded-[18px] border border-[rgba(15,23,42,0.10)]" style={{ backgroundColor: "#FFFFFF" }}>
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-7">
-                      <div className="flex flex-col">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div
-                            className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                            style={{ background: "#0556C3" }}
-                          >
-                            <DynamicIcon name="DollarSign" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                          </div>
-                          <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">SALDO TOTAL</h4>
-                        </div>
-                        <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{formatCurrency(currentYieldStats.totalCurrentBalance)}</p>
-                      </div>
-
-                      <div className="flex flex-col items-end text-right">
-                        <div className="flex flex-row-reverse items-center gap-2 mb-2">
-                          <div
-                            className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                            style={{ background: "#0556C3" }}
-                          >
-                            <DynamicIcon name="Percent" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                          </div>
-                          <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">MÉDIA MENSAL</h4>
-                        </div>
-                        <div className="flex items-baseline gap-0.5">
-                          <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{(currentYieldStats.avgMonthlyProfitability ?? 0).toFixed(2).replace('.', ',')}%</p>
-                          <span className="text-[8px] font-black text-gray-500 uppercase">A.M.</span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div
-                            className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                            style={{ background: "#0556C3" }}
-                          >
-                            <DynamicIcon name="Calendar" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                          </div>
-                          <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">MENSAL</h4>
-                        </div>
-                        <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{formatCurrency(currentYieldStats.monthYields)}</p>
-                      </div>
-
-                      <div className="flex flex-col items-end text-right">
-                        <div className="flex flex-row-reverse items-center gap-2 mb-2">
-                          <div
-                            className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                            style={{ background: "#0556C3" }}
-                          >
-                            <DynamicIcon name="Clock" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                          </div>
-                          <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">DIÁRIO</h4>
-                        </div>
-                        <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{formatCurrency(currentYieldStats.totalDailyYieldRS)}</p>
-                      </div>
-                    </div>
-                  </div>
+                  <MobileInvestmentSummaryCard
+                    totalCurrentBalance={currentYieldStats.totalCurrentBalance}
+                    avgMonthlyProfitability={currentYieldStats.avgMonthlyProfitability ?? 0}
+                    monthlyYieldRS={currentYieldStats.monthYields}
+                    dailyYieldRS={currentYieldStats.totalDailyYieldRS}
+                  />
                 </div>
               </>
             )}
@@ -681,7 +630,7 @@ export default function Dashboard() {
             {(!filter || filter === "expenses") && (
               <StatCard dashboardPremiumStyle={true}
                 id="stat-expenses"
-                mainStatTitle="Despesas totais"
+                mainStatTitle="Despesas"
                 mainStatValue={stats.totalExpenses}
 
                 topRightContent={
@@ -705,6 +654,7 @@ export default function Dashboard() {
                     onMonthClick={handleMonthClick}
                     getMonthlyExpensesFn={getMonthlyExpenses}
                     isMonthProjectedFn={isMonthProjected}
+                    premiumStyle={true}
                   />
                 }
                 annualTotalLabel="Total anual"
@@ -725,7 +675,7 @@ export default function Dashboard() {
             {(!filter || filter === "revenues") && (
               <StatCard dashboardPremiumStyle={true}
                 id="stat-revenues"
-                mainStatTitle="Receitas totais"
+                mainStatTitle="Receitas"
                 mainStatValue={stats.totalIncome}
 
                 topRightContent={
@@ -824,7 +774,7 @@ export default function Dashboard() {
                     onPreviousMonth={handlePreviousMonth}
                     onNextMonth={handleNextMonth}
                     isMobile={isMobile}
-                    variant="balance"
+                    variant="yield"
                   />
                 }
                 chartContent={
@@ -855,6 +805,7 @@ export default function Dashboard() {
                   )}
                   revenueTypes={allSubcategories}
                   isMobile={true}
+                  dashboardPremium={true}
                 />
                 <InvestmentsYieldChart
                   investments={calculatedInvestments}
@@ -905,7 +856,7 @@ export default function Dashboard() {
             <div className={cn("grid gap-4 mb-4", "grid-cols-1 md:grid-cols-2")}>
               {(!filter || filter === "expenses") && (
                 <StatCard dashboardPremiumStyle={true}
-                  mainStatTitle="Despesas totais"
+                  mainStatTitle="Despesas"
                   mainStatValue={stats.totalExpenses}
                   icon="TrendingDown"
                   variant="expense"
@@ -929,6 +880,7 @@ export default function Dashboard() {
                       onMonthClick={handleMonthClick}
                       getMonthlyExpensesFn={getMonthlyExpenses}
                       isMonthProjectedFn={isMonthProjected}
+                      premiumStyle={true}
                     />
                   }
                   annualTotalLabel="Total anual"
@@ -944,7 +896,7 @@ export default function Dashboard() {
               {(!filter || filter === "revenues") && (
                 <StatCard dashboardPremiumStyle={true}
                   id="stat-revenues"
-                  mainStatTitle="Receitas totais"
+                  mainStatTitle="Receitas"
                   mainStatValue={stats.totalIncome}
                   icon="TrendingUp"
                   variant="income"
@@ -1031,7 +983,7 @@ export default function Dashboard() {
                       onPreviousMonth={handlePreviousMonth}
                       onNextMonth={handleNextMonth}
                       isMobile={isMobile}
-                      variant="balance"
+                      variant="yield"
                     />
                   }
                   chartContent={
@@ -1062,6 +1014,7 @@ export default function Dashboard() {
                   )}
                   revenueTypes={allSubcategories}
                   isMobile={isMobile}
+                  dashboardPremium={true}
                 />
                 <InvestmentsYieldChart
                   investments={calculatedInvestments}

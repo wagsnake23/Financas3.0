@@ -75,35 +75,53 @@ export const StatCard = ({
 }: StatCardProps) => {
   const premiumStyles = {
     income: {
-      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(34,197,94,.20) 0%, rgba(34,197,94,.12) 35%, rgba(34,197,94,.06) 70%, transparent 100%), #F0FDF4" : "linear-gradient(135deg, rgba(34, 197, 94, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(34, 197, 94, 0.09) 100%)",
-      border: dashboardPremiumStyle ? "1px solid rgba(255, 255, 255, 0.85)" : "none",
+      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,0.88), transparent 58%), linear-gradient(145deg, #F5FDF8 0%, #EEFBF3 48%, #E4F7EC 100%)" : "linear-gradient(135deg, rgba(34, 197, 94, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(34, 197, 94, 0.09) 100%)",
+      border: dashboardPremiumStyle ? "1px solid rgba(26, 163, 97, 0.20)" : "none",
       outline: dashboardPremiumStyle ? "none" : "1px solid rgba(34, 197, 94, 0.05)",
-      shadow: dashboardPremiumStyle ? "0 8px 24px rgba(34,197,94,0.10), 0 2px 6px rgba(34,197,94,0.05), inset 0 1px 0 rgba(255,255,255,.95)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(34, 197, 94, 0.09)",
-      titleColor: "#16a34a"
+      shadow: dashboardPremiumStyle ? "0 2px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(26, 163, 97, 0.08)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(34, 197, 94, 0.09)",
+      titleColor: dashboardPremiumStyle ? "#148752" : "#16a34a",
+      iconFilter: "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 3px rgba(20, 135, 82, 0.22))"
     },
     expense: {
-      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(239,68,68,.20) 0%, rgba(239,68,68,.12) 35%, rgba(239,68,68,.06) 70%, transparent 100%), #FEF2F2" : "linear-gradient(135deg, rgba(239, 68, 68, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(239, 68, 68, 0.09) 100%)",
-      border: dashboardPremiumStyle ? "1px solid rgba(255, 255, 255, 0.85)" : "none",
+      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,0.88), transparent 58%), linear-gradient(145deg, #FFF7F8 0%, #FFF1F2 48%, #FFE9EC 100%)" : "linear-gradient(135deg, rgba(239, 68, 68, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(239, 68, 68, 0.09) 100%)",
+      border: dashboardPremiumStyle ? "1px solid rgba(225, 92, 102, 0.20)" : "none",
       outline: dashboardPremiumStyle ? "none" : "1px solid rgba(239, 68, 68, 0.05)",
-      shadow: dashboardPremiumStyle ? "0 8px 24px rgba(239,68,68,0.10), 0 2px 6px rgba(239,68,68,0.05), inset 0 1px 0 rgba(255,255,255,.95)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(239, 68, 68, 0.09)",
-      titleColor: "#dc2626"
+      shadow: dashboardPremiumStyle ? "0 2px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(225, 92, 102, 0.08)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(239, 68, 68, 0.09)",
+      titleColor: dashboardPremiumStyle ? "#C83743" : "#dc2626",
+      iconFilter: "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 3px rgba(200, 55, 67, 0.22))"
     },
     balance: {
-      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(59,130,246,.20) 0%, rgba(59,130,246,.12) 35%, rgba(59,130,246,.06) 70%, transparent 100%), #EFF6FF" : "linear-gradient(135deg, rgba(59, 130, 246, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(59, 130, 246, 0.09) 100%)",
-      border: dashboardPremiumStyle ? "1px solid rgba(255, 255, 255, 0.85)" : "none",
+      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,0.88), transparent 58%), linear-gradient(145deg, #F5F9FF 0%, #EDF4FF 48%, #E4EEFE 100%)" : "linear-gradient(135deg, rgba(59, 130, 246, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(59, 130, 246, 0.09) 100%)",
+      border: dashboardPremiumStyle ? "1px solid rgba(37, 99, 235, 0.18)" : "none",
       outline: dashboardPremiumStyle ? "none" : "1px solid rgba(59, 130, 246, 0.05)",
-      shadow: dashboardPremiumStyle ? "0 8px 24px rgba(59,130,246,0.10), 0 2px 6px rgba(59,130,246,0.05), inset 0 1px 0 rgba(255,255,255,.95)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(59, 130, 246, 0.09)",
-      titleColor: "#2563eb"
+      shadow: dashboardPremiumStyle ? "0 2px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(37, 99, 235, 0.08)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(59, 130, 246, 0.09)",
+      titleColor: dashboardPremiumStyle ? "#1E56C5" : "#2563eb",
+      iconFilter: "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 3px rgba(30, 86, 197, 0.22))"
     },
     yield: {
-      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(124,58,237,.20) 0%, rgba(124,58,237,.12) 35%, rgba(124,58,237,.06) 70%, transparent 100%), #F7F2FF" : "linear-gradient(135deg, rgba(147, 51, 234, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(147, 51, 234, 0.09) 100%)",
-      border: dashboardPremiumStyle ? "1px solid rgba(255, 255, 255, 0.85)" : "none",
+      background: dashboardPremiumStyle ? "radial-gradient(circle at top right, rgba(255,255,255,0.88), transparent 58%), linear-gradient(145deg, #FAF7FF 0%, #F4EEFF 48%, #EDE5FE 100%)" : "linear-gradient(135deg, rgba(147, 51, 234, 0.09) 0%, #FFFFFF 20%, #FFFFFF 80%, rgba(147, 51, 234, 0.09) 100%)",
+      border: dashboardPremiumStyle ? "1px solid rgba(124, 58, 237, 0.18)" : "none",
       outline: dashboardPremiumStyle ? "none" : "1px solid rgba(147, 51, 234, 0.05)",
-      shadow: dashboardPremiumStyle ? "0 8px 24px rgba(124,58,237,0.10), 0 2px 6px rgba(124,58,237,0.05), inset 0 1px 0 rgba(255,255,255,.95)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(147, 51, 234, 0.09)",
-      titleColor: "hsl(var(--yield-darker))",
+      shadow: dashboardPremiumStyle ? "0 2px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(124, 58, 237, 0.08)" : "inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 12px rgba(0,0,0,0.01), inset 0 0 14px rgba(147, 51, 234, 0.09)",
+      titleColor: dashboardPremiumStyle ? "#6D28D9" : "hsl(var(--yield-darker))",
+      iconFilter: "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 3px rgba(109, 40, 217, 0.22))",
       badgeBg: "bg-purple-600",
       badgeShadow: "shadow-[0_0_12px_rgba(147,51,234,0.4)]"
     }
+  };
+
+  const renderPremiumCurrency = (val: number) => {
+    const formatted = formatCurrency(val);
+    const match = formatted.match(/^(-?\s*R\$)\s*(.+)$/);
+    if (!match) return formatted;
+    return (
+      <span className="inline-flex items-baseline whitespace-nowrap">
+        <span className="text-[0.85em] font-semibold mr-[0.18em] tracking-[-0.02em]">
+          {match[1]}
+        </span>
+        <span>{match[2]}</span>
+      </span>
+    );
   };
 
   const headerBadgeStyles = {
@@ -135,15 +153,17 @@ export const StatCard = ({
       style={{
         background: currentStyle.background,
         backgroundBlendMode: "soft-light",
-        backdropFilter: dashboardPremiumStyle ? "none" : "blur(6px)",
+        backdropFilter: dashboardPremiumStyle ? "blur(12px)" : "blur(6px)",
+        WebkitBackdropFilter: dashboardPremiumStyle ? "blur(12px)" : undefined,
         backgroundClip: dashboardPremiumStyle ? "padding-box" : undefined,
         border: dashboardPremiumStyle ? currentStyle.border : "1px solid rgba(0,0,0,0.06)",
         outline: currentStyle.outline,
         boxShadow: currentStyle.shadow,
+        fontFamily: dashboardPremiumStyle ? "'Plus Jakarta Sans', 'Inter', sans-serif" : undefined,
       }}
       className={cn(
         "transition-all duration-300 animate-fade-in flex flex-col relative overflow-hidden",
-        dashboardPremiumStyle ? "rounded-[24px]" : "",
+        dashboardPremiumStyle ? "rounded-[24px] antialiased" : "",
         isMobile ? "p-4 min-h-[140px]" : "p-7 h-full min-h-[200px] rounded-3xl",
         className
       )}
@@ -169,31 +189,53 @@ export const StatCard = ({
       <div className="flex justify-between items-start mb-1 -mt-[2px] w-full">
         <div className="flex items-center gap-3">
           <div className="flex flex-col gap-0">
-            <div className="flex items-center gap-1.5 -translate-y-[2px]">
+            <div className={cn("flex items-center -translate-y-[2px]", dashboardPremiumStyle ? "gap-1.5 mb-[1px]" : "gap-1.5")}>
               {icon && !hideMainIcon && (
-                <div className="flex items-center justify-center">
-                  <DynamicIcon 
-                    name={icon} 
-                    className={cn(isMobile ? "w-[16px] h-[16px]" : "w-[18px] h-[18px]")} 
-                    style={{ color: currentStyle.titleColor }} 
-                    strokeWidth={isMobile ? 2.5 : 2.5}
-                  />
-                </div>
+                <DynamicIcon 
+                  name={icon} 
+                  className={cn(
+                    "shrink-0",
+                    dashboardPremiumStyle
+                      ? (isMobile ? "w-[17px] h-[17px]" : "w-[19px] h-[19px]")
+                      : (isMobile ? "w-[16px] h-[16px]" : "w-[18px] h-[18px]")
+                  )} 
+                  style={{
+                    color: currentStyle.titleColor,
+                    filter: dashboardPremiumStyle ? currentStyle.iconFilter : undefined,
+                  }} 
+                  strokeWidth={dashboardPremiumStyle ? 2.35 : 2.5}
+                />
               )}
               <h2 
-                className={cn("font-semibold tracking-wide", isMobile ? "text-[15px]" : "text-[17px]")} 
+                className={cn(
+                  "font-semibold",
+                  dashboardPremiumStyle
+                    ? (isMobile ? "text-[15px] tracking-[-0.015em]" : "text-[16.5px] tracking-[-0.015em]")
+                    : (isMobile ? "text-[15px] tracking-wide" : "text-[17px] tracking-wide")
+                )} 
                 style={{ 
                   color: currentStyle.titleColor, 
-                  textShadow: dashboardPremiumStyle ? "0px 1px 1px rgba(255,255,255,1), 0px 1px 2px rgba(0,0,0,0.02)" : "none" 
+                  textShadow: "none"
                 }}
               >
                 {mainStatTitle}
               </h2>
             </div>
             <p 
-              className={cn("font-extrabold text-slate-800 font-roboto leading-none tracking-tight -mt-1.5", isMobile ? "text-[18px]" : "text-[22px]")}
+              className={cn(
+                "leading-none",
+                dashboardPremiumStyle
+                  ? cn("font-bold text-[#1E293B] tracking-[-0.03em] mt-0", isMobile ? "text-[19px]" : "text-[23px]")
+                  : cn("font-extrabold text-slate-800 font-roboto tracking-tight -mt-1.5", isMobile ? "text-[18px]" : "text-[22px]")
+              )}
+              style={dashboardPremiumStyle ? {
+                fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                fontVariantNumeric: "proportional-nums"
+              } : undefined}
             >
-              {isPercentage ? `${mainStatValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : formatCurrency(mainStatValue)}
+              {isPercentage
+                ? `${mainStatValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
+                : (dashboardPremiumStyle ? renderPremiumCurrency(mainStatValue) : formatCurrency(mainStatValue))}
             </p>
           </div>
         </div>
@@ -229,15 +271,30 @@ export const StatCard = ({
         {/* Left Side: Secondary Stats & Children (Horizontal alignment for metrics) */}
         <div className="flex items-end gap-4">
           {secondaryStatValue !== undefined && (
-            <div className="flex flex-col items-start gap-0 md:gap-0.5">
+            <div className="flex flex-col items-start gap-0.5 md:gap-1">
               <p 
-                className={cn("font-medium leading-none font-roboto opacity-90", isMobile ? "text-[13px]" : "text-[14px]")}
+                className={cn(
+                  "font-medium leading-none",
+                  dashboardPremiumStyle ? "opacity-85 tracking-[-0.01em]" : "font-roboto opacity-90",
+                  isMobile ? "text-[12.5px]" : "text-[13.5px]"
+                )}
                 style={{ color: currentStyle.titleColor }}
               >
                 {secondaryStatTitle}
               </p>
-              <p className={cn("font-extrabold text-slate-800 font-roboto leading-none tracking-tight", isMobile ? "text-[15px]" : "text-[16px]")}>
-                {formatCurrency(secondaryStatValue)}
+              <p
+                className={cn(
+                  "leading-none",
+                  dashboardPremiumStyle
+                    ? cn("font-bold text-[#1E293B] tracking-[-0.025em]", isMobile ? "text-[15px]" : "text-[16.5px]")
+                    : cn("font-extrabold text-slate-800 font-roboto tracking-tight", isMobile ? "text-[15px]" : "text-[16px]")
+                )}
+                style={dashboardPremiumStyle ? {
+                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                  fontVariantNumeric: "proportional-nums"
+                } : undefined}
+              >
+                {dashboardPremiumStyle ? renderPremiumCurrency(secondaryStatValue) : formatCurrency(secondaryStatValue)}
               </p>
             </div>
           )}
@@ -245,15 +302,20 @@ export const StatCard = ({
           {/* Tendência integrada ao Bottom */}
           {trend && trend.includes('%') && (
             <div className={cn(
-              "flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none gap-1 mb-[3px] shadow-sm",
+              "flex items-center justify-center px-2 py-[3px] rounded-full text-[10.5px] leading-none gap-1 mb-[2px] tabular-nums",
               dashboardPremiumStyle 
-                ? ((variant === 'expense' ? !trendIsPositive : trendIsPositive) ? "bg-emerald-100/70 text-emerald-700" : "bg-rose-100/70 text-rose-700")
-                : headerBadgeStyles[variant]
+                ? cn(
+                    "font-semibold border",
+                    (variant === 'expense' ? !trendIsPositive : trendIsPositive)
+                      ? "bg-[#E6F7EE]/90 text-[#148752] border-[#BCE8D0]"
+                      : "bg-[#FEECEC]/90 text-[#C83743] border-[#F6C8CD]"
+                  )
+                : cn("font-bold shadow-sm", headerBadgeStyles[variant])
             )}>
               <DynamicIcon 
                 name={trendIsPositive ? "TrendingUp" : "TrendingDown"} 
                 className="h-3 w-3" 
-                strokeWidth={3} 
+                strokeWidth={2.5} 
               />
               <span>{trend.split(' ')[0].replace(/[+-]/g, '')}</span>
             </div>
@@ -273,13 +335,13 @@ export const StatCard = ({
         <div className="flex items-end">
           {annualTotalValue !== undefined && (
             <div className={cn(
-              "flex flex-col items-end gap-0 md:gap-0.5",
-              dashboardPremiumStyle ? "items-end translate-y-[2px]" : "items-end"
+              "flex flex-col items-end gap-0.5 md:gap-1",
+              dashboardPremiumStyle ? "items-end translate-y-[1px]" : "items-end"
             )}>
               {dashboardPremiumStyle ? (
                 <div className="flex items-center gap-1.5" style={{ color: currentStyle.titleColor }}>
-                  <DynamicIcon name="Wallet" className="hidden md:block h-3 w-3 opacity-75" />
-                  <p className={cn("font-medium leading-none font-roboto opacity-90", isMobile ? "text-[13px]" : "text-[14px]")}>{annualTotalLabel || "Total anual"}</p>
+                  <DynamicIcon name="Wallet" className="hidden md:block h-3.5 w-3.5 opacity-75" strokeWidth={2.2} />
+                  <p className={cn("font-medium leading-none opacity-85 tracking-[-0.01em]", isMobile ? "text-[12.5px]" : "text-[13.5px]")}>{annualTotalLabel || "Total anual"}</p>
                 </div>
               ) : (
                 <p 
@@ -289,8 +351,19 @@ export const StatCard = ({
                   {annualTotalLabel || "Total anual"}
                 </p>
               )}
-              <p className={cn("font-extrabold text-slate-800 font-roboto leading-none tracking-tight", isMobile ? "mt-0 text-[15px]" : "mt-0.5 text-[16px]")}>
-                {formatCurrency(annualTotalValue)}
+              <p
+                className={cn(
+                  "leading-none",
+                  dashboardPremiumStyle
+                    ? cn("font-bold text-[#1E293B] tracking-[-0.025em]", isMobile ? "text-[15px]" : "text-[16.5px]")
+                    : cn("font-extrabold text-slate-800 font-roboto tracking-tight", isMobile ? "mt-0 text-[15px]" : "mt-0.5 text-[16px]")
+                )}
+                style={dashboardPremiumStyle ? {
+                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                  fontVariantNumeric: "proportional-nums"
+                } : undefined}
+              >
+                {dashboardPremiumStyle ? renderPremiumCurrency(annualTotalValue) : formatCurrency(annualTotalValue)}
               </p>
             </div>
           )}

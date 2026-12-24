@@ -23,17 +23,34 @@ export const ProjectedYieldCard = ({
     projectedPatrimonyLabel,
     topRightContent,
 }: ProjectedYieldCardProps) => {
+    const renderPremiumCurrency = (val: number) => {
+        const formatted = formatCurrency(val);
+        const match = formatted.match(/^(-?\s*R\$)\s*(.+)$/);
+        if (!match) return formatted;
+        return (
+            <span className="inline-flex items-baseline whitespace-nowrap">
+                <span className="text-[0.85em] font-semibold mr-[0.18em] tracking-[-0.02em]">
+                    {match[1]}
+                </span>
+                <span>{match[2]}</span>
+            </span>
+        );
+    };
+
     return (
         <Card
             style={{
-                background: "radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 60%), linear-gradient(135deg, rgba(124,58,237,.20) 0%, rgba(124,58,237,.12) 35%, rgba(124,58,237,.06) 70%, transparent 100%), #F7F2FF",
-                border: "1px solid rgba(255,255,255,0.85)",
+                background: "radial-gradient(circle at top right, rgba(255,255,255,0.88), transparent 58%), linear-gradient(145deg, #FAF7FF 0%, #F4EEFF 48%, #EDE5FE 100%)",
+                border: "1px solid rgba(124, 58, 237, 0.18)",
                 backgroundClip: "padding-box",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
                 outline: "none",
-                boxShadow: "0 8px 24px rgba(124,58,237,0.10), 0 2px 6px rgba(124,58,237,0.05), inset 0 1px 0 rgba(255,255,255,.95)"
+                boxShadow: "0 2px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(124, 58, 237, 0.08)",
+                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
             }}
             className={cn(
-                "rounded-[24px] flex flex-col relative transition-all duration-300 animate-fade-in overflow-hidden",
+                "rounded-[24px] flex flex-col relative transition-all duration-300 animate-fade-in overflow-hidden antialiased",
                 isMobile ? "p-4 min-h-[140px]" : "p-7 h-full min-h-[200px]"
             )}>
             {/* Formas orgânicas temáticas de fundo */}
@@ -56,31 +73,37 @@ export const ProjectedYieldCard = ({
                 <div className="flex justify-between items-start mb-1 -mt-[2px] w-full">
                     <div className="flex items-center gap-3">
                         <div className="flex flex-col gap-0">
-                            <div className="flex items-center gap-1.5 -translate-y-[2px]">
-                                <div className="flex items-center justify-center">
-                                    <DynamicIcon 
-                                        name="LineChart" 
-                                        className={cn(isMobile ? "w-[16px] h-[16px]" : "w-[18px] h-[18px]")} 
-                                        style={{ color: "hsl(var(--yield-darker))" }} 
-                                        strokeWidth={isMobile ? 2.5 : 2.5}
-                                    />
-                                </div>
-                                <h2 
-                                    className={cn("tracking-wide", isMobile ? "text-[15px]" : "text-[17px]")} 
+                            <div className="flex items-center gap-1.5 -translate-y-[2px] mb-[1px]">
+                                <DynamicIcon 
+                                    name="LineChart" 
+                                    className={cn("shrink-0", isMobile ? "w-[17px] h-[17px]" : "w-[19px] h-[19px]")} 
                                     style={{ 
-                                        fontWeight: 700,
-                                        color: "hsl(var(--yield-darker))",
-                                        textShadow: "0px 1px 1px rgba(255,255,255,1), 0px 1px 2px rgba(0,0,0,0.02)"
+                                        color: "#6D28D9",
+                                        filter: "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 3px rgba(109, 40, 217, 0.22))"
+                                    }} 
+                                    strokeWidth={2.35}
+                                />
+                                <h2 
+                                    className={cn("font-semibold tracking-[-0.015em]", isMobile ? "text-[15px]" : "text-[16.5px]")} 
+                                    style={{ 
+                                        color: "#6D28D9",
+                                        textShadow: "none"
                                     }}
                                 >
                                     Projeção Mensal
                                 </h2>
                             </div>
-                            <p className={cn(
-                                "text-slate-800 font-roboto leading-none tracking-tight -mt-1.5",
-                                isMobile ? "text-[18px]" : "text-[22px]"
-                            )} style={{ fontWeight: 800, letterSpacing: "-0.02em" }}>
-                                {formatCurrency(mainStatValue)}
+                            <p
+                                className={cn(
+                                    "font-bold text-[#1E293B] leading-none tracking-[-0.03em] mt-0",
+                                    isMobile ? "text-[19px]" : "text-[23px]"
+                                )}
+                                style={{
+                                    fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                                    fontVariantNumeric: "proportional-nums"
+                                }}
+                            >
+                                {renderPremiumCurrency(mainStatValue)}
                             </p>
                         </div>
                     </div>
@@ -94,7 +117,7 @@ export const ProjectedYieldCard = ({
                 </div>
 
                 {chartContent && (
-                    <div className={cn("mt-2.5 flex-grow", isMobile && "mt-1.5")} style={{ filter: "drop-shadow(0 4px 10px rgba(124,58,237,.18))" }}>
+                    <div className={cn("mt-2.5 flex-grow", isMobile && "mt-1.5")}>
                         {chartContent}
                     </div>
                 )}
@@ -104,15 +127,21 @@ export const ProjectedYieldCard = ({
                     {/* Left side: Annual Total */}
                     <div className="flex items-end">
                         {annualTotalValue !== undefined && (
-                            <div className="flex flex-col items-start gap-0 md:gap-0.5">
+                            <div className="flex flex-col items-start gap-0.5 md:gap-1">
                                 <p 
-                                    className={cn("leading-none font-roboto opacity-90", isMobile ? "text-[12px]" : "text-[13px]")}
-                                    style={{ fontWeight: 700, color: "hsl(var(--yield-darker))" }}
+                                    className={cn("font-medium leading-none opacity-85 tracking-[-0.01em]", isMobile ? "text-[12.5px]" : "text-[13.5px]")}
+                                    style={{ color: "#6D28D9" }}
                                 >
                                     {annualTotalLabel || "Projeção Anual"}
                                 </p>
-                                <p className={cn("text-slate-800 font-roboto leading-none tracking-tight", isMobile ? "text-[14px]" : "text-[15px]")} style={{ fontWeight: 800, letterSpacing: "-0.02em" }}>
-                                    {formatCurrency(annualTotalValue)}
+                                <p
+                                    className={cn("font-bold text-[#1E293B] leading-none tracking-[-0.025em]", isMobile ? "text-[15px]" : "text-[16.5px]")}
+                                    style={{
+                                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                                        fontVariantNumeric: "proportional-nums"
+                                    }}
+                                >
+                                    {renderPremiumCurrency(annualTotalValue)}
                                 </p>
                             </div>
                         )}
@@ -121,15 +150,21 @@ export const ProjectedYieldCard = ({
                     {/* Right side: Patrimony */}
                     <div className="flex items-end">
                         {projectedPatrimonyValue !== undefined && (
-                            <div className="flex flex-col items-end gap-0.5 translate-y-[2px]">
-                                <div className="flex items-center gap-1.5" style={{ color: "hsl(var(--yield-darker))" }}>
-                                    <DynamicIcon name="Wallet" className="hidden md:block h-3 w-3 opacity-75" />
-                                    <p className={cn("leading-none font-roboto opacity-90", isMobile ? "text-[12px]" : "text-[13px]")} style={{ fontWeight: 700 }}>
+                            <div className="flex flex-col items-end gap-0.5 md:gap-1 translate-y-[1px]">
+                                <div className="flex items-center gap-1.5" style={{ color: "#6D28D9" }}>
+                                    <DynamicIcon name="Wallet" className="hidden md:block h-3.5 w-3.5 opacity-75" strokeWidth={2.2} />
+                                    <p className={cn("font-medium leading-none opacity-85 tracking-[-0.01em]", isMobile ? "text-[12.5px]" : "text-[13.5px]")}>
                                         {projectedPatrimonyLabel || "Patrimônio Projetado"}
                                     </p>
                                 </div>
-                                <p className={cn("text-slate-800 font-roboto leading-none tracking-tight", isMobile ? "mt-0 text-[14px]" : "mt-0.5 text-[15px]")} style={{ fontWeight: 800, letterSpacing: "-0.02em" }}>
-                                    {formatCurrency(projectedPatrimonyValue)}
+                                <p
+                                    className={cn("font-bold text-[#1E293B] leading-none tracking-[-0.025em]", isMobile ? "text-[15px]" : "text-[16.5px]")}
+                                    style={{
+                                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                                        fontVariantNumeric: "proportional-nums"
+                                    }}
+                                >
+                                    {renderPremiumCurrency(projectedPatrimonyValue)}
                                 </p>
                             </div>
                         )}

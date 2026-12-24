@@ -31,7 +31,7 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className={cn(
+      <DialogContent aria-describedby={undefined} className={cn(
         "card-yellow no-rim !border-2 !border-white shadow-2xl",
         isMobile ? "dialog-mobile pb-2 w-[99%] max-w-[99%] !px-4 !rounded-[22px]" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[22px]"
       )} style={{ backgroundColor: "rgba(254, 249, 195, 0.5)", backdropFilter: "blur(15px)" }}>

@@ -369,8 +369,10 @@ export const Navigation = () => {
                     </SheetTrigger>
                     <SheetContent
                       side="right"
+                      aria-describedby={undefined}
                       className="w-[85%] max-w-[340px] p-0 [&>button]:hidden flex flex-col h-full bg-white shadow-2xl border-l-0"
                     >
+                      <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
                       {/* Cabeçalho Integrado com Dashboard */}
                       <div className="relative px-5 py-4 flex items-center w-full bg-[linear-gradient(to_bottom,#F8FAFD_0%,#F6FAFE_45%,#F4F8FF_100%)] border-b border-[rgba(180,200,230,0.5)] shadow-[0_4px_20px_rgba(15,23,42,0.04)] overflow-hidden shrink-0 rounded-bl-[20px] min-h-[90px]">
                         <div className="relative z-10 flex items-center w-full gap-[11px] -ml-[3px]">

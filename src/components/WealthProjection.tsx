@@ -280,7 +280,7 @@ export function WealthProjection({ investments, isMobile }: WealthProjectionProp
                                         />
                                     );
                                 }
-                                return <></>;
+                                return <React.Fragment key={`dot-empty-${payload.month}`} />;
                             }}
                         />
                     </AreaChart>

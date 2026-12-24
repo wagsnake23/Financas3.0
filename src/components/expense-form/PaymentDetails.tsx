@@ -131,7 +131,7 @@ export const PaymentDetails: React.FC<PaymentDetailsProps> = ({
             }}
             className={cn(
               isMobile ? "!h-[39px] text-sm" : "h-10",
-              "text-gray-800 font-medium transition-all duration-200 input-3d-premium",
+              "text-gray-800 font-medium transition-all duration-200 input-3d-premium expense-top-field",
               getBorderClass({ isInvalid: validationErrors.valor, isValid: validationErrors.valor === false })
             )}
           />
@@ -148,7 +148,7 @@ export const PaymentDetails: React.FC<PaymentDetailsProps> = ({
             }}
           >
             <SelectTrigger className={cn(
-              "rounded-xl text-gray-800 font-medium transition-all duration-200 input-3d-premium",
+              "rounded-xl text-gray-800 font-medium transition-all duration-200 input-3d-premium expense-top-field",
               isMobile ? "!h-[39px] text-sm" : "h-10",
               getBorderClass({})
             )}>
@@ -297,13 +297,28 @@ export const PaymentDetails: React.FC<PaymentDetailsProps> = ({
                 >
                   <Plus className="h-[18px] w-[18px] !text-white" strokeWidth={3.5} style={{ color: "#ffffff" }} />
                 </Button>
-              ) : undefined}
+              ) : (
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  className="p-0 flex items-center justify-center rounded-xl shadow-none transition-all active:scale-90 flex-shrink-0 !opacity-100 h-10 w-9 text-base"
+                  style={{
+                    background: "linear-gradient(180deg, #EE5F66 0%, #E14B54 55%, #D63F49 100%)",
+                    border: "1px solid rgba(185, 38, 50, 0.26)",
+                    boxShadow: "none",
+                    opacity: 1,
+                  } as any}
+                >
+                  <Plus className="h-[18px] w-[18px] !text-white" strokeWidth={2.6} style={{ color: "#ffffff" }} />
+                </Button>
+              )}
             />
             <ManageCardsDialog
               cards={cartoes}
               onCardUpdated={loadCartoes}
               onCardDeleted={loadCartoes}
-              expenseTheme={isMobile}
+              expenseTheme={true}
             />
           </div>
         </div>

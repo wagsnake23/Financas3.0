@@ -19,6 +19,7 @@ export function DatePickerModal({ isOpen, setIsOpen, date, onSelect }: DatePicke
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
+        aria-describedby={undefined}
         className={cn(
           "p-0 border-none gap-0 overflow-hidden !rounded-[19px]",
           "[&>button]:!top-[12px] [&>button]:!right-[14px]",

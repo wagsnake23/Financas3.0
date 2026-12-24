@@ -29,6 +29,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { MonthlyBalanceBarChart } from "@/components/MonthlyBalanceBarChart";
 import { MonthlyExpenseBarChart } from "@/components/MonthlyExpenseBarChart";
 import { MonthlyRevenueBarChart } from "@/components/MonthlyRevenueBarChart";
+import { MonthNavigatorCompact } from "@/components/MonthNavigatorCompact";
 import { SaldoAjusteDialog } from "@/components/SaldoAjusteDialog";
 import { useFinancialProjection } from "@/hooks/useFinancialProjection";
 import { calcularCaixaAtual } from "@/lib/caixaAtual";
@@ -592,14 +593,7 @@ export default function Home() {
     const handleSelectMonth = React.useCallback((date: Date) => setSelectedMonth(date), []);
 
     const userName = getDisplayName(profile, user);
-    const getGreeting = () => {
-        const hour = new Date().getHours();
-        if (hour >= 5 && hour < 12) return "Bom dia";
-        if (hour >= 12 && hour < 18) return "Boa tarde";
-        return "Boa noite";
-    };
-
-    const greeting = getGreeting();
+    const greeting = "Olá";
     const rawWeekday = format(new Date(), "EEEE", { locale: ptBR });
     const capitalizedWeekday = rawWeekday.charAt(0).toUpperCase() + rawWeekday.slice(1);
     const dayStr = format(new Date(), "dd");
@@ -622,68 +616,56 @@ export default function Home() {
                     "container-app relative z-10",
                     isMobile ? "fixed top-[calc(3.5rem+env(safe-area-inset-top))] left-0 right-0 h-[42px] z-40 flex items-center pt-0 bg-transparent justify-between" : "pt-[72px] md:pt-[42px] flex justify-between items-start"
                 )}>
-                    <div>
-                        <h1 
-                            className={cn("font-bold leading-none", isMobile ? "text-[17px] tracking-tight" : "text-2xl font-extrabold tracking-[0.5px] -mt-0.5")}
-                            style={{ fontFamily: "'Inter', sans-serif" }}
-                        >
-                            <span className={cn(isMobile ? "text-slate-500" : "text-[#1e3a8a]")}>{greeting},</span> <span className={cn(isMobile ? "text-slate-800" : "text-[#1e3a8a]")}>{userName}</span> {profile?.avatar || "👍"}
-                        </h1>
-                        <p 
-                            className={cn("font-medium leading-none", isMobile ? "text-[12px] font-normal -mt-[4px]" : "text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80")}
-                            style={{ color: isMobile ? "#262626" : undefined, fontFamily: "'Inter', sans-serif" }}
-                        >
-                            {todayStr}
-                        </p>
+                    <div className={cn(isMobile && "flex flex-col justify-center min-w-0 pr-2")}>
+                        {isMobile ? (
+                            <>
+                                <h1
+                                    className="flex items-center gap-[5px] text-[16.5px] font-semibold leading-[1.15] tracking-[-0.02em] truncate"
+                                    style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+                                >
+                                    <span className="text-[#52637A] font-medium">{greeting},</span>
+                                    <span className="text-[#0F172A] font-bold truncate">{userName}</span>
+                                    <span
+                                        className="inline-flex items-center shrink-0 text-[15.5px] leading-none -translate-y-[0.5px] select-none"
+                                        style={{ filter: "drop-shadow(0 1.5px 2px rgba(15, 23, 42, 0.16))" }}
+                                    >
+                                        {profile?.avatar || "👍"}
+                                    </span>
+                                </h1>
+                                <p
+                                    className="text-[11.5px] font-medium leading-none tracking-[-0.01em] mt-[3px] truncate"
+                                    style={{ color: "#64748B", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+                                >
+                                    {todayStr}
+                                </p>
+                            </>
+                        ) : (
+                            <>
+                                <h1 
+                                    className="font-bold leading-none text-2xl font-extrabold tracking-[0.5px] -mt-0.5"
+                                    style={{ fontFamily: "'Inter', sans-serif" }}
+                                >
+                                    <span className="text-[#1e3a8a]">{greeting},</span> <span className="text-[#1e3a8a]">{userName}</span> {profile?.avatar || "👍"}
+                                </h1>
+                                <p 
+                                    className="font-medium leading-none text-sm font-bold text-slate-500 mt-[10px] tracking-wider opacity-80"
+                                    style={{ fontFamily: "'Inter', sans-serif" }}
+                                >
+                                    {todayStr}
+                                </p>
+                            </>
+                        )}
                     </div>
                     {isMobile && (
-                        <div className="flex flex-col items-center select-none mr-0 -mt-[3px]">
-                            <div className="flex items-center gap-[7px]">
-                                <button 
-                                    onClick={handlePrevMonth} 
-                                    className="border-none rounded-[8px] p-0 h-6 w-6 flex items-center justify-center transition-all hover:opacity-90 active:scale-95 cursor-pointer translate-y-[2px]"
-                                    style={{ 
-                                        background: "white",
-                                        boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-                                        border: "1px solid #e2e8f0"
-                                    }}
-                                >
-                                    <DynamicIcon name="ChevronLeft" className="h-3 w-3 text-slate-600" strokeWidth={3.5} />
-                                </button>
-                                <div className="w-[38px] flex justify-center items-center">
-                                    <span 
-                                        className="font-bold tracking-wide uppercase font-sans leading-none text-center"
-                                        style={{ 
-                                            fontSize: '16.5px', 
-                                            color: isCurrentMonth ? '#334155' : '#94a3b8',
-                                            fontWeight: 800
-                                        }}
-                                    >
-                                        {format(selectedMonth, "MMM", { locale: ptBR }).replace(".", "")}
-                                    </span>
-                                </div>
-                                <button 
-                                    onClick={handleNextMonth} 
-                                    className="border-none rounded-[8px] p-0 h-6 w-6 flex items-center justify-center transition-all hover:opacity-90 active:scale-95 cursor-pointer translate-y-[2px]"
-                                    style={{ 
-                                        background: "white",
-                                        boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-                                        border: "1px solid #e2e8f0"
-                                    }}
-                                >
-                                    <DynamicIcon name="ChevronRight" className="h-3 w-3 text-slate-600" strokeWidth={3.5} />
-                                </button>
-                            </div>
-                            <span 
-                                className="font-bold font-sans leading-none"
-                                style={{ 
-                                    fontSize: '12.5px', 
-                                    color: '#64748b',
-                                    marginTop: '-0.5px'
-                                }}
-                            >
-                                {format(selectedMonth, "yyyy")}
-                            </span>
+                        <div className="shrink-0 flex items-center select-none">
+                            <MonthNavigatorCompact
+                                selectedMonth={selectedMonth}
+                                onPreviousMonth={handlePrevMonth}
+                                onNextMonth={handleNextMonth}
+                                isMobile={true}
+                                variant="balance"
+                                premiumMode={true}
+                            />
                         </div>
                     )}
                 </div>
@@ -1165,20 +1147,14 @@ export default function Home() {
                                         )}
                                     </div>
                                     <div className="flex flex-col items-end gap-1.5 shrink-0">
-                                        <div
-                                            className="flex items-center justify-between px-1 rounded-[11px] transition-all h-9 w-[150px] bg-[#f1f5f9] cursor-pointer border border-slate-200/60"
-                                            style={{ boxShadow: "0 1px 2px rgba(0,0,0,0.05)" }}
-                                        >
-                                            <button onClick={handlePrevMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
-                                                <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={3} />
-                                            </button>
-                                            <span className="text-[12px] font-bold text-[#1e293b] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap md:text-[13px]">
-                                                {format(selectedMonth, "MMM / y", { locale: ptBR }).replace(".", "")}
-                                            </span>
-                                            <button onClick={handleNextMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
-                                                <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={3} />
-                                            </button>
-                                        </div>
+                                        <MonthNavigatorCompact
+                                            selectedMonth={selectedMonth}
+                                            onPreviousMonth={handlePrevMonth}
+                                            onNextMonth={handleNextMonth}
+                                            isMobile={false}
+                                            variant="balance"
+                                            premiumMode={true}
+                                        />
 
                                         {/* Sparkline Graph movido para baixo do Date Selector */}
                                         <div className="w-full flex flex-col items-center mt-5">
@@ -1586,8 +1562,14 @@ export default function Home() {
                                             <button onClick={handlePrevMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
                                                 <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={3} />
                                             </button>
-                                            <span className="text-[12px] font-bold text-[#1e293b] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap md:text-[13px]">
-                                                {format(selectedMonth, "MMM / y", { locale: ptBR }).replace(".", "")}
+                                            <span
+                                                className="text-[13px] md:text-[14px] font-bold text-[#1e293b] px-1 flex-1 text-center tracking-normal pt-[1px] whitespace-nowrap"
+                                                style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontVariantNumeric: "proportional-nums" }}
+                                            >
+                                                {(() => {
+                                                    const m = format(selectedMonth, "MMM", { locale: ptBR }).replace(".", "");
+                                                    return `${m.charAt(0).toUpperCase()}${m.slice(1).toLowerCase()} ${format(selectedMonth, "yy")}`;
+                                                })()}
                                             </span>
                                             <button onClick={handleNextMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
                                                 <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={3} />
@@ -1633,8 +1615,14 @@ export default function Home() {
                                             <button onClick={handlePrevMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
                                                 <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={3} />
                                             </button>
-                                            <span className="text-[12px] font-bold text-[#1e293b] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap md:text-[13px]">
-                                                {format(selectedMonth, "MMM / y", { locale: ptBR }).replace(".", "")}
+                                            <span
+                                                className="text-[13px] md:text-[14px] font-bold text-[#1e293b] px-1 flex-1 text-center tracking-normal pt-[1px] whitespace-nowrap"
+                                                style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontVariantNumeric: "proportional-nums" }}
+                                            >
+                                                {(() => {
+                                                    const m = format(selectedMonth, "MMM", { locale: ptBR }).replace(".", "");
+                                                    return `${m.charAt(0).toUpperCase()}${m.slice(1).toLowerCase()} ${format(selectedMonth, "yy")}`;
+                                                })()}
                                             </span>
                                             <button onClick={handleNextMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
                                                 <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={3} />
@@ -1680,8 +1668,14 @@ export default function Home() {
                                             <button onClick={handlePrevMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
                                                 <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={3} />
                                             </button>
-                                            <span className="text-[12px] font-bold text-[#1e293b] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap md:text-[13px]">
-                                                {format(selectedMonth, "MMM / y", { locale: ptBR }).replace(".", "")}
+                                            <span
+                                                className="text-[13px] md:text-[14px] font-bold text-[#1e293b] px-1 flex-1 text-center tracking-normal pt-[1px] whitespace-nowrap"
+                                                style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontVariantNumeric: "proportional-nums" }}
+                                            >
+                                                {(() => {
+                                                    const m = format(selectedMonth, "MMM", { locale: ptBR }).replace(".", "");
+                                                    return `${m.charAt(0).toUpperCase()}${m.slice(1).toLowerCase()} ${format(selectedMonth, "yy")}`;
+                                                })()}
                                             </span>
                                             <button onClick={handleNextMonth} className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm" style={{ border: "1px solid rgba(0,0,0,0.05)" }}>
                                                 <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={3} />

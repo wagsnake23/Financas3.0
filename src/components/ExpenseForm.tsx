@@ -574,7 +574,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
                 role="combobox"
                 aria-expanded={isSubcategoryOpen}
                 className={cn(
-                  "flex-1 min-w-0 justify-between font-medium transition-all duration-200 input-3d-premium rounded-xl text-left border-slate-200 border",
+                  "flex-1 min-w-0 justify-between font-medium transition-all duration-200 input-3d-premium expense-top-field rounded-xl text-left border-slate-200 border",
                   isMobile ? "!h-[39px] text-sm px-3" : "h-10 px-3",
                   getBorderClass({
                     isInvalid: validationErrors.selectedSubcategoryId,
@@ -601,11 +601,12 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
               </Button>
             </PopoverTrigger>
             <PopoverContent 
-               className="p-0 rounded-2xl shadow-xl w-[--radix-popover-trigger-width] bg-white border border-slate-100 !backdrop-blur-none" 
+               className="p-0 rounded-2xl shadow-xl w-[--radix-popover-trigger-width] bg-white border border-slate-100 !backdrop-blur-none overflow-hidden" 
                align="start"
+               collisionPadding={12}
             >
-              <div className="flex flex-col max-h-[320px]">
-                <div className="flex items-center border-b border-slate-100 px-3 shrink-0">
+              <div className="flex flex-col">
+                <div className="flex items-center border-b border-slate-100 px-3 shrink-0 bg-white">
                    <span className="text-sm mr-2 opacity-70">🔎</span>
                    <input 
                      className="flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-slate-400 disabled:cursor-not-allowed disabled:opacity-50" 
@@ -614,7 +615,13 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
                      onChange={(e) => setSearchQuery(e.target.value)}
                    />
                 </div>
-                <div className="overflow-y-auto p-1.5 scroll-smooth no-scrollbar">
+                <div
+                  className={cn(
+                    "overflow-y-auto p-1.5 scroll-smooth",
+                    isMobile && "no-scrollbar"
+                  )}
+                  style={{ maxHeight: isMobile ? "279px" : "490px" }}
+                >
                   {filteredSubcategories.length === 0 ? (
                     <div className="py-6 text-center text-sm text-slate-500">
                       Nenhuma subcategoria encontrada.
@@ -626,7 +633,8 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
                         <div
                           key={cat.id}
                           className={cn(
-                            "relative flex w-full select-none items-center rounded-xl px-2.5 py-1 text-sm outline-none cursor-pointer transition-colors mb-0.5 last:mb-0",
+                            "relative flex w-full select-none items-center rounded-xl px-2.5 text-sm outline-none cursor-pointer transition-colors mb-0.5 last:mb-0",
+                            isMobile ? "py-1" : "h-[28px]",
                             isMeta ? "bg-[#FFF6ED] hover:bg-[#FFEAD5] border border-[#FFEDD5]/50" : "hover:bg-slate-100/80 active:bg-slate-200/60"
                           )}
                           onClick={() => {
@@ -657,17 +665,22 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
             variant="ghost"
             onClick={() => setIsAddSubcategoryModalOpen(true)}
             className={cn(
-              "btn-3d p-0 flex items-center justify-center rounded-xl shadow-none border-none transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent",
-              isMobile ? "!h-[39px] w-[34px] text-sm" : "h-10 w-9 text-base"
+              "p-0 flex items-center justify-center rounded-xl shadow-none transition-all active:scale-90 flex-shrink-0 !opacity-100",
+              isMobile ? "btn-3d border-none bg-transparent !h-[39px] w-[34px] text-sm" : "h-10 w-9 text-base"
             )}
             style={isMobile ? {
               "--cor-topo": "#F0646B",
               "--cor-base": "#D9434D",
               boxShadow: "0 2px 6px rgba(217, 67, 77, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
               opacity: 1,
-            } as any : { "--cor-topo": "#F87171", "--cor-base": "#EF4444", boxShadow: "0 2px 6px rgba(239,68,68,.12), inset 0 1px 0 rgba(255,255,255,.35)", opacity: 1 } as any}
+            } as any : {
+              background: "linear-gradient(180deg, #EE5F66 0%, #E14B54 55%, #D63F49 100%)",
+              border: "1px solid rgba(185, 38, 50, 0.26)",
+              boxShadow: "none",
+              opacity: 1,
+            } as any}
           >
-            <Plus className="h-[18px] w-[18px] !text-white" strokeWidth={3.5} style={{ color: "#ffffff" }} />
+            <Plus className="h-[18px] w-[18px] !text-white" strokeWidth={isMobile ? 3.5 : 2.6} style={{ color: "#ffffff" }} />
           </Button>
         </div>
       </div>
@@ -747,7 +760,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           rows={2}
           maxLength={45}
           className={cn(
-            "input-3d-premium resize-none py-1.5 px-3", isMobile ? "min-h-[61px] h-[61px]" : "min-h-[51px] h-[51px]",
+            "input-3d-premium resize-none py-1.5 px-3", isMobile ? "min-h-[61px] h-[61px]" : "min-h-[61px] h-[61px]",
             "text-gray-800 font-medium transition-all duration-200",
             isMobile ? "text-sm" : "",
             getBorderClass({ isValid: false })
@@ -776,19 +789,18 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           form={isExpired ? undefined : "expense-form"}
           onClick={isExpired ? handleBlockedClick : undefined}
           className={cn(
-            "w-full rounded-xl btn-3d font-extrabold tracking-[0.5px] text-white border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg flex items-center justify-center gap-2",
-            isMobile ? "h-11 text-lg" : "h-12 text-lg",
+            "w-full rounded-xl text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] flex items-center justify-center gap-2 font-semibold text-[17px] tracking-[-0.01em] antialiased",
+            isMobile ? "h-11" : "h-12",
             isExpired && "opacity-80"
           )}
-          style={isMobile ? {
-            "--cor-topo": "#F0646B",
-            "--cor-base": "#D9434D",
-            fontFamily: "'Inter', sans-serif",
-            boxShadow: "0 4px 10px rgba(217, 67, 77, 0.22), 0 1px 2px rgba(168, 42, 52, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(140, 32, 42, 0.26)",
-          } as any : { "--cor-topo": "#EE5D5D", "--cor-base": "#E54D4D", fontFamily: "'Inter', sans-serif" } as any}
+          style={{
+            background: "linear-gradient(180deg, #F0646B 0%, #D9434D 100%)",
+            boxShadow: "0 1px 2px rgba(217, 67, 77, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(140, 32, 42, 0.18)",
+            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+          } as any}
           disabled={!isExpired && loading}
         >
-          <Save className="h-5 w-5" strokeWidth={2.5} />
+          <Save className={cn(isMobile ? "h-[18px] w-[18px]" : "h-[19px] w-[19px]")} strokeWidth={2.2} />
           {loading && !isExpired ? "Salvando..." : "Salvar Despesa"}
           {isExpired && <span className="ml-1.5 text-base">🔒</span>}
         </Button>

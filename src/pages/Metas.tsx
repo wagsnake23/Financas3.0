@@ -611,6 +611,7 @@ export default function Metas() {
       {/* Emoji Picker Modal */}
       <Dialog open={emojiOpen} onOpenChange={setEmojiOpenFn}>
         <DialogContent
+          aria-describedby={undefined}
           className={cn(
             "p-0 overflow-hidden flex flex-col gap-0 !rounded-[28px] !border-2 !border-white shadow-2xl",
             isMobile ? "w-[98vw] max-w-full" : "sm:max-w-[850px]"
@@ -948,8 +949,8 @@ export default function Metas() {
             <div className={cn("grid gap-6 lg:mb-8", "grid-cols-1 lg:grid-cols-[0.83fr_1.67fr]")}>
               {/* Form */}
               <div className="h-full">
-                <Card className="nova-meta-desktop-card p-6 rounded-[22px] bg-white border border-[#EFE6DE] shadow-[0_2px_12px_rgba(15,23,42,0.04)] h-full flex flex-col">
-                  <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-[#F5ECE4]">
+                <Card className="nova-meta-desktop-card px-6 py-3 rounded-[22px] bg-white border border-[#EFE6DE] shadow-[0_2px_12px_rgba(15,23,42,0.04)] h-full flex flex-col">
+                  <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-[#F5ECE4]">
                     <div className="flex items-center gap-2.5">
                       <span className="text-[22px] leading-none">🎯</span>
                       <h2 className="text-[21px] font-extrabold text-[#C2410C] tracking-[-0.015em] leading-none">
@@ -957,7 +958,7 @@ export default function Metas() {
                       </h2>
                     </div>
                   </div>
-                  <form id="meta-form" onSubmit={handleSubmit} className="flex flex-col flex-1 gap-[21px]">
+                  <form id="meta-form" onSubmit={handleSubmit} className="flex flex-col flex-1 gap-[16px]">
                     {renderFormFields(
                       selectedParentId, setSelectedParentId,
                       nomeMeta, setNomeMeta,
@@ -970,7 +971,7 @@ export default function Metas() {
                       validationErrors, setValidationErrors,
                       ""
                     )}
-                    <div className="mt-auto pt-2">
+                    <div className="mt-auto pt-0.5 mb-3">
                       <Button
                         type={isExpired ? "button" : "submit"}
                         onClick={isExpired ? handleBlockedClick : undefined}
@@ -991,8 +992,8 @@ export default function Metas() {
 
               {/* Metas List */}
               <div className="h-full min-w-0">
-                <Card className="p-6 rounded-[22px] bg-white border border-[#EFE6DE] shadow-[0_2px_12px_rgba(15,23,42,0.04)] text-card-foreground h-full flex flex-col">
-                  <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#F5ECE4]">
+                <Card className="px-6 py-3 rounded-[22px] bg-white border border-[#EFE6DE] shadow-[0_2px_12px_rgba(15,23,42,0.04)] text-card-foreground h-full flex flex-col">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#F5ECE4]">
                     <div className="flex items-center gap-2.5">
                       <span className="text-[22px] leading-none">🎯</span>
                       <h2 className="text-[21px] font-extrabold text-[#C2410C] tracking-[-0.015em] leading-none">
@@ -1000,7 +1001,7 @@ export default function Metas() {
                       </h2>
                     </div>
                   </div>
-                  <div className="lg:max-h-[520px] lg:overflow-y-auto no-scrollbar flex-1">
+                  <div className="lg:max-h-[460px] lg:overflow-y-auto no-scrollbar flex-1">
                     {renderGroupedMetas(true)}
                   </div>
                 </Card>
@@ -1021,6 +1022,7 @@ export default function Metas() {
       {/* Edit Modal */}
       <Dialog open={isEditModalOpen} onOpenChange={(open) => { if (!open) { setIsEditModalOpen(false); setEditingMeta(null); } }}>
         <DialogContent
+          aria-describedby={undefined}
           className={cn(
             isMobile ? "dialog-mobile w-[99%] max-w-[99%] !rounded-[22px] !px-4 !pb-3" : "sm:max-w-[425px] !rounded-[22px] !pb-4"
           )}

@@ -194,18 +194,57 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
         </DialogTrigger>
       )}
       
-      <DialogContent className={cn("rounded-3xl p-5 md:p-6 overflow-x-hidden overflow-y-auto max-h-[90vh]", isMobile ? "w-[calc(95vw+2px)] max-w-[calc(95vw+2px)]" : "w-full sm:max-w-[425px]")}>
+      <style>{`
+        .gerenciar-assinatura-modal:focus,
+        .gerenciar-assinatura-modal:focus-visible {
+          outline: none !important;
+        }
+        .gerenciar-assinatura-modal > button {
+          background: linear-gradient(180deg, #F06871 0%, #DC4852 100%) !important;
+          border: none !important;
+          box-shadow: 0 2px 6px rgba(217, 67, 77, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+          transition: transform 0.15s ease, filter 0.15s ease !important;
+        }
+        .gerenciar-assinatura-modal > button:hover {
+          filter: brightness(0.96);
+        }
+        .gerenciar-assinatura-modal > button:active {
+          transform: scale(0.94);
+        }
+      `}</style>
+      <DialogContent
+        onOpenAutoFocus={(e) => e.preventDefault()}
+        className={cn(
+          "gerenciar-assinatura-modal rounded-3xl p-5 md:p-6 overflow-x-hidden overflow-y-auto max-h-[90vh] antialiased focus:outline-none",
+          isMobile ? "w-[calc(95vw+2px)] max-w-[calc(95vw+2px)]" : "w-full sm:max-w-[425px]"
+        )}
+        style={{
+          background:
+            "radial-gradient(circle at top right, rgba(255, 255, 255, 0.94), transparent 58%), linear-gradient(180deg, #FCFDFF 0%, #F7FAFE 52%, #F1F6FC 100%)",
+          border: "1px solid rgba(203, 219, 238, 0.78)",
+          boxShadow:
+            "0 18px 42px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(30, 58, 138, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+        }}
+      >
         <DialogHeader className="mb-3">
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="text-xl leading-none">💳</span>
-            <DialogTitle className="text-[17px] font-extrabold text-[#1E3A8B] tracking-tight">Gerenciar Assinatura</DialogTitle>
+          <div className="flex items-center gap-2 mb-1">
+            <span
+              className="text-xl leading-none select-none"
+              style={{ filter: "drop-shadow(0 2px 3px rgba(30, 58, 138, 0.18))" }}
+            >
+              💳
+            </span>
+            <DialogTitle className="text-[18px] font-semibold text-[#1E3A8B] tracking-[-0.02em]">
+              Gerenciar Assinatura
+            </DialogTitle>
           </div>
           {isBlocked ? (
-            <DialogDescription className="text-red-500 font-bold text-left text-[13px] leading-snug">
+            <DialogDescription className="text-red-500 font-semibold text-left text-[13px] leading-snug">
               Sua conta está bloqueada. Não é possível realizar upgrades no momento.
             </DialogDescription>
           ) : (
-            <DialogDescription className="text-slate-500 font-medium text-left text-[13px] leading-snug">
+            <DialogDescription className="text-[#64748B] font-medium text-left text-[13px] leading-snug tracking-[-0.005em]">
               Escolha o plano que melhor atende às suas necessidades.
             </DialogDescription>
           )}
@@ -219,23 +258,41 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
             const isExpired = subscriptionStatus === "expired" && isCurrent;
 
             return (
-              <div key={plan.code} className={cn(
-                "relative flex flex-col px-4 py-3 rounded-[16px] border transition-all min-h-[124px] animate-in fade-in slide-in-from-bottom-1 duration-200 ease-out",
-                isExpired
-                  ? "bg-red-50/30 border-[#F2AAAA] shadow-none"
-                  : isCurrent 
-                    ? "bg-blue-50/40 border-blue-300 shadow-[0_2px_10px_rgba(0,0,0,0.03)]" 
-                    : hasActivePremiumOrLifetime
-                      ? "opacity-[0.96] saturate-[0.85] bg-slate-50 border-slate-100 shadow-none"
-                      : "bg-white border-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
-              )}>
+              <div
+                key={plan.code}
+                className={cn(
+                  "relative flex flex-col px-4 py-3 rounded-[16px] transition-all min-h-[124px] animate-in fade-in slide-in-from-bottom-1 duration-200 ease-out",
+                  isExpired
+                    ? "bg-red-50/35 border border-[#F2AAAA] shadow-none"
+                    : hasActivePremiumOrLifetime && !isCurrent
+                      ? "opacity-[0.96]"
+                      : ""
+                )}
+                style={
+                  isExpired
+                    ? undefined
+                    : isCurrent
+                      ? {
+                          background: "linear-gradient(145deg, #F4F9FF 0%, #EBF3FE 100%)",
+                          border: "1px solid rgba(59, 130, 246, 0.28)",
+                          boxShadow:
+                            "0 3px 10px -2px rgba(37, 99, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96)",
+                        }
+                      : {
+                          background: "linear-gradient(145deg, #FFFFFF 0%, #F7FAFE 100%)",
+                          border: "1px solid rgba(203, 217, 234, 0.72)",
+                          boxShadow:
+                            "0 2px 8px -2px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+                        }
+                }
+              >
                 {isCurrent && (
                   <div className="absolute top-3 right-3">
                     <span className={cn(
-                      "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border",
+                      "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border",
                       isExpired
                         ? "bg-red-100 text-red-700 border-red-200"
-                        : "bg-white border-emerald-200 text-emerald-700"
+                        : "bg-white/95 border-emerald-200/80 text-emerald-700 shadow-[0_1px_2px_rgba(16,185,129,0.08)]"
                     )}>
                       {isExpired ? "Plano Expirado" : "Plano Atual"}
                     </span>
@@ -243,31 +300,42 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                 )}
 
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className="text-lg">🧪</span>
-                  <h3 className={cn("text-[15px] font-bold", isExpired ? "text-red-700" : "text-slate-800")}>
+                  <span
+                    className="text-lg leading-none select-none"
+                    style={{ filter: "drop-shadow(0 1.5px 2px rgba(15, 23, 42, 0.14))" }}
+                  >
+                    🧪
+                  </span>
+                  <h3 className={cn("text-[15px] font-semibold tracking-[-0.015em]", isExpired ? "text-red-700" : "text-[#1E293B]")}>
                     Trial {isExpired ? "Expirado" : ""}
                   </h3>
                 </div>
                 
-                <p className={cn("mb-1.5 pr-16 text-[12px] font-medium leading-tight", 
-                  isExpired ? "text-slate-400" : (hasActivePremiumOrLifetime && !isCurrent) ? "text-slate-400" : "text-slate-500"
+                <p className={cn("mb-1.5 pr-16 text-[12px] font-medium leading-tight tracking-[-0.005em]", 
+                  isExpired ? "text-slate-400" : (hasActivePremiumOrLifetime && !isCurrent) ? "text-[#64748B]" : "text-[#64748B]"
                 )}>
                   {plan.description || "30 dias gratuitos."}
                 </p>
                 
                 <div className="flex items-center justify-between mt-auto">
-                  <span className={cn("font-extrabold flex items-baseline gap-0.5", 
-                    isExpired ? "text-slate-400" :
-                    isCurrent ? "text-[#1E3A8B] text-[24px]" : "text-slate-800"
-                  )}>
-                    <span className="text-[14px] opacity-80">R$</span>
-                    <span className={cn("tracking-tight", isCurrent && !isExpired ? "text-[26px]" : "text-[21px]")}>
+                  <span
+                    className={cn("font-bold flex items-baseline gap-0.5", 
+                      isExpired ? "text-slate-400" :
+                      isCurrent ? "text-[#1E3A8B]" : "text-[#1E293B]"
+                    )}
+                    style={{
+                      fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                      fontVariantNumeric: "proportional-nums",
+                    }}
+                  >
+                    <span className="text-[13.5px] font-semibold opacity-75">R$</span>
+                    <span className={cn("tracking-[-0.03em]", isCurrent && !isExpired ? "text-[25px]" : "text-[22px]")}>
                       {formatPrice(plan.price)}
                     </span>
                   </span>
                   
                   {isCurrent && isExpired && (
-                    <span className="text-[12.5px] font-medium text-[#5B6475] text-right max-w-[120px] leading-tight flex-shrink-0">
+                    <span className="text-[12px] font-medium text-[#5B6475] text-right max-w-[125px] leading-tight flex-shrink-0">
                       Seu período gratuito terminou.
                     </span>
                   )}
@@ -290,26 +358,50 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
               : premiumPeriod;
 
             return (
-              <div key="card-premium" className={cn(
-                "relative flex flex-col px-4 py-3 rounded-[16px] border transition-all min-h-[124px] animate-in fade-in slide-in-from-bottom-1 duration-200 ease-out delay-75 fill-mode-backwards",
-                isInferior || (isBlocked && !isCurrent)
-                  ? "opacity-[0.96] cursor-default bg-slate-50 border-slate-100 shadow-none" 
-                  : isExpired
-                    ? "bg-red-50/50 border-red-200/60 shadow-[0_2px_10px_rgba(239,68,68,0.05)]"
+              <div
+                key="card-premium"
+                className={cn(
+                  "relative flex flex-col px-4 py-3 rounded-[16px] transition-all min-h-[124px] animate-in fade-in slide-in-from-bottom-1 duration-200 ease-out delay-75 fill-mode-backwards",
+                  isInferior || (isBlocked && !isCurrent)
+                    ? "opacity-[0.97] cursor-default"
+                    : isExpired
+                      ? "bg-red-50/50 border border-red-200/60 shadow-[0_2px_10px_rgba(239,68,68,0.05)]"
+                      : ""
+                )}
+                style={
+                  isExpired
+                    ? undefined
                     : isHighlighted
-                      ? "bg-gradient-to-b from-[#355ea8] to-[#1E3A8B] border-[#81a1eb]/50 shadow-[0_8px_25px_rgba(30,58,139,0.18)]"
-                      : hasActivePremiumOrLifetime
-                        ? "opacity-[0.96] bg-slate-50 border-slate-100 shadow-none"
-                        : "bg-white border-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md"
-              )}>
+                      ? {
+                          background:
+                            "radial-gradient(circle at 22% 0%, rgba(147, 197, 253, 0.24), transparent 55%), linear-gradient(145deg, #2B62B8 0%, #1F4D9C 52%, #17387A 100%)",
+                          border: "1px solid rgba(191, 219, 254, 0.34)",
+                          boxShadow:
+                            "0 10px 26px -6px rgba(23, 56, 122, 0.30), 0 3px 8px rgba(23, 56, 122, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(15, 23, 42, 0.20)",
+                        }
+                      : {
+                          background: "linear-gradient(145deg, #FFFFFF 0%, #F7FAFE 100%)",
+                          border: "1px solid rgba(203, 219, 238, 0.78)",
+                          boxShadow:
+                            "0 3px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+                        }
+                }
+              >
                 {isCurrent && (
                   <div className="absolute top-3 right-3">
-                    <span className={cn(
-                      "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border",
-                      isExpired
-                        ? "bg-red-100 text-red-700 border-red-200"
-                        : "bg-amber-400 text-amber-900 border-amber-300 shadow-sm"
-                    )}>
+                    <span
+                      className={cn(
+                        "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border",
+                        isExpired
+                          ? "bg-red-100 text-red-700 border-red-200"
+                          : "text-[#78350F] border-amber-200/80 shadow-[0_2px_6px_rgba(245,158,11,0.28)]"
+                      )}
+                      style={
+                        !isExpired
+                          ? { background: "linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%)" }
+                          : undefined
+                      }
+                    >
                       {isExpired ? "Plano Expirado" : "Plano Atual"}
                     </span>
                   </div>
@@ -317,8 +409,13 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
 
                 <div className="flex items-center justify-between mb-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">💎</span>
-                    <h3 className={cn("text-[15px] font-bold", isHighlighted ? "text-white" : isExpired ? "text-red-700" : "text-slate-800")}>
+                    <span
+                      className="text-lg leading-none select-none"
+                      style={{ filter: "drop-shadow(0 1.5px 2px rgba(37, 99, 235, 0.20))" }}
+                    >
+                      💎
+                    </span>
+                    <h3 className={cn("text-[15px] font-semibold tracking-[-0.015em]", isHighlighted ? "text-white" : isExpired ? "text-red-700" : "text-[#1E293B]")}>
                       Premium {isExpired ? "Expirado" : ""}
                     </h3>
                   </div>
@@ -329,30 +426,38 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                       type="single"
                       value={premiumPeriod}
                       onValueChange={(v) => v && setPremiumPeriod(v as "monthly" | "yearly")}
-                      className={cn(
-                        "flex items-center justify-between p-1 rounded-full transition-all h-8 w-[130px] border",
-                        isHighlighted ? "bg-white/10 border-white/20" : "bg-white border-slate-200"
-                      )}
+                      className="flex items-center justify-between p-[3px] rounded-full transition-all h-8 w-[132px] border border-[#D4E2F3] bg-[#F1F6FC]/90"
+                      style={{
+                        boxShadow: "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.05), 0 1px 0 rgba(255, 255, 255, 0.9)",
+                      }}
                     >
                       <ToggleGroupItem
                         value="monthly"
-                        className={cn(
-                          "rounded-full flex-1 text-[11px] font-bold h-6 transition-all",
-                          isHighlighted
-                            ? "data-[state=on]:bg-white data-[state=on]:text-[#1E3A8B] text-white/70"
-                            : "data-[state=on]:bg-blue-600 data-[state=on]:text-white text-slate-500 hover:text-slate-700"
-                        )}
+                        className="rounded-full flex-1 text-[11px] font-semibold tracking-[-0.01em] h-6 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white"
+                        style={
+                          premiumPeriod === "monthly"
+                            ? {
+                                background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                                boxShadow:
+                                  "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                              }
+                            : undefined
+                        }
                       >
                         Mensal
                       </ToggleGroupItem>
                       <ToggleGroupItem
                         value="yearly"
-                        className={cn(
-                          "rounded-full flex-1 text-[11px] font-bold h-6 transition-all",
-                          isHighlighted
-                            ? "data-[state=on]:bg-white data-[state=on]:text-[#1E3A8B] text-white/70"
-                            : "data-[state=on]:bg-blue-600 data-[state=on]:text-white text-slate-500 hover:text-slate-700"
-                        )}
+                        className="rounded-full flex-1 text-[11px] font-semibold tracking-[-0.01em] h-6 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white"
+                        style={
+                          premiumPeriod === "yearly"
+                            ? {
+                                background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                                boxShadow:
+                                  "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                              }
+                            : undefined
+                        }
                       >
                         Anual
                       </ToggleGroupItem>
@@ -360,39 +465,51 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                   )}
                 </div>
                 
-                <p className={cn("text-[12px] font-medium mb-1 pr-4 leading-tight", 
-                  isHighlighted ? "text-white/80" : "text-slate-500"
+                <p className={cn("text-[12px] font-medium mb-1 pr-4 leading-tight tracking-[-0.005em]", 
+                  isHighlighted ? "text-white/85" : "text-[#64748B]"
                 )}>
                   {plan.description || (displayedPeriod === "yearly" ? "Acesso completo por 1 ano." : "Acesso completo por 1 mês.")}
                 </p>
 
                 <div className="mt-auto flex items-end justify-between pt-1">
                   <div className="flex flex-col gap-0.5">
-                    <span className={cn(
-                      "text-[11px] font-bold px-2 h-[22px] rounded-full border inline-flex items-center w-fit transition-opacity",
-                      (!isHighlighted && displayedPeriod === "yearly" && savingsValue > 0)
-                        ? "visible opacity-100"
-                        : "invisible opacity-0",
-                      isHighlighted
-                        ? "bg-emerald-400/20 text-emerald-300 border-emerald-400/30"
-                        : "bg-emerald-50 text-emerald-600 border-emerald-500/25"
-                    )}>
+                    <span
+                      className={cn(
+                        "text-[11px] font-semibold px-2 h-[22px] rounded-full border inline-flex items-center w-fit transition-opacity tracking-[-0.01em]",
+                        (!isHighlighted && displayedPeriod === "yearly" && savingsValue > 0)
+                          ? "visible opacity-100"
+                          : "invisible opacity-0",
+                        isHighlighted
+                          ? "bg-emerald-400/20 text-emerald-200 border-emerald-400/30"
+                          : "bg-emerald-50/90 text-[#15804D] border-emerald-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                      )}
+                      style={{
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontVariantNumeric: "proportional-nums",
+                      }}
+                    >
                       ↓ {formatPrice(savingsValue)}
                     </span>
                     
-                    <span className={cn("font-extrabold flex items-baseline gap-0.5", isHighlighted ? "text-white" : "text-slate-800")}>
-                      <span className="text-[14px] opacity-80">R$</span>
-                      <span className="text-[21px] tracking-tight">{formatPrice(plan.price)}</span>
-                      <span className="text-[11px] font-normal opacity-75 ml-0.5">
+                    <span
+                      className={cn("font-bold flex items-baseline gap-0.5", isHighlighted ? "text-white" : "text-[#1E293B]")}
+                      style={{
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontVariantNumeric: "proportional-nums",
+                      }}
+                    >
+                      <span className="text-[13.5px] font-semibold opacity-75">R$</span>
+                      <span className="text-[22px] tracking-[-0.03em]">{formatPrice(plan.price)}</span>
+                      <span className="text-[11px] font-medium opacity-70 ml-0.5">
                         /{displayedPeriod === "yearly" ? "ano" : "mês"}
                       </span>
                     </span>
                   </div>
                   
                   {isHighlighted ? (
-                    <div className="flex items-center justify-end gap-1 text-emerald-300 font-bold text-[11px] h-9 px-1">
+                    <div className="flex items-center justify-end gap-1.5 text-[#6EE7B7] font-semibold text-[11.5px] h-9 px-1">
                       <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={3} />
-                      <span className="leading-none mt-[1px] whitespace-nowrap">
+                      <span className="leading-none whitespace-nowrap">
                         Acesso Premium ativo
                       </span>
                     </div>
@@ -401,11 +518,20 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                       onClick={() => handleSelectPlan(plan)}
                       disabled={(isCurrent && !isExpired) || isInferior || isBlocked || loadingPlan === plan.code}
                       className={cn(
-                        "h-9 px-4 rounded-[10px] font-bold transition-all text-[14px]",
+                        "h-9 px-4 rounded-[10px] font-semibold tracking-[-0.01em] transition-all text-[13.5px]",
                         (isCurrent && !isExpired) || isInferior || isBlocked
-                          ? "bg-slate-100 text-slate-500 hover:bg-slate-100 cursor-default shadow-none border border-slate-200"
-                          : "bg-blue-600 text-white hover:bg-blue-700 active:scale-95 shadow-[0_4px_10px_rgba(37,99,235,0.3)] hover:scale-[1.03]"
+                          ? "bg-[#EEF3F9] text-[#64748B] hover:bg-[#EEF3F9] cursor-default shadow-none border border-[#DCE5F0]"
+                          : "text-white border-none hover:-translate-y-[0.5px] active:scale-[0.98]"
                       )}
+                      style={
+                        !((isCurrent && !isExpired) || isInferior || isBlocked)
+                          ? {
+                              background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                              boxShadow:
+                                "0 3px 10px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                            }
+                          : undefined
+                      }
                     >
                       {loadingPlan === plan.code ? (
                         <>
@@ -430,52 +556,83 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
             const isHighlighted = isCurrent && !isExpired;
 
             return (
-              <div key={plan.code} className={cn(
-                "relative flex flex-col px-4 py-3 rounded-[16px] border transition-all min-h-[124px] animate-in fade-in slide-in-from-bottom-1 duration-200 ease-out delay-150 fill-mode-backwards",
-                isBlocked && !isCurrent
-                  ? "opacity-[0.96] cursor-default bg-slate-50 border-slate-100 shadow-none" 
-                  : isHighlighted
-                    ? "bg-gradient-to-b from-[#355ea8] to-[#1E3A8B] border-[#81a1eb]/50 shadow-[0_8px_25px_rgba(30,58,139,0.18)]"
-                    : hasActivePremiumOrLifetime
-                      ? "opacity-[0.96] bg-slate-50 border-slate-100 shadow-none"
-                      : "bg-white border-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md"
-              )}>
+              <div
+                key={plan.code}
+                className={cn(
+                  "relative flex flex-col px-4 py-3 rounded-[16px] transition-all min-h-[124px] animate-in fade-in slide-in-from-bottom-1 duration-200 ease-out delay-150 fill-mode-backwards",
+                  isBlocked && !isCurrent ? "opacity-[0.96] cursor-default" : ""
+                )}
+                style={
+                  isHighlighted
+                    ? {
+                        background:
+                          "radial-gradient(circle at 22% 0%, rgba(147, 197, 253, 0.24), transparent 55%), linear-gradient(145deg, #2B62B8 0%, #1F4D9C 52%, #17387A 100%)",
+                        border: "1px solid rgba(191, 219, 254, 0.34)",
+                        boxShadow:
+                          "0 10px 26px -6px rgba(23, 56, 122, 0.32), 0 3px 8px rgba(23, 56, 122, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(15, 23, 42, 0.20)",
+                      }
+                    : {
+                        background: "linear-gradient(145deg, #FFFFFF 0%, #F7FAFE 100%)",
+                        border: "1px solid rgba(203, 219, 238, 0.78)",
+                        boxShadow:
+                          "0 3px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+                      }
+                }
+              >
                 {isCurrent && (
                   <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border bg-amber-400 text-amber-900 border-amber-300 shadow-sm">
+                    <span
+                      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border border-amber-200/80 text-[#78350F] tracking-[-0.01em]"
+                      style={{
+                        background: "linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%)",
+                        boxShadow:
+                          "0 2px 6px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
+                      }}
+                    >
                       Plano Atual
                     </span>
                   </div>
                 )}
 
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className="text-lg flex items-center">👑</span>
-                  <h3 className={cn("text-[15px] font-bold flex items-center", isHighlighted ? "text-white" : "text-slate-800")}>
+                  <span
+                    className="text-lg flex items-center leading-none select-none"
+                    style={{ filter: "drop-shadow(0 1.5px 2px rgba(15, 23, 42, 0.22))" }}
+                  >
+                    👑
+                  </span>
+                  <h3 className={cn("text-[15.5px] font-semibold tracking-[-0.015em] flex items-center", isHighlighted ? "text-white" : "text-[#1E293B]")}>
                     Vitalício
                   </h3>
                   {!isCurrent && !isBlocked && (
-                    <span className="ml-1 inline-flex items-center px-2 py-0.5 rounded-[6px] text-[10px] font-bold bg-amber-50 text-amber-600 border border-amber-200 shadow-[0_1px_2px_rgba(245,158,11,0.05)] leading-none h-[22px]">
+                    <span className="ml-1 inline-flex items-center px-2 py-0.5 rounded-[6px] text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 shadow-[0_1px_2px_rgba(245,158,11,0.06)] leading-none h-[22px]">
                       ⭐ Recomendado
                     </span>
                   )}
                 </div>
                 
-                <p className={cn("mb-1.5 pr-16 text-[11px] font-normal leading-snug", 
-                  isHighlighted ? "text-white/80" : "text-slate-500"
+                <p className={cn("mb-1.5 pr-16 text-[12px] font-medium leading-snug tracking-[-0.005em]", 
+                  isHighlighted ? "text-blue-100/90" : "text-[#64748B]"
                 )}>
                   {plan.description || "Pagamento único com acesso permanente."}
                 </p>
                 
                 <div className="flex items-center justify-between mt-auto">
-                  <span className={cn("font-extrabold flex items-baseline gap-0.5", isHighlighted ? "text-white" : "text-slate-800")}>
-                    <span className="text-[14px] opacity-80">R$</span>
-                    <span className="text-[21px] tracking-tight">{formatPrice(plan.price)}</span>
+                  <span
+                    className={cn("font-bold flex items-baseline gap-0.5", isHighlighted ? "text-white" : "text-[#1E293B]")}
+                    style={{
+                      fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                      fontVariantNumeric: "proportional-nums",
+                    }}
+                  >
+                    <span className="text-[13.5px] font-semibold opacity-80">R$</span>
+                    <span className="text-[22px] tracking-[-0.03em]">{formatPrice(plan.price)}</span>
                   </span>
                   
                   {isHighlighted ? (
-                    <div className="flex items-center justify-end gap-1 text-emerald-300 font-bold text-[11px] h-8 px-1">
+                    <div className="flex items-center justify-end gap-1.5 text-[#6EE7B7] font-semibold text-[11.5px] h-8 px-1">
                       <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={3} />
-                      <span className="leading-none mt-[1px] whitespace-nowrap">
+                      <span className="leading-none whitespace-nowrap">
                         Acesso vitalício ativo
                       </span>
                     </div>
@@ -484,11 +641,20 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                       onClick={() => handleSelectPlan(plan)}
                       disabled={isCurrent || isBlocked || loadingPlan === plan.code}
                       className={cn(
-                        "h-9 px-4 rounded-[10px] font-bold transition-all text-[14px]",
+                        "h-9 px-4 rounded-[10px] font-semibold tracking-[-0.01em] transition-all text-[13.5px]",
                         isCurrent || isBlocked
-                          ? "bg-slate-100 text-slate-500 hover:bg-slate-100 cursor-default shadow-none border border-slate-200"
-                          : "bg-blue-600 text-white hover:bg-blue-700 active:scale-95 shadow-[0_4px_10px_rgba(37,99,235,0.3)] hover:scale-[1.03]"
+                          ? "bg-[#EEF3F9] text-[#64748B] hover:bg-[#EEF3F9] cursor-default shadow-none border border-[#DCE5F0]"
+                          : "text-white border-none hover:-translate-y-[0.5px] active:scale-[0.98]"
                       )}
+                      style={
+                        !(isCurrent || isBlocked)
+                          ? {
+                              background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                              boxShadow:
+                                "0 3px 10px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                            }
+                          : undefined
+                      }
                     >
                       {loadingPlan === plan.code ? (
                         <>
@@ -504,15 +670,18 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
           })()}
         </div>
         
-        <div className="mt-0 pt-2 border-t border-slate-100/80 flex flex-col items-center pb-0">
+        <div className="mt-0.5 pt-2.5 border-t border-[#DCE7F5]/80 flex flex-col items-center pb-0">
           <div className="flex items-center justify-center gap-1 flex-wrap text-center">
-            <span className="text-[11.5px] text-slate-500 font-medium">
+            <span className="text-[11.5px] text-[#64748B] font-medium tracking-[-0.005em]">
               Obrigado por apoiar o desenvolvimento do
             </span>
             <div className="flex items-center gap-1">
-              <img src="/icons/logo.png" alt="Logo" className="w-3.5 h-3.5 object-contain opacity-90" />
-              <span className="font-extrabold text-[12.5px] tracking-tight text-[#1675CC]" style={{ fontFamily: "'Inter', sans-serif" }}>
-                <span className="app-brand-title">Minhas Finança</span><span className="app-brand-dollar font-medium">$</span>
+              <img src="/icons/logo.png" alt="Logo" className="w-3.5 h-3.5 object-contain opacity-95" />
+              <span
+                className="font-bold text-[12.5px] tracking-[-0.015em] text-[#1675CC]"
+                style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+              >
+                <span className="app-brand-title">Minhas Finança</span><span className="app-brand-dollar font-semibold">$</span>
               </span>
             </div>
           </div>

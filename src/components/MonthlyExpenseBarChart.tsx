@@ -1,9 +1,9 @@
 import React, { useMemo } from "react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Cell } from "recharts"; // Removido Tooltip
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts";
 import { Tables } from "@/integrations/supabase/types";
 import { format, subMonths, getMonth, getYear } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 interface MonthlyExpenseBarChartProps {
   expenseInstallments: (Tables<'despesas_parcelas'> & { despesas: Pick<Tables<'despesas'>, 'categoria_id'> | null })[];
@@ -12,6 +12,7 @@ interface MonthlyExpenseBarChartProps {
   onMonthClick: (date: Date) => void; // NOVA PROP
   getMonthlyExpensesFn?: (monthStr: string) => number; // Centralized function
   isMonthProjectedFn?: (monthStr: string) => boolean; // Projected month check
+  premiumStyle?: boolean;
 }
 
 export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
@@ -21,6 +22,7 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
   onMonthClick, // NOVA PROP
   getMonthlyExpensesFn,
   isMonthProjectedFn,
+  premiumStyle = false,
 }) => {
   const chartData = useMemo(() => {
     const dataMap: { [key: string]: { month: string; expenses: number; fullDate: Date; isCurrentMonth: boolean; isProjected: boolean } } = {};
@@ -64,7 +66,7 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
   return (
     <ResponsiveContainer width="100%" height="100%" minHeight={isMobile ? 120 : 140}>
       <BarChart data={chartData} margin={{ top: 25, right: 0, left: 0, bottom: 0 }} barCategoryGap="15%">
-        <CartesianGrid vertical={false} stroke="#cbd5e1" strokeDasharray="3 3" opacity={0.6} />
+        <CartesianGrid vertical={false} stroke="#cbd5e1" strokeDasharray="3 3" opacity={premiumStyle ? 0.42 : 0.6} />
         <XAxis
           dataKey="month"
           height={24}
@@ -74,7 +76,9 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
           tick={({ x, y, payload }) => {
             const entry = chartData[payload.index];
             const isCurrentMonth = entry.isCurrentMonth;
-            const color = isCurrentMonth ? "#b91c1c" : "#4B5563";
+            const color = premiumStyle
+              ? (isCurrentMonth ? "#C83743" : "#64748B")
+              : (isCurrentMonth ? "#b91c1c" : "#4B5563");
             
             return (
               <g>
@@ -86,9 +90,9 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
                   fill={color}
                   style={{ 
                     fontSize: isMobile ? "10px" : "11px", 
-                    fontWeight: 700, 
+                    fontWeight: premiumStyle ? (isCurrentMonth ? 700 : 500) : 700, 
                     cursor: "pointer", 
-                    fontFamily: "Inter, sans-serif"
+                    fontFamily: premiumStyle ? "'Plus Jakarta Sans', 'Inter', sans-serif" : "Inter, sans-serif"
                   }}
                   onClick={() => onMonthClick(entry.fullDate)}
                 >
@@ -115,12 +119,76 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
             const newHeight = height;
             const newY = y;
             
-            const r = Math.min(4, newHeight / 2); // Reverted radius
+            const r = Math.min(premiumStyle ? 5 : 4, newHeight / 2);
             const path = `M${x},${newY + r} A${r},${r} 0 0,1 ${x + r},${newY} L${x + width - r},${newY} A${r},${r} 0 0,1 ${x + width},${newY + r} L${x + width},${newY + newHeight - r} A${r},${r} 0 0,1 ${x + width - r},${newY + newHeight} L${x + r},${newY + newHeight} A${r},${r} 0 0,1 ${x},${newY + newHeight - r} Z`;
+
+            if (premiumStyle) {
+              const gradientId = `barGrad-exp-prem-${isCurrentMonth ? 'act' : 'inact'}`;
+              const sheenGradId = `barSheen-exp-prem-${isCurrentMonth ? 'act' : 'inact'}`;
+              const strokeGradId = `strokeGrad-exp-prem-${isCurrentMonth ? 'act' : 'inact'}`;
+              const patternId = `pattern-projected-exp-prem-${isCurrentMonth ? 'sel' : 'unsel'}`;
+
+              return (
+                <g>
+                  <defs>
+                    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                      {isCurrentMonth ? (
+                        <>
+                          <stop offset="0%" stopColor="#F2636D" stopOpacity={0.98} />
+                          <stop offset="50%" stopColor="#DF3F4C" stopOpacity={0.98} />
+                          <stop offset="100%" stopColor="#C22936" stopOpacity={1} />
+                        </>
+                      ) : (
+                        <>
+                          <stop offset="0%" stopColor="#F8A6AD" stopOpacity={payload.isProjected ? 0.50 : 0.72} />
+                          <stop offset="52%" stopColor="#F07F89" stopOpacity={payload.isProjected ? 0.44 : 0.68} />
+                          <stop offset="100%" stopColor="#E5626E" stopOpacity={payload.isProjected ? 0.38 : 0.65} />
+                        </>
+                      )}
+                    </linearGradient>
+                    <linearGradient id={sheenGradId} x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity={isCurrentMonth ? 0.22 : 0.18} />
+                      <stop offset="38%" stopColor="#FFFFFF" stopOpacity={0.04} />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity={0} />
+                    </linearGradient>
+                    <linearGradient id={strokeGradId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity={isCurrentMonth ? 0.72 : 0.62} />
+                      <stop offset="45%" stopColor="#FFFFFF" stopOpacity={0.18} />
+                      <stop offset="100%" stopColor={isCurrentMonth ? "#E04854" : "#F8A6AD"} stopOpacity={0.18} />
+                    </linearGradient>
+                    <pattern id={patternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      {isCurrentMonth ? (
+                        <>
+                          <rect width="6" height="6" fill="#FEE2E2" fillOpacity="0.88" />
+                          <rect width="3" height="6" fill="#DC2626" fillOpacity="0.88" />
+                        </>
+                      ) : (
+                        <>
+                          <rect width="6" height="6" fill="#FFF1F2" fillOpacity="0.5" />
+                          <rect width="3" height="6" fill="#F46B74" fillOpacity="0.9" />
+                        </>
+                      )}
+                    </pattern>
+                  </defs>
+                  {payload.isProjected ? (
+                    isCurrentMonth ? (
+                      <path d={path} fill={`url(#${patternId})`} stroke="#DC2626" strokeWidth="1.5" />
+                    ) : (
+                      <path d={path} fill={`url(#${patternId})`} stroke="#F46B74" strokeWidth="1.25" strokeDasharray="3 3" />
+                    )
+                  ) : (
+                    <>
+                      <path d={path} fill={`url(#${gradientId})`} />
+                      <path d={path} fill={`url(#${sheenGradId})`} stroke={`url(#${strokeGradId})`} strokeWidth="1" />
+                    </>
+                  )}
+                </g>
+              );
+            }
 
             let gradientColors = { start: "#fecaca", end: "#ef4444" };
             if (isCurrentMonth) {
-               gradientColors = { start: "#ef4444", end: "#b91c1c" };
+              gradientColors = { start: "#ef4444", end: "#b91c1c" };
             }
 
             const gradientId = `barGrad-exp-${isCurrentMonth ? 'act' : 'inact'}`;

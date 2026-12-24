@@ -11,7 +11,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { User } from "@supabase/supabase-js";
 import { Database } from "@/integrations/supabase/types";
 import { Button } from "@/components/ui/button";
-import { SquarePen, Trash2, Check, Clock } from "lucide-react";
+import { SquarePen, Trash2, Check, Clock, TrendingDown, TrendingUp } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -332,12 +332,12 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
       const fp = transaction.forma_pagamento;
       if (fp === "cartao") {
         const cartao = cartoes.find(c => c.id === transaction.cartao_id);
-        return { icon: "💳", name: cartao ? cartao.nome : "Cartão" };
-      } else if (fp === "pix") return { icon: "🪙", name: "Pix" };
-      else if (fp === "dinheiro" || fp === "cash") return { icon: "💵", name: "Dinheiro" };
-      else if (fp === "boleto") return { icon: "🧾", name: "Boleto" };
-      else if (fp === "debit") return { icon: "💳", name: "Débito" };
-      else if (fp === "credit") return { icon: "💳", name: "Crédito" };
+        return { icon: cartao ? getCardEmoji(cartao) : "💳", isCard: true, name: cartao ? cartao.nome : "Cartão" };
+      } else if (fp === "pix") return { icon: "🪙", isCard: false, name: "Pix" };
+      else if (fp === "dinheiro" || fp === "cash") return { icon: "💵", isCard: false, name: "Dinheiro" };
+      else if (fp === "boleto") return { icon: "🧾", isCard: false, name: "Boleto" };
+      else if (fp === "debit") return { icon: "💳", isCard: false, name: "Débito" };
+      else if (fp === "credit") return { icon: "💳", isCard: true, name: "Crédito" };
       else if (fp) {
         const name = fp.charAt(0).toUpperCase() + fp.slice(1);
         let icon = "💳";
@@ -346,9 +346,9 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
         else if (lowerName.includes("dinheiro") || lowerName.includes("cash")) icon = "💵";
         else if (lowerName.includes("boleto")) icon = "🧾";
         else if (lowerName.includes("transferencia") || lowerName.includes("transferência")) icon = "🏦";
-        return { icon, name };
+        return { icon, isCard: false, name };
       }
-      return { icon: "", name: "" };
+      return { icon: "", isCard: false, name: "" };
     })();
 
     const dIsFixo = transaction.tipo_pagamento === "fixo";
@@ -358,7 +358,7 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
       if (dIsParcelado) {
         const current = String(transaction.installmentNumber).padStart(2, '0');
         const total = String(transaction.totalInstallments).padStart(2, '0');
-        return `${current}/${total}`;
+        return `Parcela ${current} de ${total}`;
       }
       return "Avulsa";
     })();
@@ -368,8 +368,9 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
   return (
     <div
       onClick={() => onEditTransaction(transaction)}
+      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
       className={cn(
-        "group cursor-pointer bg-white rounded-[12px] border border-[#E7EDF5] shadow-[0_2px_10px_rgba(15,23,42,0.04)] mb-[6px] transition-all hover:shadow-[0_4px_16px_rgba(15,23,42,0.07)] hover:border-[#D5DDE8] active:scale-[0.995]",
+        "group cursor-pointer bg-white rounded-[14px] border border-[#DCE8F7] shadow-[0_3px_12px_-3px_rgba(36,107,192,0.08),0_1px_3px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)] mb-[6px] transition-colors duration-150 ease-out hover:bg-[#F3F7FE] hover:border-t-[#D5E4FA] hover:border-r-[#D5E4FA] hover:border-b-[#D5E4FA] antialiased",
         transaction.type === "income"
           ? "border-l-[3px] border-l-[#10B981]/60"
           : "border-l-[3px] border-l-[#F43F5E]/60"
@@ -379,42 +380,46 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
 
         {/* COL 1 — Data (14%) */}
         <div className="flex flex-col w-[13%] shrink-0">
-          <span className="text-[13px] font-semibold text-slate-700 leading-tight">{dFormattedDate}</span>
-          <span className="text-[11px] text-slate-400 font-normal mt-[3px] leading-none">{dWeekday}</span>
+          <span className="text-[14.5px] font-semibold text-[#334155] leading-tight tracking-[-0.015em] tabular-nums">{dFormattedDate}</span>
+          <span className="text-[11.5px] text-[#94A3B8] font-normal mt-[5px] leading-none">{dWeekday}</span>
         </div>
 
         {/* COL 2 — Tipo badge (10%) — logo após a data */}
         <div className="flex items-center justify-start w-[10%] shrink-0">
           <div className={cn(
-            "inline-flex items-center justify-center px-[10px] py-[4px] rounded-full text-[10px] font-bold uppercase tracking-wider border",
+            "inline-flex items-center justify-center gap-1 px-[10px] py-[4px] rounded-full text-[10px] font-bold uppercase tracking-wider border",
             transaction.type === "income"
               ? "bg-[#ECFDF5] text-[#059669] border-[#A7F3D0]"
               : "bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]"
           )}>
-            {transaction.type === "income" ? "Receita" : "Despesa"}
+            {transaction.type === "income" ? (
+              <TrendingUp className="h-[11.5px] w-[11.5px] text-[#059669] shrink-0" strokeWidth={2.5} />
+            ) : (
+              <TrendingDown className="h-[11.5px] w-[11.5px] text-[#DC2626] shrink-0" strokeWidth={2.5} />
+            )}
+            <span>{transaction.type === "income" ? "Receita" : "Despesa"}</span>
           </div>
         </div>
 
-        {/* COL 3 — Categoria/Subcategoria (17%) */}
-        <div className="flex items-center gap-2.5 w-[17%] shrink-0">
-          {/* Área invisível do ícone da subcategoria para manter alinhamento */}
+        {/* COL 3 — Categoria/Subcategoria (21%) */}
+        <div className="flex items-center gap-3 w-[21%] shrink-0">
           <div
-            className="h-[34px] w-[34px] flex items-center justify-center shrink-0"
+            className="h-[36px] w-[36px] flex items-center justify-center shrink-0"
           >
             <DynamicIcon
               name={categoryIcon || (transaction.type === 'income' ? 'TrendingUp' : 'TrendingDown')}
-              className="w-6 h-6 text-[22px] opacity-90"
+              className="w-[30px] h-[30px] text-[28px] leading-none object-contain opacity-95"
               style={{ color: categoryColor }}
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-[13px] font-semibold text-slate-800 leading-tight truncate">{categoryName}</span>
+            <span className="text-[13.5px] font-semibold text-[#1E293B] leading-tight truncate">{categoryName}</span>
             {dPaymentType && (
               <span className={cn(
-                "text-[11px] font-medium mt-[2px] leading-none",
+                "text-[13.5px] font-normal mt-[4px] leading-none truncate",
                 dIsFixo ? "text-[#FF8888]/90" :
-                dIsParcelado ? "text-purple-500/90" :
-                "text-slate-400"
+                dIsParcelado ? "text-purple-500/90 tabular-nums" :
+                "text-[#64748B]"
               )}>
                 {dPaymentType}
               </span>
@@ -422,23 +427,45 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           </div>
         </div>
 
-        {/* COL 4 — Descrição (dominante, flex-1 ~24%) */}
+        {/* COL 4 — Descrição + Forma de Pagamento (dominante, flex-1 ~28%) */}
         <div className="flex flex-col flex-1 min-w-0 px-2">
-          <span className="text-[13px] font-medium text-slate-700 leading-tight truncate">
+          <span className="text-[13.5px] font-semibold text-[#334155] leading-tight truncate">
             {transaction.description || categoryName}
           </span>
-          {transaction.description && (
-            <span className="text-[11px] text-slate-400 font-normal truncate mt-[3px] leading-none">
-              {categoryName}
-            </span>
+          {(dPaymentDetails.name || dPaymentDetails.icon) && (
+            <div className="flex items-center gap-1.5 mt-[4px] min-w-0">
+              {dPaymentDetails.isCard ? (
+                <span className="inline-flex items-center justify-center w-[16px] h-[16px] shrink-0">
+                  <DynamicIcon
+                    name={dPaymentDetails.icon}
+                    className="w-[16px] h-[16px] object-contain text-[14px] leading-none"
+                  />
+                </span>
+              ) : (
+                dPaymentDetails.icon && (
+                  <span className="text-[13.5px] leading-none shrink-0 select-none">
+                    {dPaymentDetails.icon}
+                  </span>
+                )
+              )}
+              {dPaymentDetails.name && (
+                <span className="text-[13.5px] text-[#64748B] font-normal leading-none truncate">
+                  {dPaymentDetails.name}
+                </span>
+              )}
+            </div>
           )}
         </div>
 
-        {/* COL 5 — Valor + Status (13%) */}
-        <div className="flex flex-col items-end w-[13%] shrink-0">
+        {/* COL 5 — Valor + Status (16%) */}
+        <div className="flex flex-col items-end w-[16%] shrink-0">
           <span className={cn(
-            "text-[15px] font-bold tracking-tight leading-tight",
-            transaction.type === 'income' ? "text-[#059669]" : "text-[#DC2626]"
+            "text-[15.5px] font-semibold tracking-[-0.015em] leading-tight tabular-nums",
+            transaction.type === 'income'
+              ? "text-[#059669]"
+              : transaction.status === "Recebida"
+                ? "text-[#263445]"
+                : "text-[#DC2626]"
           )}>
             {formatCurrency(transaction.amount, true)}
           </span>
@@ -462,7 +489,7 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
               )}
             </div>
             <span className={cn(
-              "text-[11px] font-medium leading-none whitespace-nowrap",
+              "text-[11.5px] font-medium leading-none whitespace-nowrap",
               transaction.status === "Recebida" ? "text-[#10B955]" : "text-[#2876B8]"
             )}>
               {transaction.status === "Recebida"
@@ -472,17 +499,7 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
           </div>
         </div>
 
-        {/* COL 6 — Forma de Pagamento (11%) */}
-        <div className="flex flex-col items-center w-[11%] shrink-0">
-          {dPaymentDetails.icon && (
-            <span className="text-[15px] leading-none mb-[3px]">{dPaymentDetails.icon}</span>
-          )}
-          <span className="text-[11px] text-slate-500 font-medium leading-none truncate max-w-full text-center">
-            {dPaymentDetails.name || "-"}
-          </span>
-        </div>
-
-        {/* COL 7 — Ações (12%) */}
+        {/* COL 6 — Ações (12%) */}
         <div className="flex items-center justify-center w-[12%] shrink-0 pl-2" onClick={(e) => e.stopPropagation()}>
           <Button
             variant="ghost"
@@ -491,9 +508,9 @@ const TransactionRow: React.FC<TransactionRowProps> = ({
               e.stopPropagation();
               onEditTransaction(transaction);
             }}
-            className="h-[34px] px-4 text-slate-500 hover:text-[#1E3A8B] hover:bg-blue-50/80 rounded-lg text-[12px] font-semibold gap-1.5 transition-colors border border-transparent hover:border-blue-100"
+            className="h-[32px] px-3.5 bg-[#EFF6FF] hover:bg-[#E1EEFF] text-[#326CB5] hover:text-[#24599E] rounded-[10px] text-[12px] font-semibold gap-1.5 transition-colors duration-200 border border-[#CFE0FA] hover:border-[#B8D2F7] shadow-[0_1px_2px_rgba(50,108,181,0.06)]"
           >
-            <SquarePen className="h-3.5 w-3.5" />
+            <SquarePen className="h-3.5 w-3.5 text-[#326CB5]" strokeWidth={2.2} />
             Editar
           </Button>
         </div>

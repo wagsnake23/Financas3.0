@@ -402,7 +402,7 @@ export default function Despesas() {
             <div
               className="!fixed top-[calc(3.5rem+env(safe-area-inset-top))] left-0 right-0 pt-0 pb-0 bottom-0 overflow-hidden z-30 !pl-[14px] !pr-[14px] bg-transparent"
             >
-              <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden pb-0 px-0 pt-1">
+              <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden pb-0 px-0 pt-[7px]">
                 <div className="flex flex-col gap-6 pb-6 px-0">
                   <div
                     className="nova-despesa-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden"
@@ -443,29 +443,30 @@ export default function Despesas() {
                       }}
                     />
 
-                    <div style={{ position: "relative", zIndex: 1 }}>
-                    <div className="flex justify-between items-start mb-3">
+                    <div style={{ position: "relative", zIndex: 1, fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
+                    <div className="flex justify-between items-start mb-[15px]">
                       <div className="flex items-start gap-3">
                         <Button
                           variant="ghost"
-                          className="w-9 h-9 p-0 flex items-center justify-center cursor-pointer rounded-xl border-none shadow-none transition-all hover:scale-105 active:scale-90 shrink-0 mt-0"
+                          className="w-9 h-9 p-0 flex items-center justify-center cursor-pointer rounded-xl shadow-none transition-all hover:scale-105 active:scale-90 shrink-0 mt-0"
                           style={{
-                            background: "linear-gradient(180deg, #F0646B 0%, #E6535B 55%, #D9434D 100%)",
-                            boxShadow: "0 2px 6px rgba(217, 67, 77, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                            background: "linear-gradient(180deg, #EE5E65 0%, #DF4A53 55%, #D53F49 100%)",
+                            border: "1px solid rgba(190, 42, 54, 0.24)",
+                            boxShadow: "none",
                           }}
                           onClick={() => navigate("/lancamentos?type=expense")}
                         >
                           <DynamicIcon
                             name="TrendingDown"
                             className="h-[18px] w-[18px] !text-white"
-                            strokeWidth={3}
+                            strokeWidth={2.5}
                           />
                         </Button>
                         <div className="flex flex-col -translate-y-[4px]">
-                          <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#D9434D]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          <h1 className="font-bold tracking-[-0.02em] -mt-0.5 text-[20px] text-[#D9434D] antialiased" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                             Nova Despesa
                           </h1>
-                          <p className="-mt-0.5" style={{ fontSize: "12px", fontWeight: 500, color: "#64748B", lineHeight: "16px" }}>
+                          <p className="-mt-0.5 antialiased" style={{ fontSize: "12px", fontWeight: 500, color: "#64748B", lineHeight: "16px", fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                             Registre seus gastos
                           </p>
                         </div>

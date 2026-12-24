@@ -157,7 +157,7 @@ export const AddCardDialog: React.FC<AddCardDialogProps> = ({ user, onCardAdded,
       )}
 
       <Dialog open={dialogAddCartaoOpen} onOpenChange={setDialogAddCartaoOpen}>
-      <DialogContent className={cn(
+      <DialogContent aria-describedby={undefined} className={cn(
         isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 !pb-[8px]" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[11px]",
         "shadow-none border-none bg-[#F1F3F6] novo-cartao-modal"
       )}

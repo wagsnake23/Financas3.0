@@ -348,6 +348,12 @@ export default function Receitas() {
     }
   };
 
+  const green3DStyle: React.CSSProperties = {
+    background: "linear-gradient(180deg, #20B978 0%, #078A50 100%)",
+    border: "none",
+    boxShadow: "0 1px 2px rgba(7, 138, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(5, 86, 50, 0.18)",
+  };
+
   const oneOffFormContent = (
     <>
       <form
@@ -365,54 +371,70 @@ export default function Receitas() {
             <ToggleGroupItem
               value="avulsa"
               className={cn(
-                "btn-3d flex-1 rounded-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20A66A]/45 focus-visible:ring-offset-1",
+                "flex-1 rounded-xl flex items-center justify-center transition-all duration-200 !opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20A66A]/45 focus-visible:ring-offset-1 antialiased",
                 !isRecurring
-                  ? "!text-white font-bold border-none"
-                  : "toggle-btn-inset toggle-btn-inset-green !text-[#64748B] font-semibold",
-                isMobile && "!h-[39px] py-0.5 text-sm"
+                  ? "!text-white font-semibold tracking-[-0.01em] border-none hover:-translate-y-[0.5px] active:translate-y-[0.5px]"
+                  : "!bg-white !text-[#475569] font-medium tracking-[-0.01em] hover:!bg-[#F8FAFC] hover:!border-[#C7DFD3]",
+                isMobile ? "!h-[39px] py-0.5 text-sm" : "text-[14.5px]"
               )}
               style={!isRecurring
                 ? {
-                    "--cor-topo": "#20B978",
-                    "--cor-base": "#159B62",
-                    boxShadow: "0 3px 8px rgba(21, 155, 98, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(7, 138, 80, 0.24)",
+                    ...green3DStyle,
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    opacity: 1,
                   } as any
-                : undefined
+                : {
+                    background: "#FFFFFF",
+                    border: "1px solid #E2EAF4",
+                    borderTopColor: "#D7E2F0",
+                    boxShadow: "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.03)",
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    opacity: 1,
+                  } as any
               }
             >
               <DynamicIcon
                 name="Zap"
                 className={cn(
-                  "mr-2 h-4 w-4 transition-colors",
+                  "mr-2 h-4 w-4 transition-colors shrink-0",
                   !isRecurring ? "!text-white" : "!text-[#94A3B8]"
                 )}
+                strokeWidth={2.2}
               />{" "}
               Avulsa
             </ToggleGroupItem>
             <ToggleGroupItem
               value="recorrente"
               className={cn(
-                "btn-3d flex-1 rounded-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20A66A]/45 focus-visible:ring-offset-1",
+                "flex-1 rounded-xl flex items-center justify-center transition-all duration-200 !opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20A66A]/45 focus-visible:ring-offset-1 antialiased",
                 isRecurring
-                  ? "!text-white font-bold border-none"
-                  : "toggle-btn-inset toggle-btn-inset-green !text-[#64748B] font-semibold",
-                isMobile && "!h-[39px] py-0.5 text-sm"
+                  ? "!text-white font-semibold tracking-[-0.01em] border-none hover:-translate-y-[0.5px] active:translate-y-[0.5px]"
+                  : "!bg-white !text-[#475569] font-medium tracking-[-0.01em] hover:!bg-[#F8FAFC] hover:!border-[#C7DFD3]",
+                isMobile ? "!h-[39px] py-0.5 text-sm" : "text-[14.5px]"
               )}
               style={isRecurring
                 ? {
-                    "--cor-topo": "#20B978",
-                    "--cor-base": "#159B62",
-                    boxShadow: "0 3px 8px rgba(21, 155, 98, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(7, 138, 80, 0.24)",
+                    ...green3DStyle,
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    opacity: 1,
                   } as any
-                : undefined
+                : {
+                    background: "#FFFFFF",
+                    border: "1px solid #E2EAF4",
+                    borderTopColor: "#D7E2F0",
+                    boxShadow: "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.03)",
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    opacity: 1,
+                  } as any
               }
             >
               <DynamicIcon
                 name="Repeat"
                 className={cn(
-                  "mr-2 h-4 w-4 transition-colors",
+                  "mr-2 h-4 w-4 transition-colors shrink-0",
                   isRecurring ? "!text-white" : "!text-[#94A3B8]"
                 )}
+                strokeWidth={2.2}
               />{" "}
               Recorrente
             </ToggleGroupItem>
@@ -462,11 +484,12 @@ export default function Receitas() {
                 </Button>
               </PopoverTrigger>
               <PopoverContent
-                className="p-0 rounded-2xl shadow-xl w-[--radix-popover-trigger-width] bg-white border border-slate-100 !backdrop-blur-none"
+                className="p-0 rounded-2xl shadow-xl w-[--radix-popover-trigger-width] bg-white border border-slate-100 !backdrop-blur-none overflow-hidden"
                 align="start"
+                collisionPadding={12}
               >
-                <div className="flex flex-col max-h-[320px]">
-                  <div className="hidden md:flex items-center border-b border-slate-100 px-3 shrink-0">
+                <div className="flex flex-col">
+                  <div className="hidden md:flex items-center border-b border-slate-100 px-3 shrink-0 bg-white">
                     <span className="text-sm mr-2 opacity-70">🔎</span>
                     <input
                       className="flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-slate-400 disabled:cursor-not-allowed disabled:opacity-50"
@@ -475,7 +498,13 @@ export default function Receitas() {
                       onChange={(e) => setSearchQuery(e.target.value)}
                     />
                   </div>
-                  <div className="overflow-y-auto p-1.5 scroll-smooth no-scrollbar">
+                  <div
+                    className={cn(
+                      "overflow-y-auto p-1.5 scroll-smooth",
+                      isMobile && "no-scrollbar"
+                    )}
+                    style={{ maxHeight: isMobile ? "279px" : "490px" }}
+                  >
                     {(() => {
                       const normalizedQuery = searchQuery.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                       const filtered = incomeSubcategories.filter(cat => {
@@ -492,7 +521,8 @@ export default function Receitas() {
                           <div
                             key={tipo.id}
                             className={cn(
-                              "relative flex w-full select-none items-center rounded-xl px-2.5 py-1 text-sm outline-none cursor-pointer transition-colors mb-0.5 last:mb-0",
+                              "relative flex w-full select-none items-center rounded-xl px-2.5 text-sm outline-none cursor-pointer transition-colors mb-0.5 last:mb-0",
+                              isMobile ? "py-1" : "h-[28px]",
                               tipo.id === tipoReceitaId ? "bg-emerald-50 hover:bg-emerald-100/70" : "hover:bg-slate-100/80 active:bg-slate-200/60"
                             )}
                             onClick={() => {
@@ -519,12 +549,15 @@ export default function Receitas() {
               variant="ghost"
               onClick={() => setIsAddSubcategoryModalOpen(true)}
               className={cn(
-                "btn-3d p-0 flex items-center justify-center rounded-xl shadow-none border-none transition-all active:scale-90 flex-shrink-0 !opacity-100 bg-transparent",
+                "p-0 flex items-center justify-center rounded-xl border-none transition-all hover:-translate-y-[0.5px] active:translate-y-[0.5px] active:scale-95 flex-shrink-0 !opacity-100",
                 isMobile ? "!h-[39px] w-[34px] text-sm" : "h-10 w-9 text-base"
               )}
-              style={{ "--cor-topo": "#20B978", "--cor-base": "#159B62", opacity: 1, boxShadow: "0 2px 6px rgba(21, 155, 98, 0.18), inset 0px 1px 0px rgba(255, 255, 255, 0.24)" } as any}
+              style={{
+                ...green3DStyle,
+                opacity: 1,
+              } as any}
             >
-              <Plus className="h-[18px] w-[18px] text-white" strokeWidth={3.5} />
+              <Plus className="h-[18px] w-[18px] text-white" strokeWidth={2.6} />
             </Button>
           </div>
         </div>
@@ -601,7 +634,7 @@ export default function Receitas() {
             maxLength={45}
             className={cn(
               "input-3d-premium input-white resize-none py-1.5 px-3",
-              isMobile ? "min-h-[61px] h-[61px] text-sm" : "min-h-[51px] h-[51px]",
+              isMobile ? "min-h-[61px] h-[61px] text-sm" : "min-h-[61px] h-[61px]",
               getBorderClass({})
             )}
           />
@@ -622,19 +655,18 @@ export default function Receitas() {
             form={isExpired ? undefined : "income-form"}
             onClick={isExpired ? handleBlockedClick : undefined}
             className={cn(
-              "w-full rounded-xl btn-3d font-extrabold tracking-[0.5px] text-white border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg flex items-center justify-center gap-2",
-              isMobile ? "h-11 text-lg" : "h-12 text-lg",
+              "w-full rounded-xl text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] flex items-center justify-center gap-2 font-semibold text-[17px] tracking-[-0.01em] antialiased",
+              isMobile ? "h-11" : "h-12",
               isExpired && "opacity-80"
             )}
             style={{
-              "--cor-topo": "#20B978",
-              "--cor-base": "#078A50",
-              fontFamily: "'Inter', sans-serif",
-              boxShadow: "0 4px 10px rgba(7, 138, 80, 0.22), 0 1px 2px rgba(7, 100, 58, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(5, 86, 50, 0.28)",
+              background: "linear-gradient(180deg, #20B978 0%, #078A50 100%)",
+              boxShadow: "0 1px 2px rgba(7, 138, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(5, 86, 50, 0.18)",
+              fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
             } as any}
             disabled={!isExpired && loading}
           >
-            <Save className="h-5 w-5" strokeWidth={2.5} />
+            <Save className={cn(isMobile ? "h-[18px] w-[18px]" : "h-[19px] w-[19px]")} strokeWidth={2.2} />
             {loading && !isExpired ? "Salvando..." : "Salvar Receita"}
             {isExpired && <span className="ml-1.5 text-base">🔒</span>}
           </Button>
@@ -671,21 +703,21 @@ export default function Receitas() {
               <div className="flex items-start gap-3">
                 <Button
                   variant="ghost"
-                  className="btn-3d btn-3d-icon border-none mt-1 p-2 rounded-xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all h-auto w-auto"
-                  style={{ "--cor-topo": "#FFFFFF", "--cor-base": "#F1F5F9" } as any}
+                  className="border-none mt-1 p-2 rounded-xl flex items-center justify-center cursor-pointer hover:-translate-y-[0.5px] hover:scale-105 active:scale-95 transition-all h-auto w-auto"
+                  style={green3DStyle}
                   onClick={() => navigate("/lancamentos?type=income")}
                 >
                   <DynamicIcon
                     name="TrendingUp"
-                    className="!text-[#159B62] h-6 w-6"
-                    strokeWidth={4}
+                    className="!text-white h-6 w-6"
+                    strokeWidth={3}
                   />
                 </Button>
-                <div className="flex flex-col">
-                  <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-2xl text-[#159B62]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <div className="flex flex-col" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
+                  <h1 className="font-bold tracking-[-0.02em] -mt-0.5 text-2xl text-[#159B62] antialiased">
                     Nova Receita
                   </h1>
-                  <p className="text-sm font-bold text-[#64748B] -mt-0.5 tracking-wider opacity-80">
+                  <p className="text-sm font-medium text-[#64748B] -mt-0.5 tracking-normal antialiased">
                     Registre seus ganhos
                   </p>
                 </div>
@@ -711,7 +743,7 @@ export default function Receitas() {
       >
         {isMobile ? (
           <div className="!fixed top-[calc(3.5rem+env(safe-area-inset-top))] left-0 right-0 pt-0 pb-0 bottom-0 overflow-hidden z-30 !pl-[14px] !pr-[14px] bg-transparent">
-            <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden pb-0 px-0 pt-1">
+            <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden pb-0 px-0 pt-[7px]">
               <div className="flex flex-col gap-6 pb-6 px-0">
                 <div 
                   className="nova-receita-card rounded-[18px] p-4 mb-6 flex flex-col gap-4 relative overflow-hidden" 
@@ -759,29 +791,26 @@ export default function Receitas() {
                     }} 
                   />
 
-                  <div style={{ position: "relative", zIndex: 1 }}>
+                  <div style={{ position: "relative", zIndex: 1, fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                     <div className="flex justify-between items-start mb-[19px]">
                       <div className="flex items-start gap-3">
                         <Button
                           variant="ghost"
-                          className="w-9 h-9 p-0 flex items-center justify-center cursor-pointer rounded-xl border-none transition-all hover:scale-105 active:scale-90 shrink-0 mt-0"
-                          style={{
-                            background: "linear-gradient(180deg, #24B876 0%, #20A66A 55%, #159B62 100%)",
-                            boxShadow: "0 2px 6px rgba(21, 155, 98, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
-                          }}
+                          className="w-9 h-9 p-0 flex items-center justify-center cursor-pointer rounded-xl border-none transition-all hover:-translate-y-[0.5px] hover:scale-105 active:scale-90 shrink-0 mt-0"
+                          style={green3DStyle}
                           onClick={() => navigate("/lancamentos?type=income")}
                         >
                           <DynamicIcon
                             name="TrendingUp"
                             className="h-[18px] w-[18px] !text-white"
-                            strokeWidth={3}
+                            strokeWidth={2.5}
                           />
                         </Button>
                         <div className="flex flex-col -translate-y-[4px]">
-                          <h1 className="font-extrabold tracking-[0.5px] -mt-0.5 text-xl text-[#159B62]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          <h1 className="font-bold tracking-[-0.02em] -mt-0.5 text-[20px] text-[#159B62] antialiased" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                             Nova Receita
                           </h1>
-                          <p className="font-medium -mt-0.5 leading-none text-xs text-[#64748B]">
+                          <p className="font-medium -mt-0.5 leading-[16px] text-[12px] text-[#64748B] antialiased" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                             Registre seus ganhos
                           </p>
                         </div>
@@ -790,9 +819,9 @@ export default function Receitas() {
                       <Button
                         variant="ghost"
                         onClick={() => navigate(-1)}
-                        className="h-8 px-2 font-black text-sm transition-all active:scale-95 !text-[#159B62] hover:bg-transparent bg-transparent border-none p-0 shadow-none"
+                        className="h-8 px-2 font-semibold text-sm transition-all active:scale-95 !text-[#159B62] hover:bg-transparent bg-transparent border-none p-0 shadow-none antialiased"
                       >
-                        <DynamicIcon name="ArrowLeft" className="mr-1.5 h-4 w-4 !text-[#159B62]" strokeWidth={3} />
+                        <DynamicIcon name="ArrowLeft" className="mr-1.5 h-4 w-4 !text-[#159B62]" strokeWidth={2.5} />
                         Voltar
                       </Button>
                     </div>
@@ -810,11 +839,11 @@ export default function Receitas() {
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.6fr] gap-6">
             <div className="space-y-6">
               <Card
-                className="p-6 lg:px-6 rounded-[24px] shadow-sm card-receitas"
+                className="nova-receita-card p-6 lg:px-6 rounded-[24px] shadow-sm card-receitas"
                 style={{
-                  background: "linear-gradient(180deg, #F7FCF9 0%, #EFF9F3 50%, #E3F5EA 100%)",
-                  border: "1px solid rgba(200, 223, 212, 0.78)",
-                  boxShadow: "0 6px 20px rgba(21, 155, 98, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                  background: "linear-gradient(180deg, #F9FDFB 0%, #F3FAF6 50%, #ECF7F0 100%)",
+                  border: "1px solid rgba(200, 223, 212, 0.85)",
+                  boxShadow: "0 4px 16px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
                 }}
               >
                 {oneOffFormContent}

@@ -101,11 +101,11 @@ const Lancamentos = () => {
                 >
                   <span className="text-xl select-none">🧾</span>
                 </div>
-                <div className="flex flex-col">
-                  <h1 className="text-2xl font-extrabold text-[#1e3a8a] tracking-[0.5px] -mt-0.5" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <div className="flex flex-col" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
+                  <h1 className="text-[24px] font-bold text-[#1e3a8a] tracking-[-0.02em] leading-tight -mt-0.5 antialiased">
                     Lançamentos
                   </h1>
-                  <p className="text-sm font-bold text-slate-500 -mt-0.5 tracking-wider opacity-80">
+                  <p className="text-[13.5px] font-medium text-[#526277] tracking-[0.01em] mt-0.5 antialiased">
                     Registro de Despesas e Receitas
                   </p>
                 </div>
@@ -114,9 +114,10 @@ const Lancamentos = () => {
 
             <button
               onClick={() => navigate(-1)}
-              className="flex items-center gap-1 font-bold text-sm text-slate-500 hover:text-slate-800 transition-colors bg-transparent border-none outline-none focus:outline-none shadow-none mt-2 pr-4"
+              style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+              className="flex items-center gap-1.5 font-semibold text-sm text-[#246BC0] hover:text-[#1E56A0] hover:bg-[#EAF3FF]/80 px-3 py-1.5 rounded-[10px] transition-colors duration-150 bg-transparent border-none outline-none focus:outline-none shadow-none mt-1.5 mr-1 cursor-pointer antialiased"
             >
-              <DynamicIcon name="ArrowLeft" className="h-[18px] w-[18px]" strokeWidth={2.5} />
+              <DynamicIcon name="ArrowLeft" className="h-[17px] w-[17px]" strokeWidth={2.3} />
               Voltar
             </button>
           </div>
@@ -139,6 +140,7 @@ const Lancamentos = () => {
             onNextMonth={handleNextMonth}
             onSelectMonth={setSelectedMonth}
             isMobile={isMobile}
+            refinedDesktop={!isMobile}
             onBack={undefined}
             backButtonColor="#E54D4D"
             hasFiltersActive={!isMobile && (filterType !== "all" || filterCategory !== "all" || filterPaymentOptionId !== "all" || filterStatus !== "all" || searchTerm !== "")}

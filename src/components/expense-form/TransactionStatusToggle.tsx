@@ -46,7 +46,10 @@ export const TransactionStatusToggle: React.FC<
   }
 
   return (
-    <div className="w-full flex justify-center">
+    <div
+      className="w-full flex justify-center antialiased"
+      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+    >
       <RadioGroup
         value={isPaid ? "paid" : "pending"}
         onValueChange={(value) => setIsPaid(value === "paid")}
@@ -55,32 +58,32 @@ export const TransactionStatusToggle: React.FC<
         {/* === PAGO === */}
         <label
           htmlFor="status-paid"
-          className="flex items-center gap-2 cursor-pointer select-none"
+          className="flex items-center gap-2 cursor-pointer select-none group"
         >
           <RadioGroupItem
             value="paid"
             id="status-paid"
             className={cn(
-              "relative flex items-center justify-center transition-all",
-              "w-[18px] h-[18px] rounded-full border",
+              "relative flex items-center justify-center transition-all !shadow-none !outline-none",
+              "after:content-none data-[state=checked]:after:content-none",
+              "w-[19px] h-[19px] rounded-full border",
               isPaid
-                ? "bg-[#25D366] border-[#25D366]"
-                : "border-gray-400 bg-white"
+                ? "bg-[#1FB663] border-[#189E54]"
+                : "border-[#CBD5E1] bg-white group-hover:border-[#94A3B8]"
             )}
           >
             {isPaid && (
               <Check
-                className="absolute text-white w-[14px] h-[14px]"
-                strokeWidth={4}
+                className="absolute text-white w-[12px] h-[12px]"
+                strokeWidth={3}
               />
             )}
           </RadioGroupItem>
 
           <span
             className={cn(
-              "text-sm font-extrabold",
-              isPaid ? "text-[#1DA554]" : "text-gray-500",
-              isMobile && "text-xs"
+              "text-[14px] leading-none tracking-[-0.01em] transition-colors",
+              isPaid ? "text-[#159B62] font-semibold" : "text-[#64748B] font-medium group-hover:text-[#475569]"
             )}
           >
             Pago
@@ -90,7 +93,7 @@ export const TransactionStatusToggle: React.FC<
         {/* === PENDENTE === */}
         <label
           htmlFor="status-pending"
-          className={cn("flex items-center cursor-pointer select-none", isMobile ? "gap-1.5" : "gap-2")}
+          className="flex items-center gap-2 cursor-pointer select-none group"
         >
           <RadioGroupItem
             value="pending"
@@ -98,31 +101,30 @@ export const TransactionStatusToggle: React.FC<
             className={cn(
               "relative flex items-center justify-center transition-all !shadow-none !outline-none !ring-0 !ring-offset-0 focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0",
               "after:content-none data-[state=checked]:after:content-none",
-              "w-[18px] h-[18px] rounded-full border",
+              "w-[19px] h-[19px] rounded-full",
               !isPaid
                 ? "bg-transparent border-none"
-                : "border-gray-400 bg-white"
+                : "border border-[#CBD5E1] bg-white group-hover:border-[#94A3B8]"
             )}
           >
             {!isPaid && (
               <Clock
-                className="absolute text-[#FF8888] w-[17px] h-[17px]"
-                strokeWidth={4}
+                className="absolute text-[#D9822B] w-[19px] h-[19px]"
+                strokeWidth={2.4}
               />
             )}
           </RadioGroupItem>
 
           <span
             className={cn(
-              "text-sm font-medium",
-              !isPaid ? "text-[#FF8888]" : "text-gray-500",
-              isMobile && "text-xs"
+              "text-[14px] leading-none tracking-[-0.01em] transition-colors",
+              !isPaid ? "text-[#C4721E] font-semibold" : "text-[#64748B] font-medium group-hover:text-[#475569]"
             )}
           >
             Pendente
           </span>
         </label>
       </RadioGroup>
-    </div >
+    </div>
   );
 };

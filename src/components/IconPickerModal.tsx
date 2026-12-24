@@ -45,6 +45,7 @@ export const IconPickerModal: React.FC<IconPickerModalProps> = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        aria-describedby={undefined}
         className={cn(
           "p-0 overflow-hidden flex flex-col gap-0 !rounded-[28px] !border-2 !border-white shadow-2xl z-[120]",
           isMobile ? "w-[98vw] h-[85vh] max-h-[600px]" : "sm:max-w-[500px] h-[600px]"

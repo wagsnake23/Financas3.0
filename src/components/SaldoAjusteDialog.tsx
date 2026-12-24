@@ -668,6 +668,10 @@ export const SaldoAjusteDialog: React.FC<SaldoAjusteDialogProps> = ({
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <style>{`
+        .saldo-ajuste-modal:focus,
+        .saldo-ajuste-modal:focus-visible {
+          outline: none !important;
+        }
         .saldo-ajuste-modal > button {
           transform: translate(2px, -5px) !important;
         }
@@ -681,7 +685,7 @@ export const SaldoAjusteDialog: React.FC<SaldoAjusteDialogProps> = ({
       <DialogContent 
         onOpenAutoFocus={(e) => e.preventDefault()}
         className={cn(
-          "flex flex-col overflow-hidden w-full bg-[#FAFAFA] saldo-ajuste-modal", 
+          "flex flex-col overflow-hidden w-full bg-[#FAFAFA] saldo-ajuste-modal focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0", 
           isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] mx-auto rounded-[16px] max-h-[95dvh] !p-0" : "sm:max-w-[425px] sm:rounded-[14px] !p-0 max-h-[90dvh]"
         )}
       >

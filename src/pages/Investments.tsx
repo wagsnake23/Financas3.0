@@ -46,6 +46,7 @@ import {
 import { EditInvestmentDialog } from "@/components/EditInvestmentDialog"; // Importar o novo componente de diálogo
 import { NewContributionDialog } from "@/components/investments/NewContributionDialog";
 import { RescueInvestmentDialog } from "@/components/investments/RescueInvestmentDialog";
+import { MobileInvestmentSummaryCard } from "@/components/investments/MobileInvestmentSummaryCard";
 import { useInvestmentsData } from "@/hooks/useInvestmentsData";
 import { InvestmentConsolidatedMetrics } from "@/types/finance";
 import { StatCard } from "@/components/StatCard"; // Importar StatCard
@@ -1262,64 +1263,13 @@ export default function Investments() { // Alterado para export default function
                 </div>
 
               {/* 🔹 NOVO: Card de resumo unificado (MOBILE) */}
-              <div className="mt-6 py-6 px-[22px] shadow-sm rounded-[18px] border border-[rgba(15,23,42,0.10)]" style={{ backgroundColor: "#FFFFFF" }}>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-7">
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div
-                        className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                        style={{ background: "#0556C3" }}
-                      >
-                        <DynamicIcon name="DollarSign" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                      </div>
-                      <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">SALDO TOTAL</h4>
-                    </div>
-                    <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{formatCurrency(stats.totalCurrentBalance)}</p>
-                  </div>
-
-                  <div className="flex flex-col items-end text-right">
-                    <div className="flex flex-row-reverse items-center gap-2 mb-2">
-                      <div
-                        className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                        style={{ background: "#0556C3" }}
-                      >
-                        <DynamicIcon name="Percent" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                      </div>
-                      <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">MÉDIA MENSAL</h4>
-                    </div>
-                    <div className="flex items-baseline gap-0.5">
-                      <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{(stats.avgMonthlyProfitability ?? 0).toFixed(2).replace('.', ',')}%</p>
-                      <span className="text-[8px] font-black text-gray-500 uppercase">A.M.</span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div
-                        className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                        style={{ background: "#0556C3" }}
-                      >
-                        <DynamicIcon name="Calendar" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                      </div>
-                      <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">MENSAL</h4>
-                    </div>
-                    <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{formatCurrency(stats.totalMonthlyYieldRS)}</p>
-                  </div>
-
-                  <div className="flex flex-col items-end text-right">
-                    <div className="flex flex-row-reverse items-center gap-2 mb-2">
-                      <div
-                        className="p-2 rounded-xl flex items-center justify-center shadow-[0_2px_8px_rgba(5,86,195,0.3)]"
-                        style={{ background: "#0556C3" }}
-                      >
-                        <DynamicIcon name="Clock" className="h-3.5 w-3.5 text-white" strokeWidth={3} />
-                      </div>
-                      <h4 className="text-[11px] font-bold text-[#0556C3] tracking-widest leading-none">DIÁRIO</h4>
-                    </div>
-                    <p className="text-lg font-bold text-slate-700 tracking-tight leading-none">{formatCurrency(stats.totalDailyYieldRS)}</p>
-                  </div>
-                </div>
-              </div>
+              <MobileInvestmentSummaryCard
+                className="mt-6"
+                totalCurrentBalance={stats.totalCurrentBalance}
+                avgMonthlyProfitability={stats.avgMonthlyProfitability ?? 0}
+                monthlyYieldRS={stats.totalMonthlyYieldRS}
+                dailyYieldRS={stats.totalDailyYieldRS}
+              />
             </div>
           </div>
         ) : (
@@ -1892,6 +1842,7 @@ export default function Investments() { // Alterado para export default function
       {/* Edit Investment Dialog */}
       <Dialog open={isEditModalOpen} onOpenChange={setIsEditModalOpen}>
         <DialogContent
+          aria-describedby={undefined}
           className={cn(
             isMobile ? "dialog-mobile w-[99%] max-w-[99%] !rounded-[22px] !px-5 !pb-5 !pt-5" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[22px] !pt-5 !px-5 !pb-5",
             "shadow-none border-none bg-[#FFFFFF] view-investment-modal"

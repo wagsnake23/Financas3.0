@@ -74,11 +74,6 @@ export const MobileCreditCardExpenses: React.FC<
     return cartoes.find((c) => c.id === selectedCardId) || null;
   }, [cartoes, selectedCardId]);
 
-  // AUDITORIA TEMPORÁRIA
-  if (process.env.NODE_ENV === 'development') {
-    console.count("MobileCreditCardExpenses render");
-  }
-
   // 4. Performance: Pre-filter installments ONCE for the active card
   const cardInstallments = useMemo(() => {
     if (!selectedCardId || selectedCardId === UNSELECTED_VALUE || !expenseInstallments) return [];

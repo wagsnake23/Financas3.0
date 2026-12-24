@@ -7,6 +7,7 @@ import {
   Area,
   XAxis,
   YAxis,
+  CartesianGrid,
   Tooltip,
   ReferenceLine,
 } from "recharts";
@@ -57,10 +58,15 @@ const CHART_LINE_COLORS = {
   portfolio: "#22C55E",
 } as const;
 
-const CHART_MARGIN_MOBILE = { top: 6, right: 6, left: 6, bottom: 0 };
-const CHART_MARGIN_DESKTOP = { top: 8, right: 20, left: 6, bottom: 2 };
+const CHART_MARGIN_MOBILE = { top: 6, right: 6, left: 6, bottom: 2 };
+const CHART_MARGIN_DESKTOP = { top: 6, right: 20, left: 6, bottom: 8 };
 const Y_TICK_MOBILE = { fill: "#94A3B8", fontSize: 10.5, fontWeight: 600 };
-const Y_TICK_DESKTOP = { fill: "#94A3B8", fontSize: 11, fontWeight: 600 };
+const Y_TICK_DESKTOP = {
+  fill: "#64748B",
+  fontSize: 11,
+  fontWeight: 500,
+  fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+};
 const TOOLTIP_CURSOR = { stroke: "rgba(148, 163, 184, 0.35)", strokeWidth: 1, strokeDasharray: "3 3" };
 
 const EMPTY_RESULT = {
@@ -98,11 +104,12 @@ const MonthlyEvolutionTooltip: React.FC<{ active?: boolean; payload?: any[] }> =
   ];
 
   return (
-    <div
-      className="rounded-2xl px-3.5 py-2.5 text-xs shadow-lg border border-slate-200/80"
+      <div
+      className="rounded-2xl px-3.5 py-2.5 text-xs shadow-[0_8px_24px_rgba(15,23,42,0.10)] border border-slate-200/80"
       style={{
         backgroundColor: "rgba(255, 255, 255, 0.96)",
         backdropFilter: "blur(10px)",
+        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
       }}
     >
       <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -288,6 +295,9 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
         subLabel: isIpcaFallback ? latestPublishedIpca.fullLabel.toUpperCase() : null,
         color: COLORS.ipca,
         bg: "rgba(220, 38, 38, 0.065)",
+        desktopBg: "linear-gradient(145deg, rgba(255, 248, 248, 0.96) 0%, rgba(255, 241, 242, 0.90) 100%)",
+        desktopBorder: "rgba(220, 38, 38, 0.16)",
+        desktopShadow: "0 2px 6px -1px rgba(220, 38, 38, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
       },
       {
         key: "cdi",
@@ -299,6 +309,9 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
         subLabel: null,
         color: COLORS.cdi,
         bg: "rgba(37, 99, 235, 0.065)",
+        desktopBg: "linear-gradient(145deg, rgba(246, 250, 255, 0.96) 0%, rgba(235, 244, 255, 0.90) 100%)",
+        desktopBorder: "rgba(37, 99, 235, 0.16)",
+        desktopShadow: "0 2px 6px -1px rgba(37, 99, 235, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
       },
       {
         key: "portfolio",
@@ -310,6 +323,9 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
         subLabel: null,
         color: COLORS.portfolio,
         bg: "rgba(22, 163, 74, 0.065)",
+        desktopBg: "linear-gradient(145deg, rgba(245, 253, 248, 0.96) 0%, rgba(234, 249, 240, 0.90) 100%)",
+        desktopBorder: "rgba(22, 163, 74, 0.16)",
+        desktopShadow: "0 2px 6px -1px rgba(22, 163, 74, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
       },
     ];
   }, [selectedPoint, latestPublishedIpca, isMobile]);
@@ -374,10 +390,10 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
             key={`dot-${seriesKey}-${payload.key}`}
             cx={cx}
             cy={cy}
-            r={isMobile ? 3.2 : 3.8}
+            r={isMobile ? 3.5 : 4}
             fill={color}
             stroke="#FFFFFF"
-            strokeWidth={1.6}
+            strokeWidth={isMobile ? 1.7 : 1.8}
             onClick={handleClick}
             style={{ cursor: onSelectMonth ? "pointer" : "default" }}
           />
@@ -419,7 +435,7 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
     []
   );
 
-  const chartColors = isMobile ? COLORS : CHART_LINE_COLORS;
+  const chartColors = CHART_LINE_COLORS;
 
   const renderIpcaDot = useMemo(
     () => createDotRenderer("ipca", chartColors.ipca),
@@ -482,9 +498,9 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
           : undefined;
 
       if (isSelected) {
-        const pillW = isMobile ? 28 : 36;
+        const pillW = isMobile ? 30 : 38;
         const pillH = isMobile ? 16 : 20;
-        const pillY = isMobile ? 0 : 5;
+        const pillY = 0;
         return (
           <g
             transform={`translate(${x},${y})`}
@@ -497,16 +513,19 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
               width={pillW}
               height={pillH}
               rx={pillH / 2}
-              fill="rgba(254, 243, 199, 0.95)"
+              fill="rgba(235, 244, 255, 0.96)"
+              stroke="rgba(37, 99, 235, 0.24)"
+              strokeWidth={1}
             />
             <text
               x={0}
               y={pillY + pillH / 2}
               textAnchor="middle"
               dominantBaseline="central"
-              fill="#B45309"
+              fill="#1E56C5"
               fontSize={fontSize}
-              fontWeight={600}
+              fontWeight={700}
+              style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
             >
               {labelText}
             </text>
@@ -522,12 +541,13 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
         >
           <text
             x={0}
-            y={isMobile ? 8 : 15}
+            y={isMobile ? 8 : 10}
             textAnchor="middle"
             dominantBaseline="central"
             fill="#64748B"
             fontSize={fontSize}
-            fontWeight={600}
+            fontWeight={500}
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
           >
             {labelText}
           </text>
@@ -549,22 +569,24 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
         isMobile
           ? {
               background:
-                "linear-gradient(135deg, rgba(250, 251, 255, 0.94) 0%, rgba(255, 255, 255, 0.92) 55%, rgba(244, 247, 255, 0.94) 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.85)",
+                "radial-gradient(circle at top right, rgba(255,255,255,0.92), transparent 58%), linear-gradient(145deg, #FAFCFF 0%, #F4F8FE 50%, #EEF4FD 100%)",
+              border: "1px solid rgba(37, 99, 235, 0.14)",
               backgroundClip: "padding-box",
               boxShadow:
-                "0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                "0 6px 20px -4px rgba(15, 23, 42, 0.055), 0 2px 6px rgba(37, 99, 235, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(37, 99, 235, 0.06)",
               backdropFilter: "blur(18px) saturate(1.4)",
               WebkitBackdropFilter: "blur(18px) saturate(1.4)",
+              fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
             }
           : {
               background:
-                "radial-gradient(circle at top right, rgba(255,255,255,.78), transparent 60%), linear-gradient(135deg, #F6F8FC 0%, #FAFBFD 35%, #FFFFFF 68%, rgba(148,163,184,0.08) 85%, rgba(59,130,246,0.07) 100%)",
-              border: "1px solid rgba(255,255,255,0.85)",
+                "radial-gradient(circle at top right, rgba(255,255,255,0.92), transparent 58%), linear-gradient(145deg, #FAFCFF 0%, #F4F8FE 50%, #EEF4FD 100%)",
+              border: "1px solid rgba(37, 99, 235, 0.14)",
               backgroundClip: "padding-box",
               outline: "none",
               boxShadow:
-                "0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                "0 6px 20px -4px rgba(15, 23, 42, 0.055), 0 2px 6px rgba(37, 99, 235, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(37, 99, 235, 0.06)",
+              fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
             }
       }
     >
@@ -617,34 +639,63 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
         {/* Cabeçalho com seletor de mês/ano */}
         <div className={cn("flex flex-col shrink-0", isMobile ? "mb-3.5" : "mb-3.5")}>
           <div className={cn("flex items-start justify-between gap-2", isMobile && "h-[46px]")}>
-            <div className="flex items-start gap-2 min-w-0">
-              <div className="h-7 w-1.5 bg-gradient-to-b from-blue-400 to-blue-600 rounded-full shrink-0 mt-0.5" />
+            <div className={cn("flex min-w-0", isMobile ? "items-start gap-2" : "items-center gap-2")}>
               {isMobile ? (
-                <div className="flex flex-col min-w-0">
-                  <h3
-                    className="tracking-tight leading-tight text-slate-800 whitespace-nowrap text-[18px] font-bold pt-0.5"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
-                  >
-                    Indicadores
-                  </h3>
-                  <div className="h-[18px] mt-0.5 flex items-center">
-                    {selectedPoint?.isPartial && (
-                      <span className="w-fit text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-amber-100/90 text-amber-700 leading-none">
-                        Parcial
-                      </span>
-                    )}
+                <>
+                  <DynamicIcon
+                    name="TrendingUp"
+                    className="w-[18px] h-[18px] shrink-0 text-[#1E56C5] mt-[3px]"
+                    strokeWidth={2.35}
+                    style={{
+                      filter:
+                        "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 2px 3px rgba(30, 86, 197, 0.22))",
+                    }}
+                  />
+                  <div className="flex flex-col min-w-0">
+                    <h3
+                      className="tracking-[-0.015em] leading-tight text-[#1E56C5] whitespace-nowrap text-[17px] font-semibold pt-0.5 antialiased"
+                      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+                    >
+                      Indicadores
+                    </h3>
+                    <div className="h-[18px] mt-0.5 flex items-center">
+                      {selectedPoint?.isPartial && (
+                        <span
+                          className="w-fit text-[9.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-[2.5px] rounded-full bg-amber-50/85 border border-amber-300/60 text-[#B45309] leading-none"
+                          style={{
+                            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                          }}
+                        >
+                          Parcial
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
+                </>
               ) : (
-                <div className="flex items-center gap-2.5 min-w-0 pt-0.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <DynamicIcon
+                    name="TrendingUp"
+                    className="w-[19px] h-[19px] shrink-0 text-[#1E56C5]"
+                    strokeWidth={2.35}
+                    style={{
+                      filter:
+                        "drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 2px 3px rgba(30, 86, 197, 0.22))",
+                    }}
+                  />
                   <h3
-                    className="text-[15px] md:text-[17px] tracking-[0.5px] leading-tight text-slate-800 whitespace-nowrap"
-                    style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700 }}
+                    className="text-[16.5px] md:text-[17px] font-semibold tracking-[-0.015em] leading-tight text-[#1E56C5] whitespace-nowrap antialiased"
+                    style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
                   >
                     Indicador Econômico
                   </h3>
                   {selectedPoint?.isPartial && (
-                    <span className="w-fit text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-amber-100/90 text-amber-700 leading-none shrink-0">
+                    <span
+                      className="w-fit text-[10px] font-semibold uppercase tracking-[0.04em] px-2 py-[3px] rounded-full bg-amber-50/85 border border-amber-300/60 text-[#B45309] leading-none shrink-0"
+                      style={{
+                        boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                      }}
+                    >
                       Parcial
                     </span>
                   )}
@@ -653,41 +704,14 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
             </div>
 
             <div className="shrink-0">
-              {isMobile ? (
-                <MonthNavigatorCompact
-                  premiumMode={true}
-                  selectedMonth={selectedMonth}
-                  onPreviousMonth={onPreviousMonth}
-                  onNextMonth={handleSafeNextMonth}
-                  isMobile={isMobile}
-                  variant="balance"
-                />
-              ) : (
-                <div
-                  className="flex items-center justify-between px-1 rounded-[11px] transition-all h-9 w-[150px] bg-[#f1f5f9] cursor-pointer border border-slate-200/60"
-                  style={{ boxShadow: "0 1px 2px rgba(0,0,0,0.05)" }}
-                >
-                  <button
-                    type="button"
-                    onClick={onPreviousMonth}
-                    className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm"
-                    style={{ border: "1px solid rgba(0,0,0,0.05)" }}
-                  >
-                    <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={3} />
-                  </button>
-                  <span className="text-[12px] font-bold text-[#1e293b] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap md:text-[13px]">
-                    {format(selectedMonth, "MMM / y", { locale: ptBR }).replace(".", "")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleSafeNextMonth}
-                    className="text-[#4b5563] border-none rounded-[8px] p-0 h-7 w-7 flex items-center justify-center transition-all hover:opacity-90 bg-white shadow-sm"
-                    style={{ border: "1px solid rgba(0,0,0,0.05)" }}
-                  >
-                    <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={3} />
-                  </button>
-                </div>
-              )}
+              <MonthNavigatorCompact
+                premiumMode={true}
+                selectedMonth={selectedMonth}
+                onPreviousMonth={onPreviousMonth}
+                onNextMonth={handleSafeNextMonth}
+                isMobile={isMobile}
+                variant="balance"
+              />
             </div>
           </div>
 
@@ -703,23 +727,27 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
                 key={ind.key}
                 title={ind.fullLabel}
                 className={cn(
-                  "flex flex-col justify-center rounded-2xl transition-colors",
+                  "flex flex-col justify-center rounded-2xl transition-all duration-200 backdrop-blur-sm antialiased",
                   isMobile ? "px-2.5 py-2.5 h-[64px] gap-[2px]" : "px-3.5 py-2.5 min-w-[163px] min-h-[62px]"
                 )}
                 style={{
-                  backgroundColor: ind.bg,
-                  border: "1px solid transparent",
+                  background: ind.desktopBg,
+                  border: `1px solid ${ind.desktopBorder}`,
+                  boxShadow: ind.desktopShadow,
                 }}
               >
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span
                     className="h-2 w-2 rounded-full shrink-0"
-                    style={{ backgroundColor: ind.color }}
+                    style={{
+                      backgroundColor: ind.color,
+                      boxShadow: "0 0 0 2px rgba(255, 255, 255, 0.85)",
+                    }}
                   />
                   <span
                     className={cn(
-                      "font-semibold text-slate-600 truncate",
-                      isMobile ? "text-[10.5px] leading-none" : "text-[11px]"
+                      "font-semibold text-slate-600 truncate tracking-[-0.01em]",
+                      isMobile ? "text-[10.5px] leading-none" : "text-[11.5px]"
                     )}
                   >
                     {ind.label}
@@ -728,12 +756,22 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
                 {isMobile ? (
                   <>
                     <span
-                      className="font-extrabold tabular-nums tracking-tight whitespace-nowrap text-[14px] leading-[1.15]"
-                      style={{ color: ind.color }}
+                      className="font-semibold tracking-[-0.025em] whitespace-nowrap text-[14px] leading-[1.15]"
+                      style={{
+                        color: ind.color,
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontVariantNumeric: "proportional-nums",
+                      }}
                     >
                       {formatPercentPTBR(ind.value)}
                     </span>
-                    <span className="tabular-nums whitespace-nowrap leading-none">
+                    <span
+                      className="whitespace-nowrap leading-none"
+                      style={{
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontVariantNumeric: "proportional-nums",
+                      }}
+                    >
                       <span
                         className="font-semibold text-[10px]"
                         style={{ color: "#475569" }}
@@ -753,12 +791,22 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
                 ) : (
                   <div className="flex items-baseline justify-between gap-3 mt-1">
                     <span
-                      className="font-extrabold tabular-nums tracking-tight whitespace-nowrap text-[15px] leading-tight"
-                      style={{ color: ind.color }}
+                      className="font-semibold tracking-[-0.025em] whitespace-nowrap text-[16px] leading-tight"
+                      style={{
+                        color: ind.color,
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontVariantNumeric: "proportional-nums",
+                      }}
                     >
                       {formatPercentPTBR(ind.value)}
                     </span>
-                    <span className="tabular-nums whitespace-nowrap text-[10px] md:text-[12px] font-normal leading-tight">
+                    <span
+                      className="whitespace-nowrap text-[11.5px] font-medium leading-tight"
+                      style={{
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontVariantNumeric: "proportional-nums",
+                      }}
+                    >
                       <span style={{ color: "#475569" }}>
                         {ind.subMetricValue}
                       </span>
@@ -798,7 +846,7 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
             Ainda não há dados mensais suficientes de IPCA, CDI ou investimentos para exibir o gráfico.
           </div>
         ) : (
-          <div className={cn("w-full shrink-0", isMobile ? "h-[164px] [&_svg]:overflow-visible" : "h-[220px]")}>
+          <div className={cn("w-full shrink-0 [&_svg]:overflow-visible", isMobile ? "h-[164px]" : "h-[220px]")}>
             <ResponsiveContainer width="100%" height={isMobile ? 164 : 220}>
               <AreaChart
                 data={points}
@@ -835,15 +883,21 @@ const MonthlyEvolutionCardComponent: React.FC<MonthlyEvolutionCardProps> = ({
                   </filter>
                 </defs>
 
+                <CartesianGrid
+                  vertical={false}
+                  stroke="#CBD5E1"
+                  strokeDasharray="3 3"
+                  strokeOpacity={0.38}
+                />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
                   interval={0}
                   tick={renderXAxisTick}
-                  tickSize={isMobile ? 0 : 6}
-                  tickMargin={isMobile ? 0 : 2}
-                  height={isMobile ? 18 : 26}
+                  tickSize={0}
+                  tickMargin={isMobile ? 0 : 6}
+                  height={isMobile ? 18 : 30}
                 />
                 <YAxis
                   hide={isMobile}

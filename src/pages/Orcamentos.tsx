@@ -698,42 +698,45 @@ export default function Orcamentos() {
       <AccordionItem
         key={group.parent.id}
         value={group.parent.id}
+        style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
         className={cn(
-          "border border-[#E2E8F0] bg-[#F7F9FC] rounded-2xl shadow-[0_2px_8px_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-200",
-          "data-[state=open]:bg-[#EAF2FF] data-[state=open]:border-[#C9DCFF]",
+          "border rounded-2xl overflow-hidden transition-[background,border-color,box-shadow] duration-200 antialiased",
+          "data-[state=closed]:border-[#D8E5F5] data-[state=closed]:bg-[linear-gradient(180deg,#FFFFFF_0%,#F7FAFF_52%,#EFF5FF_100%)] data-[state=closed]:shadow-[0_4px_14px_-4px_rgba(30,64,120,0.08),0_1px_3px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)]",
+          !isMobile && "data-[state=closed]:hover:bg-[linear-gradient(180deg,#FAFCFF_0%,#F2F7FF_52%,#E7F0FF_100%)] data-[state=closed]:hover:border-[#C2D8F2]",
+          "data-[state=open]:bg-[#EAF2FF] data-[state=open]:border-[#C9DCFF] data-[state=open]:shadow-[0_2px_8px_rgba(15,23,42,0.04)]",
           isMobile ? "mb-[3px]" : "mb-0"
         )}
       >
         <AccordionTrigger
           className={cn(
-            "group hover:no-underline hover:bg-transparent transition-colors",
-            "[&[data-state=open]]:bg-transparent [&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-slate-500 [&[data-state=open]>svg]:text-[#2563EB] [&>svg]:stroke-[4px]",
+            "group hover:no-underline hover:bg-transparent transition-colors items-center",
+            "[&[data-state=open]]:bg-transparent [&>svg]:w-[18px] [&>svg]:h-[18px] [&>svg]:text-[#7A90AC] [&[data-state=open]>svg]:text-[#2563EB] [&>svg]:stroke-[2.5px] [&>svg]:ml-2 [&>svg]:self-center",
             isMobile ? "px-3 py-2.5" : "p-4"
           )}
         >
-          <div className="flex flex-col w-full text-left">
+          <div className="flex flex-col w-full text-left min-w-0">
             <div className={cn("flex items-center w-full", isMobile ? "gap-3 mb-2" : "gap-4 mb-4")}>
               <div className="flex items-center justify-center shrink-0 leading-none transition-all duration-200 group-data-[state=open]:drop-shadow-sm group-data-[state=open]:brightness-110">
                 <DynamicIcon name={group.parent.icone || "Tag"} className={cn("leading-none", isMobile ? "text-[32px]" : "text-[38px]")} style={{ color: group.parent.cor }} />
               </div>
-              <div className={cn("flex flex-col flex-1 min-w-0", isMobile ? "gap-0" : "gap-[2px]")}>
+              <div className={cn("flex flex-col flex-1 min-w-0", isMobile ? "gap-[2px]" : "gap-[4px]")}>
                 <div className="flex justify-between items-center w-full">
                   <span className={cn(
-                    "font-semibold group-data-[state=open]:font-bold transition-all text-[#112B5E] leading-none tracking-tight truncate pr-2",
-                    isMobile ? "text-[16px]" : "text-[18px]"
+                    "font-semibold group-data-[state=open]:font-bold transition-all text-[#112B5E] leading-none tracking-[-0.015em] truncate pr-2",
+                    isMobile ? "text-[16px]" : "text-[18.5px]"
                   )}>
                     {group.parent.nome}
                   </span>
-                  <span className={cn("font-bold leading-none shrink-0", isMobile ? "text-[14px]" : "text-[15px]", excedido && !semPlanejamento ? "text-red-600" : "text-[#112B5E]")}>
+                  <span className={cn("font-bold leading-none shrink-0 tabular-nums tracking-[-0.015em]", isMobile ? "text-[15.5px]" : "text-[17.5px]", excedido && !semPlanejamento ? "text-red-600" : "text-[#112B5E]")}>
                     {formatCurrency(group.totalGasto)}
                   </span>
                 </div>
                 <div className={cn("flex justify-between items-center w-full", isMobile ? "mt-0" : "mt-0.5")}>
-                  <span className={cn("font-semibold leading-none truncate pr-2 text-[#1D6FF0]", isMobile ? "text-[12.5px]" : "text-[13.5px]")}>
+                  <span className={cn("font-semibold leading-none truncate pr-2 text-[#1D6FF0] tabular-nums", isMobile ? "text-[13px]" : "text-[14px]")}>
                     {groupPctReceita}% da receita
                   </span>
-                  <span className={cn("font-semibold leading-none shrink-0", isMobile ? "text-[11px]" : "text-[12px]",
-                    semPlanejamento ? "text-slate-400" : (atingido || excedido) ? "text-purple-600" : "text-purple-500/75"
+                  <span className={cn("font-medium group-data-[state=open]:font-semibold leading-none shrink-0 tabular-nums", isMobile ? "text-[12px]" : "text-[13px]",
+                    semPlanejamento ? "text-[#7B8CA3]" : (atingido || excedido) ? "text-purple-600" : "text-purple-500/85"
                   )}>
                     {semPlanejamento ? "Sem planejamento" : `de ${formatCurrency(group.totalPlanejado)}`}
                   </span>
@@ -742,35 +745,49 @@ export default function Orcamentos() {
             </div>
 
             <div className={cn("flex flex-col pr-1", isMobile ? "gap-2" : "gap-2.5")}>
-              <div className="relative flex w-full rounded-full h-[8px] overflow-hidden" style={{ background: 'linear-gradient(180deg, #E2E8F0, #CBD5E1)' }}>
-                <div className="absolute inset-0 rounded-full border border-slate-300/40 pointer-events-none z-30" style={{ boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.15)' }} />                            <div
-                  className="h-full transition-all duration-500 relative z-10"
-                  style={{ width: `${pctVerde}%`, background: atingido ? '#5A95F8' : '#43C47F', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.04)' }}
+              <div className="planejamento-glass-track flex w-full h-[8.5px]">
+                <div
+                  className="planejamento-glass-fill h-full transition-all duration-500 z-10"
+                  style={{
+                    width: `${pctVerde}%`,
+                    background: atingido
+                      ? "linear-gradient(180deg, rgba(132, 182, 248, 0.96) 0%, rgba(86, 146, 234, 0.95) 52%, rgba(62, 120, 212, 0.96) 100%)"
+                      : "linear-gradient(180deg, rgba(112, 220, 162, 0.96) 0%, rgba(68, 194, 130, 0.95) 52%, rgba(46, 166, 106, 0.96) 100%)",
+                  }}
                 />
                 <div
-                  className="h-full transition-all duration-500 relative z-0"
-                  style={{ width: `${pctRoxo}%`, background: excedido ? '#9333EA' : '#C4B5FD', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.04)' }}
+                  className={cn("h-full transition-all duration-500 z-0", excedido && "planejamento-glass-fill")}
+                  style={{
+                    width: `${pctRoxo}%`,
+                    background: excedido
+                      ? "linear-gradient(180deg, rgba(178, 114, 242, 0.96) 0%, rgba(148, 78, 224, 0.95) 52%, rgba(124, 54, 202, 0.96) 100%)"
+                      : "linear-gradient(180deg, rgba(226, 218, 248, 0.72) 0%, rgba(235, 229, 252, 0.76) 55%, rgba(242, 238, 254, 0.80) 100%)",
+                    boxShadow: excedido ? undefined : "inset 0 1.5px 2px rgba(109, 86, 180, 0.08)",
+                  }}
                 />
                 {excedido && (
                   <div
-                    className="h-full transition-all duration-500 relative z-20"
-                    style={{ width: `${pctVermelho}%`, background: 'linear-gradient(90deg, #EF4444, #DC2626)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.04)' }}
+                    className="planejamento-glass-fill h-full transition-all duration-500 z-20"
+                    style={{
+                      width: `${pctVermelho}%`,
+                      background: "linear-gradient(180deg, rgba(246, 126, 126, 0.96) 0%, rgba(226, 82, 82, 0.95) 52%, rgba(196, 58, 58, 0.96) 100%)",
+                    }}
                   />
                 )}
               </div>
               <div className={cn("flex justify-between items-center", isMobile ? "mt-0" : "mt-1")}>
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-400 text-[11px] font-medium">{group.ativosCount} ativos | {groupPctGasto}% gasto</span>
+                  <span className={cn("text-[#64748B] group-data-[state=open]:text-slate-400 font-medium tabular-nums", isMobile ? "text-[11.5px]" : "text-[12px]")}>{group.ativosCount} ativos | {groupPctGasto}% gasto</span>
                 </div>
 
                 {semPlanejamento ? null : excedido ? (
-                  <span className={cn("inline-flex items-center justify-center px-3 py-[3px] leading-tight rounded-[26px] bg-red-100/80 text-red-700 border border-red-500/20 shadow-[0_2px_4px_rgba(239,68,68,0.08)] font-bold", isMobile ? "text-[10px]" : "text-[11px]")}>
+                  <span className={cn("inline-flex items-center justify-center px-3 py-[3px] leading-tight rounded-[26px] bg-red-100/80 text-red-700 border border-red-500/20 shadow-[0_2px_4px_rgba(239,68,68,0.08)] font-bold tabular-nums", isMobile ? "text-[10.5px]" : "text-[11.5px]")}>
                     Excedido em {formatCurrency(Math.abs(restante))}
                   </span>
                 ) : atingido ? (
                   <span className={cn("font-semibold text-blue-500", isMobile ? "text-[12px]" : "text-[13px]")}>Planejamento atingido</span>
                 ) : (
-                  <span className={cn("font-semibold text-emerald-600", isMobile ? "text-[11px]" : "text-xs")}>Restam {formatCurrency(restante)}</span>
+                  <span className={cn("font-semibold text-emerald-600 tabular-nums", isMobile ? "text-[11.5px]" : "text-[12.5px]")}>Restam {formatCurrency(restante)}</span>
                 )}
               </div>
             </div>
@@ -844,19 +861,33 @@ export default function Orcamentos() {
 
                     {/* Progresso e Status */}
                     <div className="flex items-center gap-2.5 w-full mt-0.5">
-                      <div className="relative flex flex-1 rounded-full h-[6px] overflow-hidden" style={{ background: 'linear-gradient(180deg, #E2E8F0, #CBD5E1)' }}>
-                        <div className="absolute inset-0 rounded-full border border-slate-300/40 pointer-events-none z-30" style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.15)' }} />                                      <div
-                          className="h-full transition-all duration-500 relative z-10"
-                          style={{ width: `${itemPctVerde}%`, background: itemAtingido ? '#5A95F8' : '#43C47F', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.04)' }}
+                      <div className="planejamento-glass-track flex flex-1 h-[6.5px]">
+                        <div
+                          className="planejamento-glass-fill h-full transition-all duration-500 z-10"
+                          style={{
+                            width: `${itemPctVerde}%`,
+                            background: itemAtingido
+                              ? "linear-gradient(180deg, rgba(132, 182, 248, 0.96) 0%, rgba(86, 146, 234, 0.95) 52%, rgba(62, 120, 212, 0.96) 100%)"
+                              : "linear-gradient(180deg, rgba(112, 220, 162, 0.96) 0%, rgba(68, 194, 130, 0.95) 52%, rgba(46, 166, 106, 0.96) 100%)",
+                          }}
                         />
                         <div
-                          className="h-full transition-all duration-500 relative z-0"
-                          style={{ width: `${itemPctRoxo}%`, background: itemExcedido ? '#9333EA' : '#C4B5FD', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.04)' }}
+                          className={cn("h-full transition-all duration-500 z-0", itemExcedido && "planejamento-glass-fill")}
+                          style={{
+                            width: `${itemPctRoxo}%`,
+                            background: itemExcedido
+                              ? "linear-gradient(180deg, rgba(178, 114, 242, 0.96) 0%, rgba(148, 78, 224, 0.95) 52%, rgba(124, 54, 202, 0.96) 100%)"
+                              : "linear-gradient(180deg, rgba(226, 218, 248, 0.72) 0%, rgba(235, 229, 252, 0.76) 55%, rgba(242, 238, 254, 0.80) 100%)",
+                            boxShadow: itemExcedido ? undefined : "inset 0 1.5px 2px rgba(109, 86, 180, 0.08)",
+                          }}
                         />
                         {itemExcedido && (
                           <div
-                            className="h-full transition-all duration-500 relative z-20"
-                            style={{ width: `${itemPctVermelho}%`, background: 'linear-gradient(90deg, #EF4444, #DC2626)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.04)' }}
+                            className="planejamento-glass-fill h-full transition-all duration-500 z-20"
+                            style={{
+                              width: `${itemPctVermelho}%`,
+                              background: "linear-gradient(180deg, rgba(246, 126, 126, 0.96) 0%, rgba(226, 82, 82, 0.95) 52%, rgba(196, 58, 58, 0.96) 100%)",
+                            }}
                           />
                         )}
                       </div>
@@ -1001,36 +1032,39 @@ export default function Orcamentos() {
                 isMobile={isMobile}
                 onBack={undefined}
                 backButtonColor="#1e3a8a"
+                mobileLabelStyle={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+                mobileLabelClassName="text-[1.05rem] font-semibold text-[#112B5E] tracking-[-0.015em] leading-tight antialiased"
               />
             </div>
 
 
 
             {/* Bloco Planejamento do Mês */}
-            <div className="flex flex-col rounded-2xl shadow-[0_8px_24px_rgba(15,23,42,.06)] border border-slate-200/80 px-3 pb-3 pt-2 mb-4" style={{ background: "linear-gradient(180deg, #FFFFFF, #FAFBFD)" }}>
-              <div className="flex items-start justify-between mb-2.5">
-                <div className="flex items-start gap-1.5">
-                  <span className="text-[1.2rem] select-none mt-[5px]">🧮</span>
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-[1.05rem] font-bold text-[#112B5E] tracking-[0.2px] leading-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
-                        Planejamento Mensal
-                      </h2>
-                      {renderPendingBell()}
-                    </div>
-                    <span className="text-[13px] font-medium text-slate-500 mt-[-5px] leading-tight">
-                      {(new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(currentDate).replace(' de ', '/')).charAt(0).toUpperCase() + (new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(currentDate).replace(' de ', '/')).slice(1)}
-                    </span>
+            <div
+              className="flex flex-col rounded-2xl shadow-[0_8px_24px_rgba(15,23,42,.06)] border border-slate-200/80 px-[14px] pb-3 pt-2 mb-4 antialiased"
+              style={{
+                background: "linear-gradient(180deg, #FFFFFF, #FAFBFD)",
+                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+              }}
+            >
+              <div className="flex items-center justify-between mb-2.5 pt-0.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[1.2rem] select-none leading-none">🧮</span>
+                  <div className="flex items-center gap-2 -mt-[2px]">
+                    <h2 className="text-[1.05rem] font-semibold text-[#112B5E] tracking-[-0.015em] leading-tight">
+                      Planejamento Mensal
+                    </h2>
+                    {renderPendingBell()}
                   </div>
                 </div>
 
                 <button
                   onClick={handleOpenDelete}
                   disabled={orcamentos.length === 0}
-                  className="flex items-center justify-center text-red-500 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:text-red-600 active:scale-95 mt-[8px]"
+                  className="flex items-center justify-center p-1 -mr-1 -mt-[2px] -translate-y-[2px] rounded-lg text-red-500 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:text-red-600 active:scale-95"
                   title={orcamentos.length === 0 ? "Nenhum planejamento para excluir" : "Excluir Planejamentos"}
                 >
-                  <Trash2 className="w-[18px] h-[18px]" strokeWidth={2.5} />
+                  <Trash2 className="w-[18px] h-[18px]" strokeWidth={2.2} />
                 </button>
               </div>
 
@@ -1051,48 +1085,37 @@ export default function Orcamentos() {
                     {/* Valores Superiores */}
                     <div className="flex justify-between items-start mb-0.5">
                       <div className="flex flex-col gap-0">
-                        <span className="font-medium text-slate-500 text-[11px] leading-tight">Utilizado</span>
-                        <span className="font-bold text-[#1D6FF0] text-[15px] leading-tight mt-[1px]">{formatCurrency(totalRealizado)}</span>
+                        <span className="font-medium text-[#64748B] text-[11.5px] leading-tight">Utilizado</span>
+                        <span className="font-bold text-[#1D6FF0] text-[15.5px] leading-tight mt-[1px] tabular-nums tracking-[-0.015em]">{formatCurrency(totalRealizado)}</span>
                       </div>
                       <div className="flex flex-col items-end gap-0">
-                        <span className="font-medium text-slate-500 text-[11px] leading-tight">Planejado</span>
-                        <span className="font-bold text-purple-600 text-[15px] leading-tight mt-[1px]">{formatCurrency(totalPlanejado)}</span>
+                        <span className="font-medium text-[#64748B] text-[11.5px] leading-tight">Planejado</span>
+                        <span className="font-bold text-purple-600 text-[15.5px] leading-tight mt-[1px] tabular-nums tracking-[-0.015em]">{formatCurrency(totalPlanejado)}</span>
                       </div>
                     </div>
 
                     {/* Barra de Progresso Inteligente */}
-                    <div
-                      className="relative flex w-full rounded-full h-[26px] overflow-hidden mt-0.5 mb-1.5"
-                      style={{
-                        background: "#D4DBE5",
-                        boxShadow: "inset 0 3px 8px rgba(0,0,0,0.18), inset 0 -2px 4px rgba(255,255,255,0.55), 0 1px 2px rgba(0,0,0,0.08)",
-                        border: "1px solid rgba(255,255,255,0.65)"
-                      }}
-                    >
-                      <div className="absolute top-0 left-0 w-full h-full rounded-full pointer-events-none z-30" style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0.18), transparent 35%)" }} />
+                    <div className="planejamento-glass-track flex w-full h-[26px] mt-0.5 mb-1.5">
                       <div
-                        className="h-full transition-all duration-500 relative z-10"
+                        className="planejamento-glass-fill h-full transition-all duration-500 z-10"
                         style={{
                           width: `${pctAzulVisual}%`,
-                          background: "linear-gradient(180deg, #3EA0FF 0%, #1677FF 45%, #0F5FD7 100%)",
-                          boxShadow: "inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -2px 3px rgba(0,0,0,0.08)"
+                          background: "linear-gradient(180deg, rgba(84, 166, 252, 0.96) 0%, rgba(42, 128, 240, 0.95) 52%, rgba(28, 104, 218, 0.96) 100%)",
                         }}
                       />
                       <div
-                        className="h-full transition-all duration-500 relative z-0"
+                        className="planejamento-glass-fill h-full transition-all duration-500 z-0"
                         style={{
                           width: `${pctRoxoVisual}%`,
-                          background: "linear-gradient(180deg, #D8B4FE 0%, #C084FC 45%, #A855F7 100%)",
-                          boxShadow: "inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -2px 3px rgba(0,0,0,0.08)"
+                          background: "linear-gradient(180deg, rgba(204, 168, 254, 0.94) 0%, rgba(182, 134, 248, 0.94) 52%, rgba(162, 108, 236, 0.95) 100%)",
                         }}
                       />
                       {isExcedidoReceita && (
                         <div
-                          className="h-full transition-all duration-500 relative z-20"
+                          className="planejamento-glass-fill h-full transition-all duration-500 z-20"
                           style={{
                             width: `${pctVermelhoVisual}%`,
-                            background: "linear-gradient(180deg, #f87171 0%, #dc2626 45%, #991b1b 100%)",
-                            boxShadow: "inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -2px 3px rgba(0,0,0,0.08)"
+                            background: "linear-gradient(180deg, rgba(246, 126, 126, 0.96) 0%, rgba(226, 82, 82, 0.95) 52%, rgba(196, 58, 58, 0.96) 100%)",
                           }}
                         />
                       )}
@@ -1101,22 +1124,25 @@ export default function Orcamentos() {
                     {/* Status Inferior */}
                     <div className="flex justify-between items-start mt-0.5">
                       <div className="flex flex-col gap-0">
-                        <span className="font-medium text-slate-500 text-[11px] leading-tight">Disponível</span>
-                        <span className="font-bold text-purple-600 text-[13px] leading-tight mt-[1px]">{formatCurrency(disponivelPlanejamento)}</span>
+                        <span className="font-medium text-[#64748B] text-[11.5px] leading-tight">Disponível</span>
+                        <span className="font-semibold text-purple-600 text-[13.5px] leading-tight mt-[1px] tabular-nums tracking-[-0.01em]">{formatCurrency(disponivelPlanejamento)}</span>
                       </div>
                       <div className="flex flex-col items-end gap-0">
-                        <span className="font-medium text-slate-500 text-[11px] leading-tight">Sem Planejamento</span>
-                        <span className="font-bold text-slate-500 text-[13px] leading-tight mt-[1px]">{formatCurrency(saldoNaoPlanejado)}</span>
+                        <span className="font-medium text-[#64748B] text-[11.5px] leading-tight">Sem Planejamento</span>
+                        <span className="font-semibold text-[#475569] text-[13.5px] leading-tight mt-[1px] tabular-nums tracking-[-0.01em]">{formatCurrency(saldoNaoPlanejado)}</span>
                       </div>
                     </div>
 
                     {/* Botão Novo Planejamento Mobile */}
                     <Button
                       onClick={handleOpenAdd}
-                      className="h-[36px] w-full mt-1.5 px-0 rounded-[11px] font-bold text-sm text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[0_3px_8px_rgba(0,0,0,0.4)] flex items-center justify-center gap-1"
-                      style={{ background: "linear-gradient(135deg, #3B82F6, #2563EB, #1D4ED8)", borderBottom: "1px solid rgba(0,0,0,0.4)", boxShadow: "0 4px 12px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.25)", textShadow: "0 1px 1px rgba(0, 0, 0, 0.15)" }}
+                      className="h-[36px] w-full mt-1.5 px-0 rounded-[11px] font-bold text-[14px] text-white border-none transition-all hover:-translate-y-[1px] active:translate-y-[1px] flex items-center justify-center gap-1"
+                      style={{
+                        background: "linear-gradient(180deg, #3B89F6 0%, #256EEB 55%, #1D5FD8 100%)",
+                        boxShadow: "0 1px 2px rgba(29, 95, 216, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(15, 58, 148, 0.22)",
+                      }}
                     >
-                      <span className="text-[18px] leading-none mb-[2px] font-medium">+</span>
+                      <span className="text-[17px] leading-none -mt-[1px] font-medium">+</span>
                       Novo Planejamento
                     </Button>
                   </div>
@@ -1263,6 +1289,7 @@ export default function Orcamentos() {
       {/* Modal de Inclusão / Edição */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent
+          aria-describedby={undefined}
           onOpenAutoFocus={(e) => e.preventDefault()}
           className={cn(
             isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 !pb-[13px]" : "sm:max-w-[421px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[16px]",
@@ -1458,6 +1485,7 @@ export default function Orcamentos() {
       {/* EXCLUIR PLANEJAMENTO MODAL */}
       <Dialog open={isDeleteModalOpen} onOpenChange={setIsDeleteModalOpen}>
         <DialogContent
+          aria-describedby={undefined}
           className={cn(
             isMobile ? "dialog-mobile w-[99%] max-w-[99%] !px-4 p-4 !pb-4 min-h-[300px] !rounded-[22px] shadow-none border-none" : "sm:max-w-[400px] !pb-5 !rounded-[22px] shadow-none border-none"
           )}

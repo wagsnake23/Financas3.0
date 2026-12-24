@@ -274,24 +274,33 @@ export const TransactionList = ({
       ? summary.receivedIncome
       : summary.income - summary.expense;
 
+  // Despesas do cartão selecionado no ciclo atual (independente de pesquisa textual, categoria, tipo ou status da listagem)
+  const cardCycleExpenses = useMemo(() => {
+    if (!isValidUuid(filterPaymentOptionId)) return [];
+    return transactions.filter(
+      t =>
+        t.type === "expense" &&
+        t.forma_pagamento === "cartao" &&
+        t.cartao_id === filterPaymentOptionId
+    );
+  }, [transactions, filterPaymentOptionId]);
+
   const { totalPaidCard, totalPendingCard, totalCardExpenses } = useMemo(() => {
     let paid = 0;
     let pending = 0;
-    filteredTransactions
-      .filter(t => t.type === "expense")
-      .forEach(transaction => {
-        if (transaction.status === "Recebida") {
-          paid += transaction.amount;
-        } else {
-          pending += transaction.amount;
-        }
-      });
+    cardCycleExpenses.forEach(transaction => {
+      if (transaction.status === "Recebida") {
+        paid += transaction.amount;
+      } else {
+        pending += transaction.amount;
+      }
+    });
     return { totalPaidCard: paid, totalPendingCard: pending, totalCardExpenses: paid + pending };
-  }, [filteredTransactions]);
+  }, [cardCycleExpenses]);
 
   const lastPaymentDate = useMemo(() => {
-    const paidExpenses = filteredTransactions.filter(
-      t => t.type === "expense" && t.status === "Recebida" && t.paymentTimestamp
+    const paidExpenses = cardCycleExpenses.filter(
+      t => t.status === "Recebida" && t.paymentTimestamp
     );
     if (paidExpenses.length === 0) return null;
 
@@ -301,7 +310,7 @@ export const TransactionList = ({
       return dateB - dateA;
     });
     return sorted[0].paymentTimestamp;
-  }, [filteredTransactions]);
+  }, [cardCycleExpenses]);
 
   const selectableCategories = useMemo(() => {
     if (filterType === "income") {
@@ -409,14 +418,9 @@ export const TransactionList = ({
   const disablePayInvoiceButton = useMemo(() => {
     if (!isValidUuid(filterPaymentOptionId)) return true;
     if (loadingPayInvoice) return true;
-    const hasPendingExpenses = filteredTransactions.some(t =>
-      t.type === "expense" &&
-      t.status !== "Recebida" &&
-      t.forma_pagamento === "cartao" &&
-      t.cartao_id === filterPaymentOptionId
-    );
+    const hasPendingExpenses = cardCycleExpenses.some(t => t.status !== "Recebida");
     return !hasPendingExpenses;
-  }, [filterPaymentOptionId, loadingPayInvoice, filteredTransactions]);
+  }, [filterPaymentOptionId, loadingPayInvoice, cardCycleExpenses]);
 
   const hideTypeFilter = isMobile && filterPaymentOptionId !== "all";
 
@@ -431,6 +435,39 @@ export const TransactionList = ({
 
   // Usa statusFilteredTransactions tanto no mobile quanto no desktop
   const transactionsToDisplay = statusFilteredTransactions;
+
+  // Agregação unificada e sincronizada (Desktop e Mobile) usando exatamente o conjunto filtrado exibido na listagem
+  const filteredSummary = useMemo(() => {
+    return statusFilteredTransactions.reduce(
+      (acc, t) => {
+        if (t.type === "income") {
+          acc.income += t.amount;
+          if (t.status === "Recebida") {
+            acc.receivedIncome += t.amount;
+          } else {
+            acc.pendingIncome += t.amount;
+          }
+        } else {
+          acc.expense += t.amount;
+          if (t.status === "Recebida") {
+            acc.paidExpense += t.amount;
+          }
+        }
+        acc.count += 1;
+        return acc;
+      },
+      { income: 0, expense: 0, count: 0, paidExpense: 0, receivedIncome: 0, pendingIncome: 0 }
+    );
+  }, [statusFilteredTransactions]);
+
+  const filteredBalance = filteredSummary.income - filteredSummary.expense;
+  const mobileExpenseBalance = filteredSummary.paidExpense - filteredSummary.expense;
+  const mobileSummaryBalance =
+    filterType === "expense"
+      ? (Math.abs(mobileExpenseBalance) < 0.005 ? 0 : mobileExpenseBalance)
+      : filterType === "income"
+        ? filteredSummary.receivedIncome
+        : filteredBalance;
 
   // Remove auto-scroll
   const getTodayMarkerText = () => {
@@ -554,7 +591,7 @@ export const TransactionList = ({
         "flex flex-col",
         isMobile ? "shrink-0 gap-2 mb-1 mt-0" : "mb-2 mt-1 pb-3 border-b border-slate-200/60"
       )}>
-        <div className={cn("flex w-full", isMobile ? "flex-col" : "flex-row gap-2")}>
+        <div className={cn("flex w-full", isMobile ? "flex-col" : "flex-row gap-2 lancamentos-desktop-filters")}>
         {/* Campo de Pesquisa */}
         <div className={cn("relative group w-full", !isMobile && "flex-[1.5]")}>
           <Input
@@ -565,7 +602,7 @@ export const TransactionList = ({
               "pl-10 pr-10 rounded-xl transition-all placeholder:font-normal",
               isMobile
                 ? "h-9 border border-solid border-[#D5E3F2] shadow-[0_1px_3px_rgba(40,126,209,0.06),inset_0_1px_2px_rgba(15,23,42,0.04)] outline-none ring-0 focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#287ED1]/15 focus-visible:ring-offset-0 focus-visible:border-[#287ED1] bg-[#FFFFFF] placeholder:text-[#8995A5] placeholder:font-normal text-[#263548] text-[14px] font-normal leading-[20px] antialiased"
-                : "h-[42px] border-[#E2E8F0] shadow-sm bg-white focus-visible:ring-0 text-[15px] placeholder:text-slate-500"
+                : "h-[42px] input-3d-premium font-medium text-[14px] placeholder:text-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
             )}
           />
           <div className="absolute left-3.5 inset-y-0 flex items-center pointer-events-none z-10">
@@ -596,11 +633,12 @@ export const TransactionList = ({
             {/* Chip: Tipo */}
             <Select value={filterType} onValueChange={setFilterType}>
               <SelectTrigger
+                data-filter-tone={filterType !== "all" ? (filterType === "expense" ? "expense" : "income") : undefined}
                 className={cn(
-                  "flex-1 h-[40px] px-3.5 text-[13px] whitespace-nowrap transition-all shadow-none border rounded-[12px] [&>svg]:opacity-100",
+                  "flex-1 h-[42px] px-3.5 text-[14px] whitespace-nowrap rounded-xl input-3d-premium focus:ring-0 focus:ring-offset-0 [&>svg]:opacity-100",
                   filterType !== "all"
-                    ? "bg-white hover:bg-slate-50 border-[#E2E8F0] font-bold [&>svg]:text-current " + (filterType === "expense" ? "text-[#E55B5B]" : "text-[#26A765]")
-                    : "bg-white text-slate-600 hover:bg-slate-50 border-[#E2E8F0] font-medium [&>svg]:text-slate-400"
+                    ? "font-bold [&>svg]:text-current"
+                    : "font-medium [&>svg]:text-slate-400"
                 )}
               >
                 <div className="flex items-center gap-1.5">
@@ -617,11 +655,12 @@ export const TransactionList = ({
             {/* Chip: Status */}
             <Select value={filterStatus} onValueChange={(val: "all" | "paid" | "pending") => setFilterStatus(val)}>
               <SelectTrigger
+                data-filter-tone={filterStatus !== "all" ? (filterStatus === "paid" ? "income" : "expense") : undefined}
                 className={cn(
-                  "flex-1 h-[40px] px-3.5 text-[13px] whitespace-nowrap transition-all shadow-none border rounded-[12px] [&>svg]:opacity-100",
+                  "flex-1 h-[42px] px-3.5 text-[14px] whitespace-nowrap rounded-xl input-3d-premium focus:ring-0 focus:ring-offset-0 [&>svg]:opacity-100",
                   filterStatus !== "all"
-                    ? "bg-white hover:bg-slate-50 border-[#E2E8F0] font-bold [&>svg]:text-current " + (filterStatus === "paid" ? "text-[#26A765]" : "text-[#E55B5B]")
-                    : "bg-white text-slate-600 hover:bg-slate-50 border-[#E2E8F0] font-medium [&>svg]:text-slate-400"
+                    ? "font-bold [&>svg]:text-current"
+                    : "font-medium [&>svg]:text-slate-400"
                 )}
               >
                 <SelectValue placeholder="Status" />
@@ -636,11 +675,16 @@ export const TransactionList = ({
             {/* Chip: Forma de Pagamento */}
             <Select value={filterPaymentOptionId} onValueChange={setFilterPaymentOptionId}>
               <SelectTrigger
-                className={cn(
-                  "flex-1 h-[40px] px-3.5 text-[13px] whitespace-nowrap transition-all shadow-none border rounded-[12px] [&>svg]:opacity-100",
+                data-filter-tone={
                   filterPaymentOptionId !== "all"
-                    ? "bg-white hover:bg-slate-50 border-[#E2E8F0] font-bold [&>svg]:text-current " + (isValidUuid(filterPaymentOptionId) ? "text-[#2B75D6]" : (filterType === "expense" ? "text-[#E55B5B]" : "text-[#26A765]"))
-                    : "bg-white text-slate-600 hover:bg-slate-50 border-[#E2E8F0] font-medium [&>svg]:text-slate-400"
+                    ? (isValidUuid(filterPaymentOptionId) ? "card" : (filterType === "expense" ? "expense" : "income"))
+                    : undefined
+                }
+                className={cn(
+                  "flex-1 h-[42px] px-3.5 text-[14px] whitespace-nowrap rounded-xl input-3d-premium focus:ring-0 focus:ring-offset-0 [&>svg]:opacity-100",
+                  filterPaymentOptionId !== "all"
+                    ? "font-bold [&>svg]:text-current"
+                    : "font-medium [&>svg]:text-slate-400"
                 )}
               >
                 <SelectValue placeholder="Forma de Pagamento" />
@@ -659,11 +703,16 @@ export const TransactionList = ({
 
         {/* Resumo Integrado (Apenas Desktop) */}
         {!isMobile && (
-          <div className="flex flex-row w-full pt-3 pb-0 px-0 gap-2 items-center">
+          <div
+            className="flex flex-row w-full pt-3 pb-0 px-0 gap-2 items-center antialiased"
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+          >
             {/* Bloco 1: Alinha com o campo de Busca */}
             <div className="flex-[1.5] flex flex-row items-baseline justify-start gap-1.5 relative">
-              <span className="text-[13px] text-slate-500 font-medium">Lançamentos:</span>
-              <span className="text-[14px] font-bold text-slate-700">{summary.count} itens</span>
+              <span className="text-[13px] text-[#64748B] font-medium">Lançamentos:</span>
+              <span className="text-[14.5px] font-semibold text-[#263445] tracking-[-0.015em] tabular-nums">
+                {filteredSummary.count} {filteredSummary.count === 1 ? "item" : "itens"}
+              </span>
               <div className="absolute -right-[5px] w-[1px] h-4 bg-slate-200" style={{ marginRight: '-0.5px' }}></div>
             </div>
 
@@ -671,39 +720,33 @@ export const TransactionList = ({
             <div className="flex-[3] flex flex-row gap-2 items-center">
               {/* Alinha com Tipo */}
               <div className="flex-1 flex flex-row items-baseline justify-start gap-1.5 relative pl-3.5">
-                <span className="text-[13px] text-slate-500 font-medium">
-                  {filterType === 'expense' ? 'Valor Pago:' : 'Receitas:'}
+                <span className="text-[13px] text-[#64748B] font-medium">
+                  Receitas:
                 </span>
-                <span className="text-[14px] font-bold text-[#22C55E]">
-                  {formatCurrency(filterType === 'expense' ? summary.paidExpense : summary.income, true)}
+                <span className="text-[14.5px] font-semibold text-[#16A36A] tracking-[-0.015em] tabular-nums">
+                  {formatCurrency(filteredSummary.income, true)}
                 </span>
                 <div className="absolute -right-[5px] w-[1px] h-4 bg-slate-200" style={{ marginRight: '-0.5px' }}></div>
               </div>
 
               {/* Alinha com Status */}
               <div className="flex-1 flex flex-row items-baseline justify-start gap-1.5 relative pl-3.5">
-                <span className="text-[13px] text-slate-500 font-medium">
-                  {filterType === 'income' ? 'Pendente:' : 'Despesas:'}
+                <span className="text-[13px] text-[#64748B] font-medium">
+                  Despesas:
                 </span>
-                <span className={cn(
-                  "text-[14px] font-bold",
-                  filterType === 'income' ? "text-[#FF8888]" : "text-[#E55B5B]"
-                )}>
-                  {formatCurrency(filterType === 'income' ? summary.pendingIncome : summary.expense, true)}
+                <span className="text-[14.5px] font-semibold text-[#D65A65] tracking-[-0.015em] tabular-nums">
+                  {formatCurrency(filteredSummary.expense, true)}
                 </span>
                 <div className="absolute -right-[5px] w-[1px] h-4 bg-slate-200" style={{ marginRight: '-0.5px' }}></div>
               </div>
 
               {/* Alinha com Forma de Pagamento */}
               <div className="flex-1 flex flex-row items-baseline justify-end gap-1.5 relative">
-                <span className="text-[13px] text-slate-500 font-medium">
-                  {filterType === 'income' ? 'Recebidas:' : 'Saldo:'}
+                <span className="text-[13px] text-[#64748B] font-medium">
+                  Saldo:
                 </span>
-                <span className={cn(
-                  "text-[14px] font-bold",
-                  filterType === 'income' ? "text-primary" : "text-[#3B82F6]"
-                )}>
-                  {formatCurrency(filterType === 'income' ? summary.receivedIncome : accumulatedValue, true)}
+                <span className="text-[14.5px] font-semibold text-[#3976C8] tracking-[-0.015em] tabular-nums">
+                  {formatCurrency(filteredBalance, true)}
                 </span>
               </div>
             </div>
@@ -998,7 +1041,7 @@ export const TransactionList = ({
                     {filterType === 'expense' ? 'Pago' : 'Receitas'}
                   </span>
                   <span className="text-sm xs:text-[15px] font-bold text-[#22C55E] mt-0.5 whitespace-nowrap">
-                    {formatCurrency(filterType === 'expense' ? summary.paidExpense : summary.income, true)}
+                    {formatCurrency(filterType === 'expense' ? filteredSummary.paidExpense : filteredSummary.income, true)}
                   </span>
                 </div>
 
@@ -1011,7 +1054,7 @@ export const TransactionList = ({
                     "text-sm xs:text-[15px] font-bold mt-0.5 whitespace-nowrap",
                     filterType === 'income' ? "text-[#FF8888]" : "text-destructive"
                   )}>
-                    {formatCurrency(filterType === 'income' ? summary.pendingIncome : summary.expense, true)}
+                    {formatCurrency(filterType === 'income' ? filteredSummary.pendingIncome : filteredSummary.expense, true)}
                   </span>
                 </div>
 
@@ -1021,7 +1064,7 @@ export const TransactionList = ({
                     Saldo
                   </span>
                   <span className="text-sm xs:text-[15px] font-bold text-[#246BC0] mt-0.5 whitespace-nowrap">
-                    {formatCurrency(accumulatedValue, true)}
+                    {formatCurrency(mobileSummaryBalance, true)}
                   </span>
                 </div>
               </div>

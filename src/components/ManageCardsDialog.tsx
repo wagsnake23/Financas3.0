@@ -311,6 +311,7 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
           </Button>
         </DialogTrigger>
         <DialogContent 
+          aria-describedby={undefined}
           onOpenAutoFocus={(e) => e.preventDefault()}
           className={cn(
             isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 !pb-[11px]" : "sm:max-w-[425px] sm:max-h-[90vh] !rounded-[19px] sm:!pb-[14px]",
@@ -418,6 +419,7 @@ export const ManageCardsDialog: React.FC<ManageCardsDialogProps> = ({
       {/* Dialog for Editing Card */}
       <Dialog open={isEditCardOpen} onOpenChange={setIsEditCardOpen}>
         <DialogContent 
+          aria-describedby={undefined}
           onOpenAutoFocus={(e) => e.preventDefault()} 
           className={cn(
             isMobile ? "dialog-mobile w-[calc(100%-4px)] max-w-[calc(100%-4px)] !rounded-[19px] !px-3 !pb-[8px]" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[19px] sm:!pb-[11px]",
