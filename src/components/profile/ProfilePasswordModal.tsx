@@ -65,8 +65,16 @@ export function ProfilePasswordModal() {
       if (!open) form.reset();
     }}>
       <DialogTrigger asChild>
-        <Button className="w-full rounded-[16px] bg-gradient-to-b from-[#FB923C] to-[#F97316] hover:opacity-90 text-white font-bold text-[17px] shadow-[0_4px_14px_rgba(249,115,22,0.3)] h-12 transition-all hover:translate-y-[-1px]">
-          <Lock className="w-4 h-4 mr-2 text-white/90" />
+        <Button
+          className="w-full rounded-[16px] text-white font-semibold text-[16px] tracking-[-0.01em] h-12 border-none transition-all hover:-translate-y-[1px] active:translate-y-[0.5px] active:scale-[0.99] antialiased"
+          style={{
+            background: "linear-gradient(180deg, #FB923C 0%, #F97316 55%, #EA580C 100%)",
+            boxShadow:
+              "0 4px 12px -2px rgba(249, 115, 22, 0.28), 0 1px 2px rgba(234, 88, 12, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(15, 23, 42, 0.12)",
+            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+          }}
+        >
+          <Lock className="w-4 h-4 mr-2 text-white shrink-0" strokeWidth={2.3} />
           Alterar Senha
         </Button>
       </DialogTrigger>

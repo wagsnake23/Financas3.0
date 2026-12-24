@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,6 +36,52 @@ export function ProfileAccountForm({ profile, user }: ProfileFormProps) {
     },
   });
 
+  const lastSyncedRef = useRef<{ userId: string; nome: string; apelido: string } | null>(
+    profile
+      ? {
+          userId: user.id,
+          nome: profile.nome || "",
+          apelido: profile.apelido || "",
+        }
+      : null
+  );
+
+  useEffect(() => {
+    const isDifferentUser =
+      lastSyncedRef.current !== null && lastSyncedRef.current.userId !== user.id;
+
+    if (!profile) {
+      if (isDifferentUser) {
+        form.reset({ nome: "", apelido: "" });
+        lastSyncedRef.current = null;
+      }
+      return;
+    }
+
+    const nextNome = profile.nome || "";
+    const nextApelido = profile.apelido || "";
+
+    const alreadySynced =
+      lastSyncedRef.current !== null &&
+      lastSyncedRef.current.userId === user.id &&
+      lastSyncedRef.current.nome === nextNome &&
+      lastSyncedRef.current.apelido === nextApelido;
+
+    if (alreadySynced) return;
+
+    if (isDifferentUser || !form.formState.isDirty) {
+      form.reset({
+        nome: nextNome,
+        apelido: nextApelido,
+      });
+      lastSyncedRef.current = {
+        userId: user.id,
+        nome: nextNome,
+        apelido: nextApelido,
+      };
+    }
+  }, [user.id, profile, profile?.nome, profile?.apelido, form]);
+
   const onSubmit = async (values: ProfileFormValues) => {
     try {
       setIsUpdating(true);
@@ -56,6 +102,18 @@ export function ProfileAccountForm({ profile, user }: ProfileFormProps) {
       await supabase.auth.updateUser({
         data: { nome: values.nome }
       });
+
+      const savedApelido = apelidoFormatado || "";
+
+      form.reset({
+        nome: values.nome,
+        apelido: savedApelido,
+      });
+      lastSyncedRef.current = {
+        userId: user.id,
+        nome: values.nome,
+        apelido: savedApelido,
+      };
 
       queryClient.invalidateQueries({ queryKey: ["profile"] });
       showSuccessToast("Perfil atualizado com sucesso!");
@@ -78,32 +136,49 @@ export function ProfileAccountForm({ profile, user }: ProfileFormProps) {
     }).format(new Date(dateString));
   };
 
+  const editableInputClass =
+    "h-12 rounded-[14px] bg-white border border-[#DCE6F3] shadow-[inset_0_1px_2px_rgba(15,23,42,0.035),0_1px_0_rgba(255,255,255,0.9)] text-[#1E293B] placeholder:text-slate-400 text-[14.5px] font-semibold tracking-normal focus-visible:ring-2 focus-visible:ring-[#3B82F6]/25 focus-visible:border-[#60A5FA] focus-visible:ring-offset-0 transition-colors";
+
+  const readonlyInputClass =
+    "h-12 rounded-[14px] bg-[#F4F8FD] border border-[#DFE9F6] shadow-[inset_0_1px_2px_rgba(30,58,138,0.03)] text-[#2D4F8E] cursor-default text-[14.5px] font-medium tracking-normal tabular-nums focus-visible:ring-0 focus-visible:ring-offset-0";
+
+  const labelClass =
+    "text-[13px] font-semibold text-[#1E3A8A]/90 tracking-[-0.005em] flex items-center gap-1.5";
+
   return (
-    <div className="w-full">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-10 h-10 rounded-2xl bg-[#EEF5FF] flex items-center justify-center shadow-sm border border-blue-100/50">
-          <UserIcon className="w-5 h-5 text-[#3B5B96]" />
+    <div className="w-full md:flex md:flex-col md:flex-1" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
+      <div className="flex items-center gap-3 mb-8 md:mb-6">
+        <div
+          className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
+          style={{
+            background: "linear-gradient(180deg, #F0F6FF 0%, #E1EEFF 100%)",
+            border: "1px solid rgba(59, 130, 246, 0.16)",
+            boxShadow:
+              "0 2px 6px -2px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.90)",
+          }}
+        >
+          <UserIcon className="w-[19px] h-[19px] text-[#2563EB]" strokeWidth={2.2} />
         </div>
-        <h2 className="text-xl font-extrabold text-[#1E3A8B] tracking-tight">
+        <h2 className="text-[20px] font-bold text-[#1E3A8A] tracking-[-0.02em] leading-tight">
           Informações Pessoais
         </h2>
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 md:space-y-4 md:flex md:flex-col md:flex-1">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-5">
             <FormField
               control={form.control}
               name="nome"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-bold text-[#1E3A8B] flex items-center gap-1.5">
-                    📝 Nome Completo <span className="text-red-500">*</span>
+                  <FormLabel className={labelClass}>
+                    📝 Nome Completo <span className="text-rose-500">*</span>
                   </FormLabel>
                   <FormControl>
                     <Input 
                       placeholder="Seu nome completo" 
-                      className="h-12 rounded-[16px] bg-[#F1F5F9] border border-slate-200 border-t-slate-300 shadow-[inset_0_3px_6px_rgba(0,0,0,0.05)] text-slate-800 text-[15px] font-semibold focus-visible:ring-[#3B5B96]" 
+                      className={editableInputClass}
                       {...field} 
                     />
                 </FormControl>
@@ -117,18 +192,18 @@ export function ProfileAccountForm({ profile, user }: ProfileFormProps) {
             name="apelido"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="font-bold text-[#1E3A8B] flex items-center gap-1.5">
-                  🏷️ Apelido <span className="text-slate-400 font-normal">(Opcional)</span>
+                <FormLabel className={labelClass}>
+                  🏷️ Apelido <span className="text-slate-400 font-medium text-[12px]">(Opcional)</span>
                 </FormLabel>
                 <FormControl>
                   <div className="relative">
                     <Input 
                       placeholder="Como prefere ser chamado" 
                       maxLength={15}
-                      className="h-12 rounded-[16px] bg-[#F1F5F9] border border-slate-200 border-t-slate-300 shadow-[inset_0_3px_6px_rgba(0,0,0,0.05)] text-slate-800 text-[15px] font-semibold focus-visible:ring-[#3B5B96] pr-16" 
+                      className={`${editableInputClass} pr-16`}
                       {...field} 
                     />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-slate-400 select-none pointer-events-none">
+                    <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-medium text-slate-400 tabular-nums select-none pointer-events-none">
                       {(field.value || "").length} / 15
                     </div>
                   </div>
@@ -139,56 +214,62 @@ export function ProfileAccountForm({ profile, user }: ProfileFormProps) {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-5">
           <FormItem>
-            <FormLabel className="font-bold text-[#1E3A8B] flex items-center gap-1.5">
+            <FormLabel className={labelClass}>
               📧 Email
             </FormLabel>
             <FormControl>
               <Input 
                 value={user.email} 
                 readOnly 
-                className="h-12 rounded-[16px] bg-[#F1F5F9] border border-slate-200 border-t-slate-300 shadow-[inset_0_3px_6px_rgba(0,0,0,0.05)] text-[#3B5B96] cursor-not-allowed text-[15px] font-semibold" 
+                className={readonlyInputClass}
               />
             </FormControl>
           </FormItem>
 
           <FormItem>
-            <FormLabel className="font-bold text-[#1E3A8B] flex items-center gap-1.5">
+            <FormLabel className={labelClass}>
               🎂 Data de Cadastro
             </FormLabel>
             <FormControl>
               <Input 
                 value={user.created_at ? new Intl.DateTimeFormat("pt-BR").format(new Date(user.created_at)) : "Indisponível"} 
                 readOnly 
-                className="h-12 rounded-[16px] bg-[#F1F5F9] border border-slate-200 border-t-slate-300 shadow-[inset_0_3px_6px_rgba(0,0,0,0.05)] text-[#3B5B96] cursor-not-allowed text-[15px] font-semibold" 
+                className={readonlyInputClass}
               />
             </FormControl>
           </FormItem>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-5">
           <FormItem>
-            <FormLabel className="font-bold text-[#1E3A8B] flex items-center gap-1.5">
+            <FormLabel className={labelClass}>
               ⏱️ Último Acesso
             </FormLabel>
             <FormControl>
               <Input 
                 value={formatDate(user.last_sign_in_at)} 
                 readOnly 
-                className="h-12 rounded-[16px] bg-[#F1F5F9] border border-slate-200 border-t-slate-300 shadow-[inset_0_3px_6px_rgba(0,0,0,0.05)] text-[#3B5B96] cursor-not-allowed text-[15px] font-semibold" 
+                className={readonlyInputClass}
               />
             </FormControl>
           </FormItem>
         </div>
 
-        <div className="flex md:justify-end !mt-8 md:!mt-[45px]">
+        <div className="flex md:justify-end !mt-8 md:!mt-auto md:pt-5">
           <Button 
             type="submit" 
             disabled={isUpdating}
-            className="w-full md:w-auto h-12 px-8 rounded-[16px] font-bold text-[17px] bg-gradient-to-b from-[#4A72BA] to-[#3B5B96] hover:opacity-90 text-white shadow-[0_4px_14px_rgba(59,91,150,0.3)] hover:-translate-y-[1px] transition-all"
+            className="w-full md:w-auto h-12 px-8 rounded-[16px] text-white font-semibold text-[16px] tracking-[-0.01em] border-none transition-all hover:-translate-y-[1px] active:translate-y-[0.5px] active:scale-[0.99] antialiased"
+            style={{
+              background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 55%, #1D58C8 100%)",
+              boxShadow:
+                "0 4px 12px -2px rgba(37, 99, 235, 0.28), 0 1px 2px rgba(29, 88, 200, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(15, 23, 42, 0.12)",
+              fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+            }}
           >
-            <Save className="w-5 h-5 mr-2" />
+            <Save className="w-[18px] h-[18px] mr-2 text-white shrink-0" strokeWidth={2.2} />
             {isUpdating ? "Salvando..." : "Salvar Alterações"}
           </Button>
         </div>

@@ -211,6 +211,11 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
         .gerenciar-assinatura-modal > button:active {
           transform: scale(0.94);
         }
+        .gerenciar-assinatura-modal .app-brand-title,
+        .gerenciar-assinatura-modal .app-brand-dollar {
+          filter: none !important;
+          text-shadow: none !important;
+        }
       `}</style>
       <DialogContent
         onOpenAutoFocus={(e) => e.preventDefault()}
@@ -227,24 +232,19 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
           fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
         }}
       >
-        <DialogHeader className="mb-3">
-          <div className="flex items-center gap-2 mb-1">
-            <span
-              className="text-xl leading-none select-none"
-              style={{ filter: "drop-shadow(0 2px 3px rgba(30, 58, 138, 0.18))" }}
-            >
-              💳
-            </span>
-            <DialogTitle className="text-[18px] font-semibold text-[#1E3A8B] tracking-[-0.02em]">
+        <DialogHeader className="mb-4 space-y-0 pr-8">
+          <div className="flex items-center gap-2">
+            <CreditCard className="w-[20px] h-[20px] text-[#1D58C8] shrink-0" strokeWidth={2.25} />
+            <DialogTitle className="text-[19px] font-extrabold text-[#173A8A] tracking-[-0.025em] leading-tight">
               Gerenciar Assinatura
             </DialogTitle>
           </div>
           {isBlocked ? (
-            <DialogDescription className="text-red-500 font-semibold text-left text-[13px] leading-snug">
+            <DialogDescription className="text-red-500 font-semibold text-left text-[13px] leading-snug mt-1.5">
               Sua conta está bloqueada. Não é possível realizar upgrades no momento.
             </DialogDescription>
           ) : (
-            <DialogDescription className="text-[#64748B] font-medium text-left text-[13px] leading-snug tracking-[-0.005em]">
+            <DialogDescription className="text-[#64748B] font-medium text-left text-[13px] leading-snug tracking-[-0.005em] mt-1.5">
               Escolha o plano que melhor atende às suas necessidades.
             </DialogDescription>
           )}
@@ -306,7 +306,7 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                   >
                     🧪
                   </span>
-                  <h3 className={cn("text-[15px] font-semibold tracking-[-0.015em]", isExpired ? "text-red-700" : "text-[#1E293B]")}>
+                  <h3 className={cn("text-[15.5px] font-bold tracking-[-0.02em]", isExpired ? "text-red-700" : "text-[#15804D]")}>
                     Trial {isExpired ? "Expirado" : ""}
                   </h3>
                 </div>
@@ -375,9 +375,9 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                       ? {
                           background:
                             "radial-gradient(circle at 22% 0%, rgba(147, 197, 253, 0.24), transparent 55%), linear-gradient(145deg, #2B62B8 0%, #1F4D9C 52%, #17387A 100%)",
-                          border: "1px solid rgba(191, 219, 254, 0.34)",
+                          border: "1px solid rgba(191, 219, 254, 0.32)",
                           boxShadow:
-                            "0 10px 26px -6px rgba(23, 56, 122, 0.30), 0 3px 8px rgba(23, 56, 122, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(15, 23, 42, 0.20)",
+                            "0 4px 14px -3px rgba(23, 56, 122, 0.18), 0 1px 4px rgba(23, 56, 122, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(15, 23, 42, 0.16)",
                         }
                       : {
                           background: "linear-gradient(145deg, #FFFFFF 0%, #F7FAFE 100%)",
@@ -391,14 +391,18 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                   <div className="absolute top-3 right-3">
                     <span
                       className={cn(
-                        "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border",
+                        "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-[0.01em]",
                         isExpired
-                          ? "bg-red-100 text-red-700 border-red-200"
-                          : "text-[#78350F] border-amber-200/80 shadow-[0_2px_6px_rgba(245,158,11,0.28)]"
+                          ? "bg-red-100 text-red-700 border border-red-200"
+                          : "text-[#5C3A06]"
                       )}
                       style={
                         !isExpired
-                          ? { background: "linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%)" }
+                          ? {
+                              background: "linear-gradient(135deg, #F8DC88 0%, #EAC054 55%, #D9A736 100%)",
+                              border: "1px solid rgba(255, 244, 206, 0.55)",
+                              boxShadow: "0 1.5px 4px rgba(15, 23, 42, 0.16)",
+                            }
                           : undefined
                       }
                     >
@@ -415,7 +419,7 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                     >
                       💎
                     </span>
-                    <h3 className={cn("text-[15px] font-semibold tracking-[-0.015em]", isHighlighted ? "text-white" : isExpired ? "text-red-700" : "text-[#1E293B]")}>
+                    <h3 className={cn("text-[15.5px] font-bold tracking-[-0.02em]", isHighlighted ? "text-white" : isExpired ? "text-red-700" : "text-[#1D5CC2]")}>
                       Premium {isExpired ? "Expirado" : ""}
                     </h3>
                   </div>
@@ -567,9 +571,9 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                     ? {
                         background:
                           "radial-gradient(circle at 22% 0%, rgba(147, 197, 253, 0.24), transparent 55%), linear-gradient(145deg, #2B62B8 0%, #1F4D9C 52%, #17387A 100%)",
-                        border: "1px solid rgba(191, 219, 254, 0.34)",
+                        border: "1px solid rgba(191, 219, 254, 0.32)",
                         boxShadow:
-                          "0 10px 26px -6px rgba(23, 56, 122, 0.32), 0 3px 8px rgba(23, 56, 122, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(15, 23, 42, 0.20)",
+                          "0 4px 14px -3px rgba(23, 56, 122, 0.18), 0 1px 4px rgba(23, 56, 122, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(15, 23, 42, 0.16)",
                       }
                     : {
                         background: "linear-gradient(145deg, #FFFFFF 0%, #F7FAFE 100%)",
@@ -582,11 +586,11 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                 {isCurrent && (
                   <div className="absolute top-3 right-3">
                     <span
-                      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border border-amber-200/80 text-[#78350F] tracking-[-0.01em]"
+                      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#5C3A06] tracking-[0.01em]"
                       style={{
-                        background: "linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%)",
-                        boxShadow:
-                          "0 2px 6px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
+                        background: "linear-gradient(135deg, #F8DC88 0%, #EAC054 55%, #D9A736 100%)",
+                        border: "1px solid rgba(255, 244, 206, 0.55)",
+                        boxShadow: "0 1.5px 4px rgba(15, 23, 42, 0.16)",
                       }}
                     >
                       Plano Atual
@@ -597,11 +601,28 @@ export function ProfileSubscriptionModal({ currentPlanId, subscriptionStatus, pa
                 <div className="flex items-center gap-2 mb-0.5">
                   <span
                     className="text-lg flex items-center leading-none select-none"
-                    style={{ filter: "drop-shadow(0 1.5px 2px rgba(15, 23, 42, 0.22))" }}
+                    style={{
+                      filter: isHighlighted
+                        ? "brightness(1.06) saturate(1.08) drop-shadow(0 1px 2px rgba(255, 214, 90, 0.24))"
+                        : "drop-shadow(0 1.5px 2px rgba(15, 23, 42, 0.22))",
+                    }}
                   >
                     👑
                   </span>
-                  <h3 className={cn("text-[15.5px] font-semibold tracking-[-0.015em] flex items-center", isHighlighted ? "text-white" : "text-[#1E293B]")}>
+                  <h3
+                    className={cn(
+                      "text-[15.5px] tracking-[-0.02em] flex items-center antialiased",
+                      isHighlighted ? "text-[#FFD65A] font-extrabold" : "text-[#1E3A8A] font-bold"
+                    )}
+                    style={
+                      isHighlighted
+                        ? {
+                            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                            textShadow: "0 0 6px rgba(255, 214, 90, 0.24)",
+                          }
+                        : undefined
+                    }
+                  >
                     Vitalício
                   </h3>
                   {!isCurrent && !isBlocked && (

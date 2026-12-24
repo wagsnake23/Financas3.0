@@ -298,6 +298,97 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
     );
   }
 
+  const renderPeriodToggle = () => (
+    <ToggleGroup
+      type="single"
+      value={viewMode}
+      onValueChange={(v) => v && setViewMode(v as "monthly" | "annual")}
+      className="flex items-center justify-between p-[3px] rounded-full transition-all h-9 w-[135px] border border-[#D4E2F3] bg-[#F1F6FC]/90"
+      style={{
+        boxShadow:
+          "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.05), 0 2px 6px -2px rgba(37, 99, 235, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9)",
+        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+      }}
+    >
+      <ToggleGroupItem
+        value="monthly"
+        className="rounded-full flex-1 text-[12px] font-medium tracking-[-0.01em] h-7 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white data-[state=on]:font-semibold"
+        style={
+          viewMode === "monthly"
+            ? {
+                background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                boxShadow:
+                  "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+              }
+            : undefined
+        }
+      >
+        Mês
+      </ToggleGroupItem>
+      <ToggleGroupItem
+        value="annual"
+        className="rounded-full flex-1 text-[12px] font-medium tracking-[-0.01em] h-7 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white data-[state=on]:font-semibold"
+        style={
+          viewMode === "annual"
+            ? {
+                background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                boxShadow:
+                  "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+              }
+            : undefined
+        }
+      >
+        Ano
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+
+  const renderPeriodNavigator = (extraClassName?: string) => (
+    <div
+      className={cn(
+        "flex items-center justify-between p-[3px] rounded-full transition-all h-9 w-[135px] border border-[#D4E2F3] bg-[#F1F6FC]/90 cursor-default select-none",
+        extraClassName
+      )}
+      style={{
+        boxShadow:
+          "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.05), 0 2px 6px -2px rgba(37, 99, 235, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9)",
+        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+      }}
+    >
+      <button
+        type="button"
+        onClick={viewMode === "monthly" ? handlePreviousMonth : handlePreviousYear}
+        className="text-white rounded-full p-0 h-7 w-7 shrink-0 flex items-center justify-center transition-all hover:brightness-105 active:scale-95"
+        style={{
+          background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+          boxShadow:
+            "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+        }}
+        aria-label={viewMode === "monthly" ? "Mês anterior" : "Ano anterior"}
+      >
+        <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5 text-white" strokeWidth={2.75} />
+      </button>
+      <span className="text-[12px] font-bold text-[#1D5CC2] px-1 flex-1 text-center uppercase tracking-[-0.01em] leading-none whitespace-nowrap">
+        {viewMode === "monthly"
+          ? format(currentMonth, "MMM / y", { locale: ptBR }).replace(".", "")
+          : format(currentMonth, "yyyy", { locale: ptBR })}
+      </span>
+      <button
+        type="button"
+        onClick={viewMode === "monthly" ? handleNextMonth : handleNextYear}
+        className="text-white rounded-full p-0 h-7 w-7 shrink-0 flex items-center justify-center transition-all hover:brightness-105 active:scale-95"
+        style={{
+          background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+          boxShadow:
+            "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+        }}
+        aria-label={viewMode === "monthly" ? "Próximo mês" : "Próximo ano"}
+      >
+        <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5 text-white" strokeWidth={2.75} />
+      </button>
+    </div>
+  );
+
   return (
     <div className="space-y-6">
       <Card className={cn(
@@ -306,51 +397,9 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
       )} style={{ WebkitBackdropFilter: 'blur(10px)' }}>
         {!isMobile && (
           <div className="flex items-center justify-between mb-8 px-2">
-            <div
-              className="btn-3d flex items-center justify-between px-1 rounded-2xl transition-all h-9 w-[135px] border border-blue-200 shadow-none cursor-default"
-              style={{ "--cor-topo": "#E6F0FF", "--cor-base": "#DCEBFF", boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)" } as any}
-            >
-              <button
-                onClick={viewMode === "monthly" ? handlePreviousMonth : handlePreviousYear}
-                className="text-white hover:opacity-90 rounded-full p-0 h-6 w-6 flex items-center justify-center transition-all shadow-sm"
-                style={{ background: "linear-gradient(180deg, #1E6BCE 0%, #1557A6 100%)", boxShadow: "inset 0px 1px 1px rgba(255, 255, 255, 0.4), inset 0px -1px 1px rgba(0, 0, 0, 0.1)" }}
-              >
-                <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={4} />
-              </button>
-              <span className="text-[12px] font-black text-[#1E6BCE] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap">
-                {viewMode === "monthly"
-                  ? format(currentMonth, "MMM / y", { locale: ptBR }).replace(".", "")
-                  : format(currentMonth, "yyyy", { locale: ptBR })}
-              </span>
-              <button
-                onClick={viewMode === "monthly" ? handleNextMonth : handleNextYear}
-                className="text-white hover:opacity-90 rounded-full p-0 h-6 w-6 flex items-center justify-center transition-all shadow-sm"
-                style={{ background: "linear-gradient(180deg, #1E6BCE 0%, #1557A6 100%)", boxShadow: "inset 0px 1px 1px rgba(255, 255, 255, 0.4), inset 0px -1px 1px rgba(0, 0, 0, 0.1)" }}
-              >
-                <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={4} />
-              </button>
-            </div>
+            {renderPeriodNavigator()}
 
-            <ToggleGroup
-              type="single"
-              value={viewMode}
-              onValueChange={(v) => v && setViewMode(v as "monthly" | "annual")}
-              className="btn-3d bg-[#E6F0FF] p-1 rounded-2xl border border-blue-200 shadow-none h-9 w-[135px]"
-              style={{ "--cor-topo": "#E6F0FF", "--cor-base": "#DCEBFF", boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)" } as any}
-            >
-              <ToggleGroupItem
-                value="monthly"
-                className="rounded-xl flex-1 text-xs font-black transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#1E6BCE] data-[state=on]:to-[#1557A6] data-[state=on]:text-white data-[state=on]:shadow-md data-[state=off]:text-[#1E6BCE] h-7"
-              >
-                Mês
-              </ToggleGroupItem>
-              <ToggleGroupItem
-                value="annual"
-                className="rounded-xl flex-1 text-xs font-black transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#1E6BCE] data-[state=on]:to-[#1557A6] data-[state=on]:text-white data-[state=on]:shadow-md data-[state=off]:text-[#1E6BCE] h-7"
-              >
-                Ano
-              </ToggleGroupItem>
-            </ToggleGroup>
+            {renderPeriodToggle()}
           </div>
         )}
 
@@ -375,51 +424,9 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
 
                 {isMobile && (
                   <div className="flex flex-col items-center gap-2">
-                    <ToggleGroup
-                      type="single"
-                      value={viewMode}
-                      onValueChange={(v) => v && setViewMode(v as "monthly" | "annual")}
-                      className="btn-3d bg-[#E6F0FF] p-1 rounded-2xl border border-blue-200 shadow-none h-9 w-[135px]"
-                      style={{ "--cor-topo": "#E6F0FF", "--cor-base": "#DCEBFF", boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)" } as any}
-                    >
-                      <ToggleGroupItem
-                        value="monthly"
-                        className="rounded-xl flex-1 text-xs font-black transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#1E6BCE] data-[state=on]:to-[#1557A6] data-[state=on]:text-white data-[state=on]:shadow-md data-[state=off]:text-[#1E6BCE] h-7"
-                      >
-                        Mês
-                      </ToggleGroupItem>
-                      <ToggleGroupItem
-                        value="annual"
-                        className="rounded-xl flex-1 text-xs font-black transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#1E6BCE] data-[state=on]:to-[#1557A6] data-[state=on]:text-white data-[state=on]:shadow-md data-[state=off]:text-[#1E6BCE] h-7"
-                      >
-                        Ano
-                      </ToggleGroupItem>
-                    </ToggleGroup>
+                    {renderPeriodToggle()}
 
-                    <div
-                      className="btn-3d flex items-center justify-between px-1 rounded-2xl transition-all h-9 w-[135px] border border-blue-200 shadow-none cursor-default mt-1"
-                      style={{ "--cor-topo": "#E6F0FF", "--cor-base": "#DCEBFF", boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)" } as any}
-                    >
-                      <button
-                        onClick={viewMode === "monthly" ? handlePreviousMonth : handlePreviousYear}
-                        className="text-white hover:opacity-90 rounded-full p-0 h-6 w-6 flex items-center justify-center transition-all shadow-sm"
-                        style={{ background: "linear-gradient(180deg, #1E6BCE 0%, #1557A6 100%)", boxShadow: "inset 0px 1px 1px rgba(255, 255, 255, 0.4), inset 0px -1px 1px rgba(0, 0, 0, 0.1)" }}
-                      >
-                        <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={4} />
-                      </button>
-                      <span className="text-[12px] font-black text-[#1E6BCE] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap">
-                        {viewMode === "monthly"
-                          ? format(currentMonth, "MMM / y", { locale: ptBR }).replace(".", "")
-                          : format(currentMonth, "yyyy", { locale: ptBR })}
-                      </span>
-                      <button
-                        onClick={viewMode === "monthly" ? handleNextMonth : handleNextYear}
-                        className="text-white hover:opacity-90 rounded-full p-0 h-6 w-6 flex items-center justify-center transition-all shadow-sm"
-                        style={{ background: "linear-gradient(180deg, #1E6BCE 0%, #1557A6 100%)", boxShadow: "inset 0px 1px 1px rgba(255, 255, 255, 0.4), inset 0px -1px 1px rgba(0, 0, 0, 0.1)" }}
-                      >
-                        <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={4} />
-                      </button>
-                    </div>
+                    {renderPeriodNavigator("mt-1")}
                   </div>
                 )}
               </div>
@@ -657,51 +664,9 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
 
                 {isMobile && (
                   <div className="flex flex-col items-center gap-2">
-                    <ToggleGroup
-                      type="single"
-                      value={viewMode}
-                      onValueChange={(v) => v && setViewMode(v as "monthly" | "annual")}
-                      className="btn-3d bg-[#E6F0FF] p-1 rounded-2xl border border-blue-200 shadow-none h-9 w-[135px]"
-                      style={{ "--cor-topo": "#E6F0FF", "--cor-base": "#DCEBFF", boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)" } as any}
-                    >
-                      <ToggleGroupItem
-                        value="monthly"
-                        className="rounded-xl flex-1 text-xs font-black transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#1E6BCE] data-[state=on]:to-[#1557A6] data-[state=on]:text-white data-[state=on]:shadow-md data-[state=off]:text-[#1E6BCE] h-7"
-                      >
-                        Mês
-                      </ToggleGroupItem>
-                      <ToggleGroupItem
-                        value="annual"
-                        className="rounded-xl flex-1 text-xs font-black transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#1E6BCE] data-[state=on]:to-[#1557A6] data-[state=on]:text-white data-[state=on]:shadow-md data-[state=off]:text-[#1E6BCE] h-7"
-                      >
-                        Ano
-                      </ToggleGroupItem>
-                    </ToggleGroup>
+                    {renderPeriodToggle()}
 
-                    <div
-                      className="btn-3d flex items-center justify-between px-1 rounded-2xl transition-all h-9 w-[135px] border border-blue-200 shadow-none cursor-default mt-1"
-                      style={{ "--cor-topo": "#E6F0FF", "--cor-base": "#DCEBFF", boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)" } as any}
-                    >
-                      <button
-                        onClick={viewMode === "monthly" ? handlePreviousMonth : handlePreviousYear}
-                        className="text-white hover:opacity-90 rounded-full p-0 h-6 w-6 flex items-center justify-center transition-all shadow-sm"
-                        style={{ background: "linear-gradient(180deg, #1E6BCE 0%, #1557A6 100%)", boxShadow: "inset 0px 1px 1px rgba(255, 255, 255, 0.4), inset 0px -1px 1px rgba(0, 0, 0, 0.1)" }}
-                      >
-                        <DynamicIcon name="ChevronLeft" className="h-3.5 w-3.5" strokeWidth={4} />
-                      </button>
-                      <span className="text-[12px] font-black text-[#1E6BCE] px-1 flex-1 text-center uppercase tracking-tight pt-[1px] whitespace-nowrap">
-                        {viewMode === "monthly"
-                          ? format(currentMonth, "MMM / y", { locale: ptBR }).replace(".", "")
-                          : format(currentMonth, "yyyy", { locale: ptBR })}
-                      </span>
-                      <button
-                        onClick={viewMode === "monthly" ? handleNextMonth : handleNextYear}
-                        className="text-white hover:opacity-90 rounded-full p-0 h-6 w-6 flex items-center justify-center transition-all shadow-sm"
-                        style={{ background: "linear-gradient(180deg, #1E6BCE 0%, #1557A6 100%)", boxShadow: "inset 0px 1px 1px rgba(255, 255, 255, 0.4), inset 0px -1px 1px rgba(0, 0, 0, 0.1)" }}
-                      >
-                        <DynamicIcon name="ChevronRight" className="h-3.5 w-3.5" strokeWidth={4} />
-                      </button>
-                    </div>
+                    {renderPeriodNavigator("mt-1")}
                   </div>
                 )}
               </div>

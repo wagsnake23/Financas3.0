@@ -86,22 +86,42 @@ export default function Profile() {
   const isExpired = profile?.isExpired;
   const hasActiveSub = profile?.hasActiveSubscription;
   const expiresAt = sub?.expires_at ? new Intl.DateTimeFormat("pt-BR").format(new Date(sub.expires_at)) : "";
+  const trialDaysRemaining = sub?.expires_at
+    ? Math.max(0, Math.ceil((new Date(sub.expires_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : null;
 
   const getSubscriptionDisplay = () => {
     // 1. Conta Bloqueada
     if (sub?.subscription_status === 'blocked') {
       return {
         key: 'blocked',
-        topGradient: "from-rose-400/25 via-rose-100/10 to-transparent",
-        bg: "bg-rose-50/40 border-rose-100/70",
-        badgeBg: "bg-rose-500/15 border border-rose-500/25 text-rose-700 backdrop-blur-md shadow-sm",
-        ringClassName: "ring-4 ring-rose-400/60 shadow-[0_0_16px_rgba(244,63,94,0.25)]",
-        buttonBg: "bg-gradient-to-b from-rose-500 to-rose-600 shadow-[0_4px_12px_rgba(244,63,94,0.4)]",
+        cardStyle: {
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(244, 63, 94, 0.11) 0%, rgba(255, 241, 242, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F9 55%, #FEF2F3 100%)",
+          border: "1px solid rgba(244, 63, 94, 0.22)",
+          boxShadow:
+            "0 10px 28px -8px rgba(244, 63, 94, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+        },
+        badgeStyle: {
+          background: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E7 100%)",
+          border: "1px solid rgba(225, 29, 72, 0.22)",
+          boxShadow: "0 2px 6px -2px rgba(225, 29, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+          color: "#BE123C",
+        },
+        medallionStyle: {
+          background: "linear-gradient(145deg, #FDA4AF 0%, #E11D48 100%)",
+          boxShadow: "0 6px 18px -4px rgba(225, 29, 72, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.55)",
+        },
+        avatarButtonStyle: {
+          background: "linear-gradient(180deg, #FB7185 0%, #E11D48 100%)",
+          border: "2px solid #FFFFFF",
+          boxShadow: "0 3px 8px rgba(225, 29, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32)",
+        },
         icon: "🔴",
         title: "Conta Bloqueada",
         subtitle: "Nenhum recurso disponível",
         subIcon: "❌",
-        subColor: "text-rose-600",
+        subColor: "#BE123C",
         decorType: "alert"
       };
     }
@@ -111,16 +131,39 @@ export default function Profile() {
       if (type.includes('lifetime')) {
         return {
           key: 'lifetime',
-          topGradient: "from-amber-400/25 via-amber-100/15 to-transparent",
-          bg: "bg-amber-50/40 border-amber-100/70",
-          badgeBg: "bg-gradient-to-r from-amber-500/15 via-yellow-400/15 to-amber-500/15 border border-amber-500/35 text-amber-800 backdrop-blur-md shadow-sm font-bold",
-          ringClassName: "ring-[2px] ring-amber-400/70 shadow-[0_0_20px_rgba(245,158,11,0.25)]",
-          buttonBg: "bg-gradient-to-b from-amber-400 to-amber-600 shadow-[0_2px_8px_rgba(245,158,11,0.3)]",
+          cardStyle: {
+            background:
+              "radial-gradient(ellipse at 50% 0%, rgba(245, 198, 92, 0.15) 0%, rgba(255, 250, 238, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFEFA 0%, #FDFBF5 55%, #FAF6EC 100%)",
+            border: "1px solid rgba(217, 167, 54, 0.28)",
+            boxShadow:
+              "0 10px 28px -8px rgba(161, 114, 24, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+          },
+          badgeStyle: {
+            background:
+              "linear-gradient(90deg, rgba(245, 206, 108, 0) 0%, rgba(245, 206, 108, 0.13) 20%, rgba(249, 221, 146, 0.22) 50%, rgba(245, 206, 108, 0.13) 80%, rgba(245, 206, 108, 0) 100%)",
+            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.55)",
+            color: "#784E0E",
+          },
+          bandLineStyle: {
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(202, 150, 42, 0.24) 50%, transparent 100%)",
+          },
+          badgeSubtitleColor: "#9B6F23",
+          integrateSubtitle: true,
+          medallionStyle: {
+            background: "linear-gradient(145deg, #F6DC8C 0%, #E2B347 52%, #C99124 100%)",
+            boxShadow: "0 6px 18px -4px rgba(196, 142, 32, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.65)",
+          },
+          avatarButtonStyle: {
+            background: "linear-gradient(180deg, #F0C451 0%, #CA8A18 100%)",
+            border: "2px solid #FFFFFF",
+            boxShadow: "0 3px 8px rgba(180, 128, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.40)",
+          },
           icon: "👑",
           title: "Membro Vitalício",
-          subtitle: "Acesso Permanente",
+          subtitle: "Acesso permanente",
           subIcon: "✨",
-          subColor: "text-amber-600",
+          subColor: "#A16B12",
           decorType: "vitalicio"
         };
       }
@@ -128,16 +171,39 @@ export default function Profile() {
       if (type.includes('temp') || type.includes('por_tempo') || sub?.is_temporary) {
         return {
           key: 'premium_temp',
-          topGradient: "from-sky-400/25 via-sky-100/15 to-transparent",
-          bg: "bg-sky-50/40 border-sky-100/70",
-          badgeBg: "bg-sky-500/15 border border-sky-500/25 text-sky-700 backdrop-blur-md shadow-sm",
-          ringClassName: "ring-4 ring-sky-400/60 shadow-[0_0_16px_rgba(56,189,248,0.3)]",
-          buttonBg: "bg-gradient-to-b from-sky-400 to-sky-500 shadow-[0_4px_12px_rgba(56,189,248,0.4)]",
+          cardStyle: {
+            background:
+              "radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.13) 0%, rgba(240, 249, 255, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #F5FBFF 55%, #ECF7FE 100%)",
+            border: "1px solid rgba(14, 165, 233, 0.22)",
+            boxShadow:
+              "0 10px 28px -8px rgba(14, 165, 233, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+          },
+          badgeStyle: {
+            background:
+              "linear-gradient(90deg, rgba(14, 165, 233, 0) 0%, rgba(14, 165, 233, 0.08) 20%, rgba(125, 211, 252, 0.17) 50%, rgba(14, 165, 233, 0.08) 80%, rgba(14, 165, 233, 0) 100%)",
+            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.65)",
+            color: "#0369A1",
+          },
+          bandLineStyle: {
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.20) 50%, transparent 100%)",
+          },
+          badgeSubtitleColor: "#3382AD",
+          integrateSubtitle: true,
+          medallionStyle: {
+            background: "linear-gradient(145deg, #7DD3FC 0%, #0284C7 100%)",
+            boxShadow: "0 6px 18px -4px rgba(2, 132, 199, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.60)",
+          },
+          avatarButtonStyle: {
+            background: "linear-gradient(180deg, #38BDF8 0%, #0284C7 100%)",
+            border: "2px solid #FFFFFF",
+            boxShadow: "0 3px 8px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+          },
           icon: "💎",
           title: "Premium",
           subtitle: expiresAt ? `Expira em ${expiresAt}` : "Assinatura ativa",
           subIcon: "📅",
-          subColor: "text-sky-600",
+          subColor: "#0369A1",
           decorType: "premium_temp"
         };
       }
@@ -145,16 +211,39 @@ export default function Profile() {
       if (type.includes('premium')) {
         return {
           key: 'premium',
-          topGradient: "from-blue-500/20 via-blue-100/15 to-transparent",
-          bg: "bg-blue-50/40 border-blue-100/70",
-          badgeBg: "bg-blue-500/15 border border-blue-500/25 text-blue-700 backdrop-blur-md shadow-sm",
-          ringClassName: "ring-4 ring-blue-500/60 shadow-[0_0_16px_rgba(59,130,246,0.3)]",
-          buttonBg: "bg-gradient-to-b from-blue-500 to-blue-600 shadow-[0_4px_12px_rgba(37,99,235,0.4)]",
+          cardStyle: {
+            background:
+              "radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.13) 0%, rgba(239, 246, 255, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 55%, #EFF5FE 100%)",
+            border: "1px solid rgba(59, 130, 246, 0.22)",
+            boxShadow:
+              "0 10px 28px -8px rgba(37, 99, 235, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+          },
+          badgeStyle: {
+            background:
+              "linear-gradient(90deg, rgba(59, 130, 246, 0) 0%, rgba(59, 130, 246, 0.08) 20%, rgba(147, 197, 253, 0.17) 50%, rgba(59, 130, 246, 0.08) 80%, rgba(59, 130, 246, 0) 100%)",
+            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.65)",
+            color: "#1E4EBA",
+          },
+          bandLineStyle: {
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.20) 50%, transparent 100%)",
+          },
+          badgeSubtitleColor: "#4B74B8",
+          integrateSubtitle: true,
+          medallionStyle: {
+            background: "linear-gradient(145deg, #60A5FA 0%, #2563EB 100%)",
+            boxShadow: "0 6px 18px -4px rgba(37, 99, 235, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.60)",
+          },
+          avatarButtonStyle: {
+            background: "linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%)",
+            border: "2px solid #FFFFFF",
+            boxShadow: "0 3px 8px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+          },
           icon: "💎",
           title: "Premium",
           subtitle: expiresAt ? `Válido até ${expiresAt}` : "Assinatura ativa",
           subIcon: "📅",
-          subColor: "text-blue-600",
+          subColor: "#1E56C5",
           decorType: "premium"
         };
       }
@@ -165,16 +254,33 @@ export default function Profile() {
       if (isExpired) {
         return {
           key: 'premium_expired',
-          topGradient: "from-rose-400/20 via-rose-100/15 to-transparent",
-          bg: "bg-rose-50/40 border-rose-100/70",
-          badgeBg: "bg-rose-500/15 border border-rose-500/25 text-rose-700 backdrop-blur-md shadow-sm",
-          ringClassName: "ring-4 ring-rose-400/60 shadow-[0_0_16px_rgba(244,63,94,0.3)]",
-          buttonBg: "bg-gradient-to-b from-rose-500 to-rose-600 shadow-[0_4px_12px_rgba(244,63,94,0.4)]",
+          cardStyle: {
+            background:
+              "radial-gradient(ellipse at 50% 0%, rgba(244, 63, 94, 0.11) 0%, rgba(255, 241, 242, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F9 55%, #FEF2F3 100%)",
+            border: "1px solid rgba(244, 63, 94, 0.22)",
+            boxShadow:
+              "0 10px 28px -8px rgba(244, 63, 94, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+          },
+          badgeStyle: {
+            background: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E7 100%)",
+            border: "1px solid rgba(225, 29, 72, 0.22)",
+            boxShadow: "0 2px 6px -2px rgba(225, 29, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+            color: "#BE123C",
+          },
+          medallionStyle: {
+            background: "linear-gradient(145deg, #FDA4AF 0%, #E11D48 100%)",
+            boxShadow: "0 6px 18px -4px rgba(225, 29, 72, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.55)",
+          },
+          avatarButtonStyle: {
+            background: "linear-gradient(180deg, #FB7185 0%, #E11D48 100%)",
+            border: "2px solid #FFFFFF",
+            boxShadow: "0 3px 8px rgba(225, 29, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32)",
+          },
           icon: "💎",
           title: "Assinatura Expirada",
           subtitle: expiresAt ? `Expirou em ${expiresAt}` : "Assinatura encerrada",
           subIcon: "❌",
-          subColor: "text-rose-600",
+          subColor: "#BE123C",
           decorType: "alert"
         };
       }
@@ -183,16 +289,33 @@ export default function Profile() {
     if (isExpired) {
       return {
         key: 'trial_expired',
-        topGradient: "from-rose-400/20 via-rose-100/15 to-transparent",
-        bg: "bg-rose-50/40 border-rose-100/70",
-        badgeBg: "bg-rose-500/15 border border-rose-500/25 text-rose-700 backdrop-blur-md shadow-sm",
-        ringClassName: "ring-4 ring-rose-400/60 shadow-[0_0_16px_rgba(244,63,94,0.3)]",
-        buttonBg: "bg-gradient-to-b from-rose-500 to-rose-600 shadow-[0_4px_12px_rgba(244,63,94,0.4)]",
+        cardStyle: {
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(244, 63, 94, 0.11) 0%, rgba(255, 241, 242, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F9 55%, #FEF2F3 100%)",
+          border: "1px solid rgba(244, 63, 94, 0.22)",
+          boxShadow:
+            "0 10px 28px -8px rgba(244, 63, 94, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+        },
+        badgeStyle: {
+          background: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E7 100%)",
+          border: "1px solid rgba(225, 29, 72, 0.22)",
+          boxShadow: "0 2px 6px -2px rgba(225, 29, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+          color: "#BE123C",
+        },
+        medallionStyle: {
+          background: "linear-gradient(145deg, #FDA4AF 0%, #E11D48 100%)",
+          boxShadow: "0 6px 18px -4px rgba(225, 29, 72, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.55)",
+        },
+        avatarButtonStyle: {
+          background: "linear-gradient(180deg, #FB7185 0%, #E11D48 100%)",
+          border: "2px solid #FFFFFF",
+          boxShadow: "0 3px 8px rgba(225, 29, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32)",
+        },
         icon: "🧪",
         title: "Trial Expirado",
         subtitle: expiresAt ? `Expirou em ${expiresAt}` : "Avaliação encerrada",
         subIcon: "❌",
-        subColor: "text-rose-600",
+        subColor: "#BE123C",
         decorType: "alert"
       };
     }
@@ -200,16 +323,44 @@ export default function Profile() {
     // 4. Default: Trial (Menta)
     return {
       key: 'trial',
-      topGradient: "from-emerald-300/35 via-emerald-100/15 to-transparent",
-      bg: "bg-emerald-50/40 border-emerald-100/70",
-      badgeBg: "bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 backdrop-blur-md shadow-sm",
-      ringClassName: "ring-4 ring-emerald-400/60 shadow-[0_0_16px_rgba(52,211,153,0.3)]",
-      buttonBg: "bg-gradient-to-b from-emerald-500 to-emerald-600 shadow-[0_4px_12px_rgba(16,185,129,0.4)]",
+      cardStyle: {
+        background:
+          "radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.13) 0%, rgba(236, 253, 245, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #F5FDF9 55%, #ECF9F2 100%)",
+        border: "1px solid rgba(16, 185, 129, 0.22)",
+        boxShadow:
+          "0 10px 28px -8px rgba(16, 185, 129, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+      },
+      badgeStyle: {
+        background:
+          "linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(16, 185, 129, 0.08) 20%, rgba(110, 231, 183, 0.17) 50%, rgba(16, 185, 129, 0.08) 80%, rgba(16, 185, 129, 0) 100%)",
+        boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.65)",
+        color: "#066E4F",
+      },
+      bandLineStyle: {
+        background:
+          "linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.22) 50%, transparent 100%)",
+      },
+      badgeSubtitleColor: "#2B8A6B",
+      integrateSubtitle: true,
+      medallionStyle: {
+        background: "linear-gradient(145deg, #6EE7B7 0%, #10B981 100%)",
+        boxShadow: "0 6px 18px -4px rgba(16, 185, 129, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.60)",
+      },
+      avatarButtonStyle: {
+        background: "linear-gradient(180deg, #34D399 0%, #059669 100%)",
+        border: "2px solid #FFFFFF",
+        boxShadow: "0 3px 8px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+      },
       icon: "🧪",
       title: "Trial",
-      subtitle: expiresAt ? `Expira em ${expiresAt}` : "30 dias de avaliação",
+      subtitle:
+        trialDaysRemaining !== null && trialDaysRemaining > 0
+          ? `${trialDaysRemaining} ${trialDaysRemaining === 1 ? "dia restante" : "dias restantes"}`
+          : expiresAt
+            ? `Expira em ${expiresAt}`
+            : "30 dias de avaliação",
       subIcon: "📅",
-      subColor: "text-emerald-600",
+      subColor: "#15804D",
       decorType: "trial"
     };
   };
@@ -274,14 +425,19 @@ export default function Profile() {
         )}
       >
         {isMobile && (
-          <div className="mb-6 md:mb-8 flex justify-between items-start w-full">
+          <div
+            className="mb-6 md:mb-8 flex justify-between items-start w-full antialiased"
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+          >
             <div className="flex gap-2 items-start">
               <span className="text-[26px] leading-none pt-1">{profile?.avatar || "👽"}</span>
               <div>
-                <h1 className="text-2xl md:text-3xl font-extrabold text-[#1e293b] tracking-tight mb-[2px] md:mb-[5px]">
+                <h1 className="text-[22px] font-bold text-[#2447A5] tracking-[-0.02em] leading-tight">
                   Meu Perfil
                 </h1>
-                <p className="text-slate-500 font-medium text-sm md:text-base">Gerencie suas informações da conta.</p>
+                <p className="text-[#64748B] font-medium text-[13px] leading-snug mt-[2px]">
+                  Gerencie suas informações da conta.
+                </p>
               </div>
             </div>
             <button
@@ -295,79 +451,137 @@ export default function Profile() {
           </div>
         )}
 
-        <div className="flex flex-col md:flex-row gap-8 items-start">
+        <div className="flex flex-col md:flex-row gap-8 items-start md:items-stretch">
           {/* Card Esquerdo - Avatar e Infos Rápidas */}
-          <div className={cn(
-            "w-full md:w-[calc(40%-130px)] -mt-1 md:mt-0 bg-white rounded-[25px] shadow-[0_8px_30px_rgb(0,0,0,0.05),_inset_0_2px_4px_rgba(255,255,255,0.6)] p-5 md:p-8 flex flex-col items-center relative overflow-hidden",
-            subDisplay.decorType === "vitalicio" ? "border-[1px] border-amber-400/40 shadow-[0_0_20px_rgba(245,158,11,0.1),_0_8px_30px_rgb(0,0,0,0.05)]" : "border border-slate-100/80"
-          )}>
-            {/* 1. Faixa Superior Temática */}
-            <div className={cn("absolute top-0 left-0 right-0 h-32 bg-gradient-to-b pointer-events-none z-0 rounded-t-[25px]", subDisplay.topGradient)}>
-              {subDisplay.decorType === "vitalicio" && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[150%] bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.15)_0%,_transparent_60%)]" />
-              )}
-            </div>
-
-            {/* 6. Elementos Decorativos */}
+          <div
+            className="w-full md:w-[calc(40%-130px)] -mt-1 md:mt-0 rounded-[25px] p-5 md:p-8 flex flex-col items-center relative overflow-hidden antialiased"
+            style={{
+              ...subDisplay.cardStyle,
+              backgroundClip: "padding-box",
+              fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+            }}
+          >
+            {/* Elementos Decorativos sutis */}
             {subDisplay.decorType === "trial" && (
               <>
-                <Sparkles className="w-5 h-5 text-emerald-400/40 absolute top-4 right-5 pointer-events-none z-0" />
-                <Sparkles className="w-4 h-4 text-emerald-400/30 absolute top-7 left-6 pointer-events-none z-0" />
+                <Sparkles className="w-4 h-4 text-emerald-400/35 absolute top-5 right-6 pointer-events-none z-0" />
+                <Sparkles className="w-3.5 h-3.5 text-emerald-400/25 absolute top-8 left-7 pointer-events-none z-0" />
               </>
             )}
             {subDisplay.decorType === "premium" && (
-              <Gem className="w-7 h-7 text-blue-400/35 absolute top-4 right-5 pointer-events-none z-0" />
+              <Gem className="w-6 h-6 text-blue-400/30 absolute top-5 right-6 pointer-events-none z-0" />
             )}
             {subDisplay.decorType === "premium_temp" && (
-              <Gem className="w-7 h-7 text-sky-400/25 absolute top-4 right-5 pointer-events-none z-0" />
+              <Gem className="w-6 h-6 text-sky-400/25 absolute top-5 right-6 pointer-events-none z-0" />
             )}
             {subDisplay.decorType === "vitalicio" && (
               <>
-                <Sparkles className="w-4 h-4 text-amber-400/70 absolute top-5 right-6 pointer-events-none z-0" />
-                <Sparkles className="w-3 h-3 text-amber-400/60 absolute top-8 left-8 pointer-events-none z-0" />
-                <div className="absolute top-10 left-12 w-1 h-1 rounded-full bg-amber-400/50 pointer-events-none" />
-                <div className="absolute top-7 right-12 w-1.5 h-1.5 rounded-full bg-amber-400/40 pointer-events-none" />
+                <Sparkles className="w-4 h-4 text-amber-500/45 absolute top-5 right-6 pointer-events-none z-0" />
+                <Sparkles className="w-3 h-3 text-amber-500/35 absolute top-8 left-7 pointer-events-none z-0" />
               </>
             )}
             {subDisplay.decorType === "alert" && (
-              <AlertCircle className="w-6 h-6 text-rose-400/40 absolute top-4 right-5 pointer-events-none z-0" />
+              <AlertCircle className="w-5 h-5 text-rose-400/35 absolute top-5 right-6 pointer-events-none z-0" />
             )}
 
             <ProfileAvatar 
               userId={user!.id} 
               currentAvatarEmoji={profile?.avatar} 
-              ringClassName={subDisplay.ringClassName}
-              buttonBg={subDisplay.buttonBg}
+              medallionStyle={subDisplay.medallionStyle}
+              avatarButtonStyle={subDisplay.avatarButtonStyle}
               decorType={subDisplay.decorType}
             />
 
-            <h2 className={cn(
-              "text-slate-800 tracking-tight text-center relative z-10",
-              subDisplay.decorType === "vitalicio" ? "mt-3 text-xl md:text-2xl font-bold" : "mt-4 text-2xl font-extrabold"
-            )}>{profile?.nome || "Usuário"}</h2>
-            <p className={cn(
-              "text-slate-500/80 text-center relative z-10",
-              subDisplay.decorType === "vitalicio" ? "font-medium text-[13px] md:text-[14px] mb-6" : "font-medium text-[15px] mb-8"
-            )}>{user?.email}</p>
+            <h2
+              className={cn(
+                "text-[#1E293B] tracking-[-0.02em] text-center relative z-10 leading-tight",
+                subDisplay.decorType === "vitalicio" ? "mt-3 text-xl md:text-[22px] font-bold" : "mt-4 text-[22px] font-bold"
+              )}
+              style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+            >
+              {profile?.nome || "Usuário"}
+            </h2>
+            <p
+              className={cn(
+                "text-[#64748B] text-center relative z-10 mt-1 tracking-[-0.005em]",
+                subDisplay.integrateSubtitle
+                  ? "font-medium text-[13px] md:text-[14px] mb-3.5 md:mb-4"
+                  : subDisplay.decorType === "vitalicio"
+                    ? "font-medium text-[13px] md:text-[14px] mb-5"
+                    : "font-medium text-[14px] mb-7"
+              )}
+            >
+              {user?.email}
+            </p>
 
-            <div className="w-full flex flex-col gap-4 mb-4 relative z-10">
+            <div className="w-full flex flex-col gap-4 md:gap-6 mb-3.5 relative z-10">
               <div className="w-full flex flex-col items-center justify-center gap-2">
-                <span className={cn("flex items-center justify-center gap-2 w-full h-12 rounded-[16px] text-[16px] font-bold transition-all", subDisplay.badgeBg)}>
-                  <span className="text-[20px] leading-none">{subDisplay.icon}</span>
-                  {subDisplay.title}
-                </span>
-                
-                {subDisplay.subtitle && (
-                  <div className="flex items-center gap-1.5 text-slate-600">
-                    <span className="text-[15px] leading-none">{subDisplay.subIcon}</span>
-                    <span className="text-[13px] font-semibold tracking-wide">{subDisplay.subtitle}</span>
+                {subDisplay.integrateSubtitle ? (
+                  <div className="w-full flex flex-col items-center select-none cursor-default">
+                    <div className="w-full h-px" style={subDisplay.bandLineStyle} />
+                    <div
+                      className="w-full flex flex-col items-center justify-center gap-[3px] py-2.5 px-3 text-center"
+                      style={subDisplay.badgeStyle}
+                    >
+                      <span className="flex items-center justify-center gap-1.5 text-[14.5px] font-bold tracking-[-0.015em] leading-[1.2]">
+                        <span
+                          className="text-[15.5px] leading-none select-none"
+                          style={{ filter: "drop-shadow(0 1px 1px rgba(15, 23, 42, 0.10))" }}
+                        >
+                          {subDisplay.icon}
+                        </span>
+                        <span>{subDisplay.title}</span>
+                      </span>
+                      {subDisplay.subtitle && (
+                        <span
+                          className="text-[11.5px] font-medium tracking-[0.005em] leading-[1.15]"
+                          style={{ color: subDisplay.badgeSubtitleColor || subDisplay.subColor }}
+                        >
+                          {subDisplay.subtitle}
+                        </span>
+                      )}
+                    </div>
+                    <div className="w-full h-px" style={subDisplay.bandLineStyle} />
                   </div>
+                ) : (
+                  <>
+                    <span
+                      className="flex items-center justify-center gap-2 w-full h-12 rounded-[16px] text-[15.5px] font-bold tracking-[-0.015em] transition-all"
+                      style={subDisplay.badgeStyle}
+                    >
+                      <span
+                        className="text-[19px] leading-none select-none"
+                        style={{ filter: "drop-shadow(0 1px 2px rgba(15, 23, 42, 0.14))" }}
+                      >
+                        {subDisplay.icon}
+                      </span>
+                      {subDisplay.title}
+                    </span>
+                    
+                    {subDisplay.subtitle && (
+                      <div
+                        className="flex items-center justify-center gap-1.5"
+                        style={{ color: subDisplay.subColor }}
+                      >
+                        <span className="text-[14px] leading-none select-none">{subDisplay.subIcon}</span>
+                        <span className="text-[13px] font-semibold tracking-[-0.005em] leading-none">
+                          {subDisplay.subtitle}
+                        </span>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
               
               <Button 
                 onClick={() => window.dispatchEvent(new Event("open-subscription-modal"))}
-                className="w-full rounded-[16px] bg-gradient-to-b from-[#3B82F6] to-[#2563EB] hover:opacity-90 text-white font-bold text-[17px] shadow-[0_4px_14px_rgba(37,99,235,0.3)] h-12 transition-all hover:translate-y-[-1px]"
+                className="w-full rounded-[16px] text-white font-semibold text-[16px] tracking-[-0.01em] h-12 border-none transition-all hover:-translate-y-[1px] active:translate-y-[0.5px] active:scale-[0.99] antialiased"
+                style={{
+                  background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 55%, #1D58C8 100%)",
+                  boxShadow:
+                    "0 4px 12px -2px rgba(37, 99, 235, 0.28), 0 1px 2px rgba(29, 88, 200, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(15, 23, 42, 0.12)",
+                  fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                }}
               >
                 {type.startsWith('premium') && isExpired ? (
                   <>
@@ -376,7 +590,7 @@ export default function Profile() {
                   </>
                 ) : (
                   <>
-                    <CreditCard className="w-4 h-4 mr-2 text-white/90" />
+                    <CreditCard className="w-4 h-4 mr-2 text-white shrink-0" strokeWidth={2.3} />
                     Gerenciar Assinatura
                   </>
                 )}
@@ -389,7 +603,17 @@ export default function Profile() {
           </div>
 
           {/* Card Direito - Formulário */}
-          <div className="w-full md:w-[calc(60%+130px)] bg-white rounded-[25px] shadow-[0_8px_30px_rgb(0,0,0,0.06),_inset_0_2px_4px_rgba(255,255,255,0.5)] border border-slate-100 p-5 md:px-10 md:pt-10 md:pb-10">
+          <div
+            className="w-full md:w-[calc(60%+130px)] rounded-[25px] p-5 md:px-10 md:pt-8 md:pb-8 md:flex md:flex-col antialiased"
+            style={{
+              background:
+                "radial-gradient(ellipse at 50% 0%, rgba(219, 234, 254, 0.24) 0%, rgba(248, 251, 255, 0.45) 45%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #FCFDFE 60%, #F7FAFE 100%)",
+              border: "1px solid rgba(203, 219, 240, 0.72)",
+              boxShadow:
+                "0 10px 28px -8px rgba(30, 58, 138, 0.08), 0 2px 8px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+              fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+            }}
+          >
             <ProfileAccountForm profile={profile} user={user!} />
           </div>
         </div>

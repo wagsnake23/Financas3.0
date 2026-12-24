@@ -126,7 +126,6 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
               const gradientId = `barGrad-exp-prem-${isCurrentMonth ? 'act' : 'inact'}`;
               const sheenGradId = `barSheen-exp-prem-${isCurrentMonth ? 'act' : 'inact'}`;
               const strokeGradId = `strokeGrad-exp-prem-${isCurrentMonth ? 'act' : 'inact'}`;
-              const patternId = `pattern-projected-exp-prem-${isCurrentMonth ? 'sel' : 'unsel'}`;
 
               return (
                 <g>
@@ -140,9 +139,9 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
                         </>
                       ) : (
                         <>
-                          <stop offset="0%" stopColor="#F8A6AD" stopOpacity={payload.isProjected ? 0.50 : 0.72} />
-                          <stop offset="52%" stopColor="#F07F89" stopOpacity={payload.isProjected ? 0.44 : 0.68} />
-                          <stop offset="100%" stopColor="#E5626E" stopOpacity={payload.isProjected ? 0.38 : 0.65} />
+                          <stop offset="0%" stopColor="#F8A6AD" stopOpacity={0.72} />
+                          <stop offset="52%" stopColor="#F07F89" stopOpacity={0.68} />
+                          <stop offset="100%" stopColor="#E5626E" stopOpacity={0.65} />
                         </>
                       )}
                     </linearGradient>
@@ -156,32 +155,9 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
                       <stop offset="45%" stopColor="#FFFFFF" stopOpacity={0.18} />
                       <stop offset="100%" stopColor={isCurrentMonth ? "#E04854" : "#F8A6AD"} stopOpacity={0.18} />
                     </linearGradient>
-                    <pattern id={patternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                      {isCurrentMonth ? (
-                        <>
-                          <rect width="6" height="6" fill="#FEE2E2" fillOpacity="0.88" />
-                          <rect width="3" height="6" fill="#DC2626" fillOpacity="0.88" />
-                        </>
-                      ) : (
-                        <>
-                          <rect width="6" height="6" fill="#FFF1F2" fillOpacity="0.5" />
-                          <rect width="3" height="6" fill="#F46B74" fillOpacity="0.9" />
-                        </>
-                      )}
-                    </pattern>
                   </defs>
-                  {payload.isProjected ? (
-                    isCurrentMonth ? (
-                      <path d={path} fill={`url(#${patternId})`} stroke="#DC2626" strokeWidth="1.5" />
-                    ) : (
-                      <path d={path} fill={`url(#${patternId})`} stroke="#F46B74" strokeWidth="1.25" strokeDasharray="3 3" />
-                    )
-                  ) : (
-                    <>
-                      <path d={path} fill={`url(#${gradientId})`} />
-                      <path d={path} fill={`url(#${sheenGradId})`} stroke={`url(#${strokeGradId})`} strokeWidth="1" />
-                    </>
-                  )}
+                  <path d={path} fill={`url(#${gradientId})`} />
+                  <path d={path} fill={`url(#${sheenGradId})`} stroke={`url(#${strokeGradId})`} strokeWidth="1" />
                 </g>
               );
             }
@@ -193,46 +169,24 @@ export const MonthlyExpenseBarChart: React.FC<MonthlyExpenseBarChartProps> = ({
 
             const gradientId = `barGrad-exp-${isCurrentMonth ? 'act' : 'inact'}`;
             const strokeGradId = `strokeGrad-exp-${isCurrentMonth ? 'act' : 'inact'}`;
-            const patternId = `pattern-projected-exp-${isCurrentMonth ? 'sel' : 'unsel'}`;
 
             return (
               <g>
                 <defs>
                   <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={gradientColors.start} stopOpacity={isCurrentMonth ? 1 : (payload.isProjected ? 0.4 : 0.85)} />
-                    <stop offset="100%" stopColor={gradientColors.end} stopOpacity={isCurrentMonth ? 1 : (payload.isProjected ? 0.2 : 0.65)} />
+                    <stop offset="0%" stopColor={gradientColors.start} stopOpacity={isCurrentMonth ? 1 : 0.85} />
+                    <stop offset="100%" stopColor={gradientColors.end} stopOpacity={isCurrentMonth ? 1 : 0.65} />
                   </linearGradient>
                   <linearGradient id={strokeGradId} x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity={isCurrentMonth ? 0.6 : (payload.isProjected ? 0.2 : 0.3)} />
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity={isCurrentMonth ? 0.6 : 0.3} />
                     <stop offset="100%" stopColor="#000000" stopOpacity={isCurrentMonth ? 0.05 : 0.02} />
                   </linearGradient>
-                  <pattern id={patternId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                    {isCurrentMonth ? (
-                      <>
-                        <rect width="6" height="6" fill="#fee2e2" fillOpacity="0.85" />
-                        <rect width="3" height="6" fill="#dc2626" fillOpacity="0.9" />
-                      </>
-                    ) : (
-                      <>
-                        <rect width="6" height="6" fill="transparent" />
-                        <rect width="3" height="6" fill="#f87171" fillOpacity="1" />
-                      </>
-                    )}
-                  </pattern>
                 </defs>
                 {isCurrentMonth && (
-                  <path d={path} fill="none" stroke={gradientColors.end} strokeWidth="6" opacity={payload.isProjected ? 0.25 : 0.12} filter="blur(3px)" />
+                  <path d={path} fill="none" stroke={gradientColors.end} strokeWidth="6" opacity={0.12} filter="blur(3px)" />
                 )}
-                {payload.isProjected ? (
-                  isCurrentMonth ? (
-                    <path d={path} fill={`url(#${patternId})`} stroke="#dc2626" strokeWidth="2" />
-                  ) : (
-                    <path d={path} fill={`url(#${patternId})`} stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 3" />
-                  )
-                ) : (
-                  <path d={path} fill={`url(#${gradientId})`} stroke={`url(#${strokeGradId})`} strokeWidth="1" />
-                )}
-                {!payload.isProjected && <rect x={x + 3} y={newY + 2} width={Math.max(0, width - 6)} height={4} rx={2} fill="#ffffff" opacity={isCurrentMonth ? 0.6 : 0.25} />}
+                <path d={path} fill={`url(#${gradientId})`} stroke={`url(#${strokeGradId})`} strokeWidth="1" />
+                <rect x={x + 3} y={newY + 2} width={Math.max(0, width - 6)} height={4} rx={2} fill="#ffffff" opacity={isCurrentMonth ? 0.6 : 0.25} />
               </g>
             );
           }}
