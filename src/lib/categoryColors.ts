@@ -1,8 +1,14 @@
 import { AppCategory } from "@/types/finance";
 
+export const TRANSPORTE_THEME = {
+    primary: "#159EAD",
+    softBg: "#E8F8FA",
+    border: "#B9E4E9",
+} as const;
+
 export const CATEGORY_COLOR_MAP: Record<string, string> = {
     "moradia": "#0EA5E9",
-    "transporte": "#2563EB",
+    "transporte": TRANSPORTE_THEME.primary,
     "alimentacao": "#F97316",
     "saude": "#EF4444",
     "educacao": "#2563EB",

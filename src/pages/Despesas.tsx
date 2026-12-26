@@ -23,7 +23,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import DynamicIcon from "@/components/DynamicIcon";
-import { useCategories } from "@/hooks/useCategories";
+import { useCategories, filterSelectableCategories } from "@/hooks/useCategories";
 import { Camera } from "lucide-react";
 import { NfcePendentes } from "@/components/NfcePendentes";
 
@@ -105,7 +105,7 @@ export default function Despesas() {
   const allCategories = useMemo(() => {
     let cryptoAdded = false;
     let poupancaAdded = false;
-    return rawCategories
+    return filterSelectableCategories(rawCategories)
       .filter(cat => {
         const lowerNome = cat.nome.toLowerCase();
 

@@ -12,7 +12,18 @@ import {
 } from "@/components/ui/select";
 import { AppCategory } from "@/types/finance";
 import { toast } from "sonner";
-import { X, PlusCircle } from "lucide-react";
+import { X, PlusCircle, Trash2 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn, getBorderClass } from "@/lib/utils";
 import DynamicIcon from "./DynamicIcon";
@@ -29,6 +40,8 @@ interface CategoryFormProps {
   ) => void;
   editingCategory?: AppCategory | null;
   onCancelEdit?: () => void;
+  onDeleteCategory?: (id: string) => void;
+  onToggleCategoryActive?: (category: AppCategory) => void;
   allCategories: AppCategory[];
   hideCardWrapper?: boolean;
   excludeCategoryIds?: string[];
@@ -46,6 +59,8 @@ export const CategoryForm = ({
   onUpdateCategory,
   editingCategory,
   onCancelEdit,
+  onDeleteCategory,
+  onToggleCategoryActive,
   allCategories,
   hideCardWrapper = false,
   excludeCategoryIds = [],
@@ -83,7 +98,7 @@ export const CategoryForm = ({
         setSelectedParentId(null);
       }
     }
-  }, [editingCategory, defaultParentId, allCategories]);
+  }, [editingCategory?.id, defaultParentId]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -249,67 +264,248 @@ export const CategoryForm = ({
           />
         </div>
 
-        <div className={cn(isCompact ? "space-y-1.5" : "space-y-1 !mb-4")}>
-          <Label className={cn("font-medium mb-0.5 inline-block", isMobile ? "text-xs text-gray-800" : isCompact ? "text-[13px] text-[#334155]" : "text-gray-800")}>Ícone / Emoji</Label>
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-              className={cn(
-                "w-full flex items-center justify-center transition-all duration-200 input-3d-premium",
-                isCompact
-                  ? "h-[58px] rounded-xl text-2xl"
-                  : cn(
-                      "rounded-xl text-4xl input-white",
-                      isMobile ? "p-2 text-3xl h-16" : "p-4 h-20",
-                      getBorderClass({ variant: "yellow" })
-                    )
-              )}
-              disabled={editingCategory?.user_id === null}
-            >
-              <DynamicIcon name={icone} className={cn(isMobile ? "w-10 h-10" : isCompact ? "w-7 h-7" : "w-12 h-12")} />
-            </button>
+        {editingCategory && onToggleCategoryActive ? (
+          <div className={cn("grid grid-cols-2 gap-x-4 gap-y-1.5 items-center", !isCompact && "!mb-4")}>
+            {/* Linha 1, Coluna 1: Rótulo Ícone / Emoji */}
+            <Label className={cn("font-medium inline-block self-start", isMobile ? "text-xs text-gray-800" : isCompact ? "text-[13px] text-[#334155]" : "text-gray-800")}>
+              Ícone / Emoji
+            </Label>
 
-            <IconPickerModal
-              open={showEmojiPicker}
-              onOpenChange={setShowEmojiPicker}
-              onSelectIcon={setIcone}
-              showBrands={true}
-            />
+            {/* Linha 1, Coluna 2: Rótulo de status alinhado na mesma linha superior */}
+            <Label
+              className={cn(
+                "font-semibold inline-block text-center justify-self-center self-start select-none",
+                isMobile ? "text-xs" : isCompact ? "text-[13px]" : "text-sm",
+                editingCategory.ativo !== false ? "text-emerald-700" : "text-red-600"
+              )}
+            >
+              {editingCategory.ativo !== false ? "Ativa" : "Desativada"}
+            </Label>
+
+            {/* Linha 2, Coluna 1: Campo Ícone / Emoji com exatamente 50% da largura */}
+            <div className="relative w-full">
+              <button
+                type="button"
+                onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+                className={cn(
+                  "w-full flex items-center justify-center transition-all duration-200 input-3d-premium",
+                  isCompact
+                    ? "h-[58px] rounded-[14px] text-2xl"
+                    : cn(
+                        "rounded-[14px] text-4xl input-white",
+                        isMobile ? "p-2 text-3xl h-16" : "p-4 h-20",
+                        getBorderClass({ variant: "yellow" })
+                      )
+                )}
+                disabled={editingCategory?.user_id === null}
+              >
+                <DynamicIcon name={icone} className={cn(isMobile ? "w-10 h-10" : isCompact ? "w-7 h-7" : "w-12 h-12")} />
+              </button>
+
+              <IconPickerModal
+                open={showEmojiPicker}
+                onOpenChange={setShowEmojiPicker}
+                onSelectIcon={setIcone}
+                showBrands={true}
+              />
+            </div>
+
+            {/* Linha 2, Coluna 2: Switch centralizado verticalmente exatamente no meio do campo de emoji */}
+            <div className="flex items-center justify-center w-full">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={editingCategory.ativo !== false}
+                aria-label={editingCategory.ativo === false ? "Reativar subcategoria" : "Desativar subcategoria"}
+                title={editingCategory.ativo === false ? "Subcategoria desativada — clique para reativar" : "Subcategoria ativa — clique para desativar"}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onToggleCategoryActive(editingCategory);
+                }}
+                className="relative inline-flex items-center w-[56px] h-[28px] p-[3px] rounded-full transition-all duration-200 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-blue-400 active:scale-[0.97]"
+                style={
+                  editingCategory.ativo !== false
+                    ? {
+                        background: "linear-gradient(180deg, #22C55E 0%, #16A34A 100%)",
+                        boxShadow:
+                          "inset 0 1px 2px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(22, 163, 74, 0.25)",
+                      }
+                    : {
+                        background: "linear-gradient(180deg, #F87171 0%, #DC2626 100%)",
+                        boxShadow:
+                          "inset 0 1px 2px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(220, 38, 38, 0.25)",
+                      }
+                }
+              >
+                <span
+                  className={cn(
+                    "block w-[22px] h-[22px] rounded-full bg-white transition-transform duration-200 ease-out",
+                    editingCategory.ativo !== false ? "translate-x-[28px]" : "translate-x-0"
+                  )}
+                  style={{
+                    boxShadow: "0 2px 5px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                  }}
+                />
+              </button>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className={cn(isCompact ? "space-y-1.5" : "space-y-1 !mb-4")}>
+            <Label className={cn("font-medium mb-0.5 inline-block", isMobile ? "text-xs text-gray-800" : isCompact ? "text-[13px] text-[#334155]" : "text-gray-800")}>
+              Ícone / Emoji
+            </Label>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+                className={cn(
+                  "w-full flex items-center justify-center transition-all duration-200 input-3d-premium",
+                  isCompact
+                    ? "h-[58px] rounded-xl text-2xl"
+                    : cn(
+                        "rounded-xl text-4xl input-white",
+                        isMobile ? "p-2 text-3xl h-16" : "p-4 h-20",
+                        getBorderClass({ variant: "yellow" })
+                      )
+                )}
+                disabled={editingCategory?.user_id === null}
+              >
+                <DynamicIcon name={icone} className={cn(isMobile ? "w-10 h-10" : isCompact ? "w-7 h-7" : "w-12 h-12")} />
+              </button>
+
+              <IconPickerModal
+                open={showEmojiPicker}
+                onOpenChange={setShowEmojiPicker}
+                onSelectIcon={setIcone}
+                showBrands={true}
+              />
+            </div>
+          </div>
+        )}
 
         {isMobile && <div className="h-4" />}
         <div className={cn("flex gap-4 w-full", isMobile ? "mt-0" : isCompact ? "mt-auto pt-3" : "!mt-[38px]")}>
           {editingCategory && (
-            <Button
-              type="button"
-              onClick={handleCancel}
-              className={cn(
-                "flex-1 rounded-xl btn-3d font-black !text-[#1E40AF] border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg",
-                isMobile && "h-11 text-lg"
-              )}
-              style={{ "--cor-topo": "#E0E7FF", "--cor-base": "#C7D2FE" } as any}
-              size="lg"
-            >
-              Cancelar
-            </Button>
+            onDeleteCategory && editingCategory.user_id !== null ? (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    type="button"
+                    className={cn(
+                      "flex-1 rounded-[15px] font-bold text-white border-none transition-all hover:-translate-y-[0.5px] active:translate-y-[0.5px] active:scale-[0.99] antialiased flex items-center justify-center gap-1.5 text-[16px] tracking-[-0.01em]",
+                      isMobile ? "h-11" : "h-11"
+                    )}
+                    style={{
+                      background: "linear-gradient(180deg, #F87171 0%, #EF4444 52%, #DC2626 100%)",
+                      boxShadow:
+                        "0 4px 12px -2px rgba(220, 38, 38, 0.28), 0 1px 2px rgba(185, 28, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(127, 29, 29, 0.16)",
+                      fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    }}
+                    size="lg"
+                  >
+                    <Trash2 className="h-4 w-4 shrink-0 text-white" strokeWidth={2.3} />
+                    Excluir
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent
+                  className={cn(
+                    "antialiased",
+                    isMobile
+                      ? "dialog-mobile w-[95%] max-w-[95%] !px-5 p-5 !pb-5 min-h-[180px] !rounded-[22px]"
+                      : "sm:max-w-[400px] p-6 !pb-5 !rounded-[22px]"
+                  )}
+                  style={{
+                    background: "#FFFFFF",
+                    border: "1px solid rgba(203, 219, 238, 0.72)",
+                    boxShadow:
+                      "0 18px 40px -10px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(30, 58, 138, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                  }}
+                >
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="flex items-center justify-center gap-2.5 text-[19px] font-bold text-[#1E3A8A] tracking-[-0.02em]">
+                      <Trash2 className="h-[21px] w-[21px] text-[#DC2626] shrink-0" strokeWidth={2.2} />
+                      Confirmar Exclusão
+                    </AlertDialogTitle>
+                    <AlertDialogDescription className="text-center text-[13.5px] font-medium text-[#64748B] leading-relaxed pt-1">
+                      Tem certeza que deseja excluir a subcategoria{" "}
+                      <span className="font-bold text-[#1E293B]">"{editingCategory.nome}"</span>?
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter
+                    className={cn(
+                      "flex flex-col sm:flex-row justify-center gap-2.5 mt-3",
+                      isMobile && "flex-row items-center justify-between"
+                    )}
+                  >
+                    <AlertDialogCancel
+                      className="flex-1 rounded-[14px] font-semibold text-[#334155] hover:text-[#1E293B] transition-all active:translate-y-[0.5px] active:scale-[0.99] text-[15px] tracking-[-0.01em] mt-0 h-11"
+                      style={{
+                        background: "linear-gradient(180deg, #FFFFFF 0%, #F6F8FB 100%)",
+                        border: "1px solid #DCE5F0",
+                        boxShadow:
+                          "0 2px 6px -1px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04)",
+                      }}
+                    >
+                      Cancelar
+                    </AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => onDeleteCategory(editingCategory.id)}
+                      className="flex-1 rounded-[14px] font-bold text-white border-none transition-all hover:-translate-y-[0.5px] active:translate-y-[0.5px] active:scale-[0.99] text-[15px] tracking-[-0.01em] h-11 flex items-center justify-center gap-1.5"
+                      style={{
+                        background: "linear-gradient(180deg, #F87171 0%, #EF4444 52%, #DC2626 100%)",
+                        boxShadow:
+                          "0 4px 12px -2px rgba(220, 38, 38, 0.28), 0 1px 2px rgba(185, 28, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(127, 29, 29, 0.16)",
+                      }}
+                    >
+                      <Trash2 className="h-4 w-4 text-white shrink-0" strokeWidth={2.3} />
+                      Excluir
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            ) : (
+              <Button
+                type="button"
+                onClick={handleCancel}
+                className={cn(
+                  "flex-1 rounded-xl btn-3d font-black !text-[#1E40AF] border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] text-lg",
+                  isMobile && "h-11 text-lg"
+                )}
+                style={{ "--cor-topo": "#E0E7FF", "--cor-base": "#C7D2FE" } as any}
+                size="lg"
+              >
+                Cancelar
+              </Button>
+            )
           )}
           <Button
             type="submit"
             className={cn(
-              "flex-1 rounded-xl btn-3d border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] flex items-center justify-center gap-1.5",
-              isCompact
-                ? "h-[46px] font-extrabold tracking-[0.3px] !text-[#263B63] text-[15.5px]"
+              editingCategory
+                ? "flex-1 rounded-[15px] font-bold text-[#1E3A8A] border-none transition-all hover:-translate-y-[0.5px] active:translate-y-[0.5px] active:scale-[0.99] antialiased flex items-center justify-center gap-1.5 text-[16px] tracking-[-0.01em] h-11"
                 : cn(
-                    "font-black !text-[#374151] text-lg",
-                    isMobile && "h-11 text-lg"
+                    "flex-1 rounded-xl btn-3d border-none transition-all active:scale-95 shadow-[0_2px_4px_rgba(0,0,0,0.05)] flex items-center justify-center gap-1.5",
+                    isCompact
+                      ? "h-[46px] font-extrabold tracking-[0.3px] !text-[#263B63] text-[15.5px]"
+                      : cn(
+                          "font-black !text-[#374151] text-lg",
+                          isMobile && "h-11 text-lg"
+                        )
                   )
             )}
             style={
-              isCompact
-                ? ({ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107", fontFamily: "'Inter', sans-serif" } as any)
-                : ({ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107" } as any)
+              editingCategory
+                ? {
+                    background: "linear-gradient(180deg, #FFE066 0%, #FACC15 54%, #EAB308 100%)",
+                    boxShadow:
+                      "0 4px 12px -2px rgba(202, 138, 4, 0.28), 0 1px 2px rgba(161, 98, 7, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(133, 77, 14, 0.16)",
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                  }
+                : isCompact
+                  ? ({ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107", fontFamily: "'Inter', sans-serif" } as any)
+                  : ({ "--cor-topo": "#FFD54F", "--cor-base": "#FFC107" } as any)
             }
             size="lg"
             disabled={editingCategory?.user_id === null}

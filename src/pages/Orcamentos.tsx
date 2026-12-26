@@ -14,7 +14,7 @@ import { MonthNavigatorCompact } from "@/components/MonthNavigatorCompact";
 import { LayoutGrid, Tag, Calendar, Settings, BadgeDollarSign, Trash2, Check, Save, Bell } from "lucide-react";
 import { MonthNavigator } from "@/components/MonthNavigator";
 import { useOrcamentos } from "@/hooks/useOrcamentos";
-import { useCategories } from "@/hooks/useCategories";
+import { useCategories, filterSelectableCategories } from "@/hooks/useCategories";
 import { startOfMonth, endOfMonth, format, addMonths, subMonths } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -57,6 +57,7 @@ export default function Orcamentos() {
 
   const parentCategories = useMemo(() => allCategories.filter(c => c.parent_id === null), [allCategories]);
   const subCategories = useMemo(() => allCategories.filter(c => c.parent_id !== null), [allCategories]);
+  const activeSubCategories = useMemo(() => filterSelectableCategories(subCategories), [subCategories]);
 
   // Fetch Receitas do mês
   const { data: receitas = [] } = useQuery({
@@ -146,9 +147,9 @@ export default function Orcamentos() {
       if (checkError) return;
 
       if (!anyOrcamento || anyOrcamento.length === 0) {
-        // Primeiro acesso absoluto: criar zerado para todas as subcategorias
-        if (subCategories.length > 0) {
-          const toInsert = subCategories.map(sub => ({
+        // Primeiro acesso absoluto: criar zerado para todas as subcategorias ativas
+        if (activeSubCategories.length > 0) {
+          const toInsert = activeSubCategories.map(sub => ({
             user_id: user.id,
             categoria_id: sub.id,
             mes_ano: mesAno,
@@ -205,7 +206,7 @@ export default function Orcamentos() {
 
       // Mês atual tem orçamento. Sincronizar subcategorias novas faltantes.
       const existingCatIds = new Set(orcamentos.map(o => o.categoria_id));
-      const missingSubs = subCategories.filter(sub => !existingCatIds.has(sub.id));
+      const missingSubs = activeSubCategories.filter(sub => !existingCatIds.has(sub.id));
 
       if (missingSubs.length > 0) {
         const toInsert = missingSubs.map(sub => ({
@@ -493,7 +494,10 @@ export default function Orcamentos() {
 
   const formSubOptions = useMemo(() => {
     if (formParentId === UNSELECTED_VALUE) return [];
-    const subs = subCategories.filter(s => s.parent_id === formParentId);
+    const subs = filterSelectableCategories(
+      subCategories,
+      editingItem?.categoria_id
+    ).filter(s => s.parent_id === formParentId);
     if (editingItem) {
       return subs.filter(s => s.id === editingItem.categoria_id);
     }

@@ -23,7 +23,7 @@ import { RevenueByTypeChart } from "@/components/RevenueByTypeChart";
 import DynamicIcon from "@/components/DynamicIcon";
 import { AppCategory } from "@/types/finance";
 import { format, getDate, addMonths } from "date-fns";
-import { useCategories } from "@/hooks/useCategories";
+import { useCategories, filterSelectableCategories } from "@/hooks/useCategories";
 import { ptBR } from "date-fns/locale";
 import { CalendarIcon, Save, Lock, ChevronDown } from "lucide-react";
 import {
@@ -137,7 +137,7 @@ export default function Receitas() {
   const fetchedCategories = useMemo(() => {
     let cryptoAdded = false;
     let poupancaAdded = false;
-    return rawCategories
+    return filterSelectableCategories(rawCategories)
       .filter(cat => {
         const lowerNome = cat.nome.toLowerCase();
 

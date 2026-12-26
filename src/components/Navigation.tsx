@@ -239,36 +239,39 @@ export const Navigation = () => {
             <div className="flex items-center gap-3">
               {/* Navegação Desktop */}
               {!isMobile && (
-                <div className="hidden md:flex items-center gap-1">
+                <div
+                  className="hidden md:flex items-center gap-1 antialiased"
+                  style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+                >
                   {navItems.filter(item => item.label !== "Lista de Compras" && item.label !== "Metas").map((item) => (
                     <RouterNavLink
                       key={item.to}
                       to={item.to}
                       end={item.to === "/"}
                       className={({ isActive }) => cn(
-                        "relative px-2.5 py-2 text-[14px] transition-colors duration-300 flex items-center gap-1.5",
+                        "relative px-2.5 py-2 text-[13px] leading-none transition-colors duration-300 flex items-center gap-[5px]",
                         isActive
-                          ? "text-white font-semibold after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#FACC15] after:rounded-full after:opacity-100 after:transition-all after:duration-300"
-                          : "text-blue-100/70 font-medium hover:text-white/95 hover:bg-transparent after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-[2.5px] after:bg-[#FACC15] after:rounded-full after:opacity-0 after:transition-all after:duration-300"
+                          ? "text-white font-[650] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#FACC15] after:rounded-full after:opacity-100 after:transition-all after:duration-300"
+                          : "text-[#C8D8F0] font-semibold hover:text-white hover:bg-transparent after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-[2.5px] after:bg-[#FACC15] after:rounded-full after:opacity-0 after:transition-all after:duration-300"
                       )}
                     >
-                      <DynamicIcon name={item.icon} className="h-[16px] w-[16px]" />
-                      <span className="tracking-wide">
+                      <DynamicIcon name={item.icon} className="h-[15px] w-[15px] text-[14px] leading-none shrink-0" />
+                      <span className="tracking-[0.005em]">
                         {item.label === "Lista de Compras" ? "Compras" : item.label}
                       </span>
                     </RouterNavLink>
                   ))}
 
-                  <div className="h-6 w-px bg-white/20 mx-2" />
+                  <div className="h-6 w-px bg-white/15 mx-2" />
 
                   <FinancialNotificationsPopover />
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="flex items-center gap-3 px-3 py-1.5 rounded-full hover:bg-white/10 transition-colors text-white border border-white/20 ml-1 text-left">
-                        <span className="text-[23px] leading-none">{avatarEmoji}</span>
+                      <button className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/10 transition-colors text-white border border-white/15 ml-1 text-left">
+                        <span className="text-[22px] leading-none">{avatarEmoji}</span>
                         <div className="flex flex-col justify-center">
-                          <span className="max-w-[120px] truncate font-semibold text-[13px] leading-[1.1]">
+                          <span className="max-w-[120px] truncate font-semibold text-[13px] tracking-[-0.005em] leading-[1.15]">
                             {displayName}
                           </span>
                           <span className={cn(
@@ -276,13 +279,13 @@ export const Navigation = () => {
                             subDisplay.color,
                             subDisplay.bg
                           )}>
-                            <span className="text-[11px] font-medium tracking-[0.015em] leading-[1.2] truncate">
+                            <span className="text-[11px] font-medium tracking-[0.01em] leading-[1.15] truncate">
                               {subDisplay.title}
                             </span>
                             <span className="text-[11px] leading-none shrink-0">{subDisplay.icon}</span>
                           </span>
                         </div>
-                        <ChevronDown className="h-4 w-4 opacity-70 ml-0.5" />
+                        <ChevronDown className="h-3.5 w-3.5 text-[#C8D8F0] ml-0.5" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-[260px] rounded-2xl p-2 mt-2 shadow-xl border-slate-100">

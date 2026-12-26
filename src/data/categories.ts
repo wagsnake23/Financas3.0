@@ -43,6 +43,7 @@ export const categories: AppCategory[] = [
   { id: "educacao_cursos", nome: "Cursos", icone: "Laptop", cor: "#2563EB", parent_id: "educacao" },
   { id: "educacao_livros", nome: "Livros", icone: "Book", cor: "#2563EB", parent_id: "educacao" },
   { id: "educacao_workshops", nome: "Workshops / Eventos", icone: "Ticket", cor: "#2563EB", parent_id: "educacao" },
+  { id: "familia_roupas_material_escolar", nome: "Material escolar", icone: "School", cor: "#2563EB", parent_id: "educacao" },
 
   { id: "lazer", nome: "Lazer", icone: "PartyPopper", cor: "#A855F7", parent_id: null },
   { id: "lazer_cinema", nome: "Cinema", icone: "Clapperboard", cor: "#A855F7", parent_id: "lazer" },
@@ -64,11 +65,8 @@ export const categories: AppCategory[] = [
   { id: "obrigacoes_juros", nome: "Juros", icone: "LineChart", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
   { id: "obrigacoes_cartao_credito", nome: "Cartão de crédito", icone: "CreditCard", cor: "#F59E0B", forma_pagamento: "credit", parent_id: "obrigacoes_financeiras" },
   { id: "obrigacoes_dividas", nome: "Dívidas", icone: "Bomb", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
-  { id: "obrigacoes_emprestimos_pessoais", nome: "Empréstimos pessoais", icone: "FileText", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
-  { id: "obrigacoes_emprestimo_bancario", nome: "Empréstimo bancário", icone: "Building2", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
   { id: "obrigacoes_emprestimo", nome: "Empréstimo", icone: "Handshake", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
-  { id: "obrigacoes_dividas_cartao_credito", nome: "Dívidas do cartão de crédito", icone: "CreditCard", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
-  { id: "obrigacoes_renegociacao", nome: "Renegociação / Parcelamentos", icone: "RefreshCw", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
+  { id: "obrigacoes_renegociacao", nome: "Renegociação", icone: "RefreshCw", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
   { id: "obrigacoes_atrasos", nome: "Atrasos / Contas vencidas", icone: "Clock", cor: "#F59E0B", parent_id: "obrigacoes_financeiras" },
 
   { id: "trabalho_negocio", nome: "Trabalho", icone: "Briefcase", cor: "#6366F1", parent_id: null },
@@ -81,8 +79,7 @@ export const categories: AppCategory[] = [
   { id: "familia_filhos", nome: "Família", icone: "Users", cor: "#FF5A7A", parent_id: null },
   { id: "familia_atividades_extracurriculares", nome: "Atividades extracurriculares", icone: "Puzzle", cor: "#FF5A7A", parent_id: "familia_filhos" },
   { id: "familia_creche_baba", nome: "Creche ou babá", icone: "Baby", cor: "#FF5A7A", parent_id: "familia_filhos" },
-  { id: "familia_presentes_aniversario", nome: "Presentes de aniversário ou datas comemorativas", icone: "Gift", cor: "#FF5A7A", parent_id: "familia_filhos" },
-  { id: "familia_roupas_material_escolar", nome: "Roupas e material escolar", icone: "School", cor: "#FF5A7A", parent_id: "familia_filhos" },
+  { id: "familia_vestuario", nome: "Vestuário", icone: "Shirt", cor: "#FF5A7A", parent_id: "familia_filhos" },
 
   // Nova Categoria Principal: Receitas e Investimentos
   { id: "receitas_e_investimentos", nome: "Receitas e Investimentos", icone: "DollarSign", cor: "#22C55E", parent_id: null },

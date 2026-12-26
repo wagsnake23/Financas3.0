@@ -1123,22 +1123,40 @@ export default function Investments() { // Alterado para export default function
                   type="single"
                   value={yieldViewMode}
                   onValueChange={(v) => v && setYieldViewMode(v as "daily" | "monthly")}
-                  className="btn-3d flex items-center justify-between p-1 rounded-2xl transition-all h-9 w-[135px] border border-blue-200 shadow-none cursor-default -mt-1"
+                  className="flex items-center justify-between p-[3px] rounded-full transition-all h-9 w-[135px] border border-[#D4E2F3] bg-[#F1F6FC]/90 -mt-1"
                   style={{
-                    "--cor-topo": "#E6F0FF",
-                    "--cor-base": "#DCEBFF",
-                    boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)"
-                  } as any}
+                    boxShadow:
+                      "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.05), 0 2px 6px -2px rgba(37, 99, 235, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9)",
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                  }}
                 >
                   <ToggleGroupItem
                     value="daily"
-                    className="rounded-xl flex-1 text-[12px] font-black h-7 transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#4B76D1] data-[state=on]:to-[#3555A2] data-[state=on]:text-white data-[state=on]:shadow-[inset_0px_1px_1px_rgba(255,255,255,0.4),inset_0px_-1px_1px_rgba(0,0,0,0.1)] text-[#1E6BCE]"
+                    className="rounded-full flex-1 text-[12px] font-medium tracking-[-0.01em] h-7 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white data-[state=on]:font-semibold"
+                    style={
+                      yieldViewMode === "daily"
+                        ? {
+                            background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                            boxShadow:
+                              "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                          }
+                        : undefined
+                    }
                   >
                     DIA
                   </ToggleGroupItem>
                   <ToggleGroupItem
                     value="monthly"
-                    className="rounded-xl flex-1 text-[12px] font-black h-7 transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#4B76D1] data-[state=on]:to-[#3555A2] data-[state=on]:text-white data-[state=on]:shadow-[inset_0px_1px_1px_rgba(255,255,255,0.4),inset_0px_-1px_1px_rgba(0,0,0,0.1)] text-[#1E6BCE]"
+                    className="rounded-full flex-1 text-[12px] font-medium tracking-[-0.01em] h-7 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white data-[state=on]:font-semibold"
+                    style={
+                      yieldViewMode === "monthly"
+                        ? {
+                            background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                            boxShadow:
+                              "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                          }
+                        : undefined
+                    }
                   >
                     MÊS
                   </ToggleGroupItem>
@@ -1609,24 +1627,42 @@ export default function Investments() { // Alterado para export default function
                     value={yieldViewMode}
                     onValueChange={(v) => v && setYieldViewMode(v as "daily" | "monthly")}
                     className={cn(
-                      "btn-3d flex items-center justify-between p-1 rounded-2xl transition-all h-9 w-[135px] border border-blue-200 shadow-none cursor-default",
+                      "flex items-center justify-between p-[3px] rounded-full transition-all h-9 w-[135px] border border-[#D4E2F3] bg-[#F1F6FC]/90",
                       isMobile && "-mt-1"
                     )}
                     style={{
-                      "--cor-topo": "#E6F0FF",
-                      "--cor-base": "#DCEBFF",
-                      boxShadow: "inset 0px 1px 2px rgba(255, 255, 255, 0.25), inset 0px -2px 3px rgba(0, 0, 0, 0.1)"
-                    } as any}
+                      boxShadow:
+                        "inset 0 1.5px 2.5px rgba(30, 58, 110, 0.05), 0 2px 6px -2px rgba(37, 99, 235, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9)",
+                      fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    }}
                   >
                     <ToggleGroupItem
                       value="daily"
-                      className="rounded-xl flex-1 text-[12px] font-black h-7 transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#4B76D1] data-[state=on]:to-[#3555A2] data-[state=on]:text-white data-[state=on]:shadow-[inset_0px_1px_1px_rgba(255,255,255,0.4),inset_0px_-1px_1px_rgba(0,0,0,0.1)] text-[#1E6BCE]"
+                      className="rounded-full flex-1 text-[12px] font-medium tracking-[-0.01em] h-7 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white data-[state=on]:font-semibold"
+                      style={
+                        yieldViewMode === "daily"
+                          ? {
+                              background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                              boxShadow:
+                                "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                            }
+                          : undefined
+                      }
                     >
                       DIA
                     </ToggleGroupItem>
                     <ToggleGroupItem
                       value="monthly"
-                      className="rounded-xl flex-1 text-[12px] font-black h-7 transition-all data-[state=on]:bg-gradient-to-b data-[state=on]:from-[#4B76D1] data-[state=on]:to-[#3555A2] data-[state=on]:text-white data-[state=on]:shadow-[inset_0px_1px_1px_rgba(255,255,255,0.4),inset_0px_-1px_1px_rgba(0,0,0,0.1)] text-[#1E6BCE]"
+                      className="rounded-full flex-1 text-[12px] font-medium tracking-[-0.01em] h-7 transition-all bg-transparent text-[#5B6E87] hover:text-[#1E293B] hover:bg-white/60 data-[state=on]:text-white data-[state=on]:font-semibold"
+                      style={
+                        yieldViewMode === "monthly"
+                          ? {
+                              background: "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)",
+                              boxShadow:
+                                "0 2px 5px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                            }
+                          : undefined
+                      }
                     >
                       MÊS
                     </ToggleGroupItem>
@@ -1843,9 +1879,10 @@ export default function Investments() { // Alterado para export default function
       <Dialog open={isEditModalOpen} onOpenChange={setIsEditModalOpen}>
         <DialogContent
           aria-describedby={undefined}
+          onOpenAutoFocus={(e) => e.preventDefault()}
           className={cn(
             isMobile ? "dialog-mobile w-[99%] max-w-[99%] !rounded-[22px] !px-5 !pb-5 !pt-5" : "sm:max-w-[425px] sm:max-h-[90vh] overflow-y-auto !rounded-[22px] !pt-5 !px-5 !pb-5",
-            "shadow-none border-none bg-[#FFFFFF] view-investment-modal"
+            "shadow-none border-none bg-[#FFFFFF] view-investment-modal focus:outline-none"
           )}
           style={{
             backgroundColor: "#FFFFFF",

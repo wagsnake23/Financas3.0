@@ -35,6 +35,7 @@ export interface AppCategory {
   created_at?: string | null;
   parent_id?: string | null; // Novo campo para indicar a categoria pai
   tipo_tributacao?: "regressivo" | "isento";
+  ativo?: boolean;
 }
 
 // Interface para Investimentos, alinhada com a nova tabela 'investimentos' do Supabase

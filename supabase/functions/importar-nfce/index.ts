@@ -75,6 +75,37 @@ function isAuthorizedSefazUrl(urlObj: URL): boolean {
   return isAllowedPath;
 }
 
+function resolveCanonicalSefazUrl(urlObj: URL): string {
+  // Apenas reescreve se for host oficial autorizado da SEFAZ-SP sob HTTPS
+  if (urlObj.protocol !== 'https:') {
+    return urlObj.toString();
+  }
+  if (urlObj.port && urlObj.port !== '443') {
+    return urlObj.toString();
+  }
+
+  const hostname = urlObj.hostname.toLowerCase();
+  const allowedSefazHosts = new Set([
+    'www.nfce.fazenda.sp.gov.br',
+    'nfce.fazenda.sp.gov.br'
+  ]);
+
+  if (!allowedSefazHosts.has(hostname)) {
+    return urlObj.toString();
+  }
+
+  const pathname = urlObj.pathname.toLowerCase();
+  // Se for a rota /qrcode e contiver o parâmetro fiscal 'p'
+  if ((pathname === '/qrcode' || pathname === '/nfce/qrcode') && urlObj.searchParams.has('p')) {
+    // Preserva integralmente a query string original (parâmetro 'p' sem alterações ou truncamento)
+    const canonical = new URL('https://www.nfce.fazenda.sp.gov.br/NFCeConsultaPublica/Paginas/ConsultaQRCode.aspx');
+    canonical.search = urlObj.search;
+    return canonical.toString();
+  }
+
+  return urlObj.toString();
+}
+
 interface StoredCookie {
   name: string;
   value: string;
@@ -154,63 +185,171 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+interface SefazFetchResult {
+  response: Response;
+  html: string;
+}
+
+function parseRetryAfter(header: string | null): number | null {
+  if (!header) return null;
+  const trimmed = header.trim();
+  if (!trimmed) return null;
+
+  // 1. Quantidade de segundos (inteiro não-negativo)
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return seconds * 1000;
+  }
+
+  // 2. Data no padrão HTTP-date (RFC 7231 / RFC 2616, ex: Wed, 21 Oct 2026 07:28:00 GMT)
+  const parsedDate = Date.parse(trimmed);
+  if (!Number.isNaN(parsedDate)) {
+    const diffMs = parsedDate - Date.now();
+    return diffMs > 0 ? diffMs : 0;
+  }
+
+  return null;
+}
+
+function calculateBackoffDelay(
+  attempt: number,
+  retryAfterHeader: string | null,
+  deadlineMs: number
+): number {
+  const retryAfterMs = parseRetryAfter(retryAfterHeader);
+  let delayMs: number;
+
+  if (retryAfterMs !== null) {
+    // Respeita Retry-After informado pela SEFAZ, com limite preventivo de 5s para não prender o ciclo
+    delayMs = Math.min(retryAfterMs, 5000);
+  } else {
+    // Backoff exponencial: base 800ms * (1.5 ^ (attempt - 1)) + jitter aleatório (0 a 400ms)
+    const exponential = 800 * Math.pow(1.5, attempt - 1);
+    const jitter = Math.floor(Math.random() * 400);
+    delayMs = Math.min(Math.round(exponential + jitter), 5000);
+  }
+
+  const remainingMs = deadlineMs - Date.now();
+  return Math.min(delayMs, Math.max(0, remainingMs));
+}
+
 async function fetchSefazWithRetry(
   targetUrl: string,
   headers: Record<string, string>,
+  deadlineMs: number,
   maxAttempts = 3,
-  timeoutMs = 18000
-): Promise<Response> {
+  individualTimeoutMs = 9000
+): Promise<SefazFetchResult> {
   let lastError: unknown;
+  const targetHost = new URL(targetUrl).hostname;
+  const targetPath = new URL(targetUrl).pathname;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const now = Date.now();
+    const remainingTotalMs = deadlineMs - now;
+
+    // Se o tempo restante global for insuficiente para uma tentativa viável, encerra
+    if (remainingTotalMs <= 1500) {
+      console.warn(`[NFCE] Deadline global de consulta próximo do fim (${remainingTotalMs}ms restantes). Abortando novas tentativas.`);
+      break;
+    }
+
+    // Timeout individual: 9s ou o tempo que resta no deadline global (o que for menor)
+    const currentAttemptTimeoutMs = Math.min(individualTimeoutMs, remainingTotalMs);
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const timeoutId = setTimeout(() => controller.abort(), currentAttemptTimeoutMs);
+
+    const startTime = Date.now();
+    console.log(`[NFCE] Requisição SEFAZ -> Host: ${targetHost} | Caminho: ${targetPath} | Tentativa: ${attempt}/${maxAttempts} | Timeout: ${currentAttemptTimeoutMs}ms`);
+
+    let response: Response | undefined;
+    let html = "";
 
     try {
-      const response = await fetch(targetUrl, {
+      response = await fetch(targetUrl, {
         signal: controller.signal,
         headers,
         redirect: "manual"
       });
 
-      clearTimeout(timeoutId);
+      const isRedirect = [301, 302, 303, 307, 308].includes(response.status);
+      const isTransientError = [429, 500, 502, 503, 504].includes(response.status);
 
-      // Retry apenas em indisponibilidade temporária do servidor.
-      if ([429, 500, 502, 503, 504].includes(response.status) && attempt < maxAttempts) {
-        const retryAfter = Number(response.headers.get("retry-after"));
-        const delayMs = Number.isFinite(retryAfter) && retryAfter > 0
-          ? Math.min(retryAfter * 1000, 5000)
-          : attempt * 1000;
+      if (isRedirect) {
+        // Redirecionamento legítimo: não lê corpo grande e devolve para o controlador de saltos
+        const durationMs = Date.now() - startTime;
+        console.log(`[NFCE] SEFAZ respondeu redirecionamento HTTP ${response.status} em ${durationMs}ms`);
+        return { response, html: "" };
+      }
 
-        console.warn(`[NFCE] SEFAZ respondeu HTTP ${response.status}; nova tentativa ${attempt + 1}/${maxAttempts} em ${delayMs}ms.`);
+      if (isTransientError && attempt < maxAttempts) {
+        const durationMs = Date.now() - startTime;
+        const delayMs = calculateBackoffDelay(attempt, response.headers.get("retry-after"), deadlineMs);
+
+        if (Date.now() + delayMs >= deadlineMs || (deadlineMs - Date.now() - delayMs) < 1500) {
+          console.warn(`[NFCE] Sem tempo hábil antes do deadline global (${deadlineMs - Date.now()}ms) para retry de ${delayMs}ms após status HTTP ${response.status}.`);
+          html = await response.text();
+          return { response, html };
+        }
+
+        console.warn(`[NFCE] Status transitório HTTP ${response.status} em ${durationMs}ms; aguardando ${delayMs}ms para tentativa ${attempt + 1}/${maxAttempts}.`);
         try { await response.body?.cancel(); } catch { /* libera a conexão quando possível */ }
         await sleep(delayMs);
         continue;
       }
 
-      return response;
-    } catch (error) {
-      clearTimeout(timeoutId);
+      // Leitura completa do HTML protegida sob o mesmo controller.signal e timeout individual
+      html = await response.text();
+      const durationMs = Date.now() - startTime;
+      console.log(`[NFCE] SEFAZ respondeu HTTP ${response.status} em ${durationMs}ms (HTML recebido: ${html.length} caracteres)`);
+
+      return { response, html };
+    } catch (error: unknown) {
+      const durationMs = Date.now() - startTime;
       lastError = error;
+
+      const isAbort = error instanceof DOMException && error.name === "AbortError";
+      const errorMsg = (error as Error)?.message ?? String(error);
+      const errorType = isAbort ? "Timeout" : ((error as Error)?.name ?? "TypeError");
+
+      console.warn(`[NFCE] Falha na conexão/leitura da SEFAZ após ${durationMs}ms | Tentativa: ${attempt}/${maxAttempts} | Tipo: ${errorType} | Detalhe: ${errorMsg}`);
 
       if (!isRetryableNetworkError(error) || attempt >= maxAttempts) {
         throw error;
       }
 
-      const delayMs = attempt * 1000;
-      console.warn(`[NFCE] Falha temporária de conexão com a SEFAZ; tentativa ${attempt + 1}/${maxAttempts} em ${delayMs}ms. Tipo: ${error instanceof Error ? error.name : "erro desconhecido"}`);
+      const delayMs = calculateBackoffDelay(attempt, null, deadlineMs);
+      if (Date.now() + delayMs >= deadlineMs || (deadlineMs - Date.now() - delayMs) < 1500) {
+        console.warn(`[NFCE] Deadline global atingido durante espera de retry de rede.`);
+        throw error;
+      }
+
+      console.warn(`[NFCE] Aguardando ${delayMs}ms antes da tentativa ${attempt + 1}/${maxAttempts}...`);
       await sleep(delayMs);
+    } finally {
+      // Garante que o timer seja sempre limpo, inclusive em caso de erro, sucesso ou cancelamento
+      clearTimeout(timeoutId);
     }
   }
 
-  throw lastError instanceof Error ? lastError : new Error("Não foi possível estabelecer conexão com a SEFAZ-SP.");
+  throw lastError instanceof Error ? lastError : new Error("Não foi possível estabelecer conexão estável com a SEFAZ-SP.");
 }
 
-async function safeFetchSefaz(initialUrl: string, maxRedirects = 5): Promise<Response> {
+async function safeFetchSefaz(
+  initialUrl: string,
+  maxRedirects = 5,
+  globalTimeoutMs = 35000
+): Promise<SefazFetchResult> {
+  const deadlineMs = Date.now() + globalTimeoutMs;
   let currentUrl = initialUrl;
   const cookieJar = new Map<string, StoredCookie>();
 
   for (let hop = 0; hop <= maxRedirects; hop++) {
+    const remainingMs = deadlineMs - Date.now();
+    if (remainingMs <= 1500) {
+      throw new Error("Tempo limite global de consulta à SEFAZ-SP atingido.");
+    }
+
     const u = new URL(currentUrl);
     if (!isAuthorizedSefazUrl(u)) {
       throw new Error("URL ou destino não autorizado para consulta fiscal.");
@@ -230,7 +369,9 @@ async function safeFetchSefaz(initialUrl: string, maxRedirects = 5): Promise<Res
       requestHeaders["Cookie"] = applicableCookies.join("; ");
     }
 
-    const resp = await fetchSefazWithRetry(currentUrl, requestHeaders);
+    // Executa a requisição com até 3 tentativas independentes para este salto sob o deadline global
+    const result = await fetchSefazWithRetry(currentUrl, requestHeaders, deadlineMs, 3, 9000);
+    const resp = result.response;
 
     const setCookies = extractSetCookies(resp.headers);
     for (const rawSc of setCookies) {
@@ -238,6 +379,7 @@ async function safeFetchSefaz(initialUrl: string, maxRedirects = 5): Promise<Res
       if (parsed) cookieJar.set(`${parsed.domain}:${parsed.name}`, parsed);
     }
 
+    // Trata redirecionamento como progressão de protocolo, sem consumir tentativas de retry
     if ([301, 302, 303, 307, 308].includes(resp.status)) {
       const location = resp.headers.get("location");
       if (!location) {
@@ -249,11 +391,12 @@ async function safeFetchSefaz(initialUrl: string, maxRedirects = 5): Promise<Res
         throw new Error("Redirecionamento para destino não autorizado.");
       }
 
+      console.log(`[NFCE] Redirecionamento HTTP ${resp.status} (Salto ${hop + 1}/${maxRedirects}) para: ${nextUrlObj.pathname}`);
       currentUrl = nextUrlObj.toString();
       continue;
     }
 
-    return resp;
+    return result;
   }
 
   throw new Error("Limite máximo de redirecionamentos excedido.");
@@ -372,20 +515,39 @@ serve(async (req: Request) => {
       )
     }
 
+    const targetUrl = resolveCanonicalSefazUrl(urlObj);
+    if (targetUrl !== url) {
+      console.log(`[NFCE] URL oficial /qrcode reescrita diretamente para o endpoint canônico: ${new URL(targetUrl).pathname}`);
+    }
+
     let response: Response;
+    let html: string;
     try {
-      response = await safeFetchSefaz(url);
+      const fetchResult = await safeFetchSefaz(targetUrl, 5, 35000);
+      response = fetchResult.response;
+      html = fetchResult.html;
       console.log("FETCH OK");
       console.log("STATUS:", response.status);
-    } catch (e: any) {
+    } catch (e: unknown) {
+      const errorMsg = (e as Error)?.message ?? String(e);
       console.error("[NFCE] Consulta à SEFAZ falhou após as tentativas:", {
-        name: e?.name ?? "Error",
-        message: e?.message ?? String(e)
+        name: (e as Error)?.name ?? "Error",
+        message: errorMsg
       });
+
+      const isTimeout =
+        errorMsg.toLowerCase().includes("timeout") ||
+        errorMsg.toLowerCase().includes("tempo limite") ||
+        (e instanceof DOMException && e.name === "AbortError");
+
+      const userMessage = isTimeout
+        ? "O servidor da SEFAZ-SP não respondeu a tempo. O serviço pode estar temporariamente sobrecarregado. Aguarde alguns instantes e tente novamente."
+        : "Não foi possível estabelecer conexão estável com a SEFAZ-SP após algumas tentativas. Aguarde alguns instantes e tente novamente.";
+
       return new Response(
         JSON.stringify({
           success: false,
-          error: "Não foi possível consultar a SEFAZ-SP após algumas tentativas. Aguarde alguns instantes e tente novamente."
+          error: userMessage
         }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 502 }
       );
@@ -402,7 +564,6 @@ serve(async (req: Request) => {
       );
     }
 
-    const html = await response.text();
     if (!html) {
       return new Response(
         JSON.stringify({ success: false, error: "A resposta HTML da SEFAZ está vazia." }),
@@ -683,7 +844,7 @@ serve(async (req: Request) => {
       .insert({
         user_id: user.id,
         chave_acesso,
-        url_nfce: response.url || url,
+        url_nfce: response.url || targetUrl || url,
         estabelecimento,
         cnpj,
         data_compra,

@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import DynamicIcon from "./DynamicIcon";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { useCategories, filterSelectableCategories } from "@/hooks/useCategories";
 import { useQuery } from "@tanstack/react-query";
 import CurrencyBR from "@/components/ui/currency-br"; // Importar CurrencyBR
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -52,33 +53,19 @@ export const TransactionForm = ({ onAddTransaction }: TransactionFormProps) => {
   const [status, setStatus] = useState<"Prevista" | "Pendente">("Pendente"); // New state for income status
   const [validationErrors, setValidationErrors] = useState<Record<string, boolean>>({}); // NOVO ESTADO
 
-  // Fetch ALL categories from Supabase (user-specific and default ones with user_id: null)
-  // Modificado para buscar APENAS SUBCATEGORIAS (parent_id IS NOT NULL)
-  const { data: fetchedCategories = [] } = useQuery<AppCategory[]>({
-    queryKey: ["transactionFormCategories", user?.id],
-    queryFn: async () => {
-      if (!user?.id) return [];
-      const { data, error } = await supabase
-        .from("categorias")
-        .select("*")
-        .or(`user_id.eq.${user.id},user_id.is.null`)
-        .not("parent_id", "is", null) // APENAS SUBCATEGORIAS
-        .order("nome");
-      if (error) throw error;
-      return data as AppCategory[];
-    },
-    enabled: !!user?.id,
-  });
+  const { data: rawCategories = [] } = useCategories(user?.id);
 
-  // `fetchedCategories` agora já são as subcategorias.
-  // Filtrar para obter apenas as subcategorias relevantes para o tipo de transação.
+  // Filtrar subcategorias ativas e relevantes para o tipo de transação.
   const filteredSubcategories = useMemo(() => {
+    const activeSubs = filterSelectableCategories(rawCategories).filter(
+      (cat) => cat.parent_id !== null
+    );
     if (type === "income") {
-      return fetchedCategories.filter(cat => cat.parent_id === 'receitas_e_investimentos');
+      return activeSubs.filter((cat) => cat.parent_id === "receitas_e_investimentos");
     } else {
-      return fetchedCategories.filter(cat => cat.parent_id !== 'receitas_e_investimentos');
+      return activeSubs.filter((cat) => cat.parent_id !== "receitas_e_investimentos");
     }
-  }, [type, fetchedCategories]);
+  }, [type, rawCategories]);
 
   // Effect to handle recurrence logic and status for income
   useEffect(() => {

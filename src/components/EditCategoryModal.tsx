@@ -15,6 +15,8 @@ interface EditCategoryModalProps {
   onOpenChange: (open: boolean) => void;
   editingCategory: AppCategory | null;
   onUpdateCategory: (id: string, category: Omit<AppCategory, "id" | "user_id" | "created_at">) => void;
+  onDeleteCategory?: (id: string) => void;
+  onToggleCategoryActive?: (category: AppCategory) => void;
   onCancelEdit: () => void;
   allCategories: AppCategory[];
 }
@@ -24,6 +26,8 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
   onOpenChange,
   editingCategory,
   onUpdateCategory,
+  onDeleteCategory,
+  onToggleCategoryActive,
   onCancelEdit,
   allCategories,
 }) => {
@@ -42,7 +46,10 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
           )}
         >
           <span className="text-2xl select-none mr-2">🗂️</span>
-          <DialogTitle className={cn("font-black pb-[1px] text-[#374151] text-lg")}>
+          <DialogTitle
+            className={cn("font-bold pb-[1px] text-[#374151] text-lg tracking-[-0.02em] antialiased")}
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+          >
             Editar Subcategoria
           </DialogTitle>
         </DialogHeader>
@@ -51,6 +58,8 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
             <CategoryForm
               onAddCategory={() => { }} // Não usado no modo de edição
               onUpdateCategory={onUpdateCategory}
+              onDeleteCategory={onDeleteCategory}
+              onToggleCategoryActive={onToggleCategoryActive}
               editingCategory={editingCategory}
               onCancelEdit={onCancelEdit}
               allCategories={allCategories}

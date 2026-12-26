@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
 import { Tables } from "@/integrations/supabase/types";
-import { useCategories } from "@/hooks/useCategories";
+import { useCategories, filterSelectableCategories } from "@/hooks/useCategories";
 
 const UNSELECTED_VALUE = "unselected";
 
@@ -11,7 +11,7 @@ export const useExpenseData = (user: User | null, selectedParentCategoryId: stri
   const { data: rawCategories = [], isLoading: isLoadingCategories } = useCategories(user?.id);
 
   const fetchedCategories = useMemo(() => {
-    return rawCategories.map(cat => {
+    return filterSelectableCategories(rawCategories).map(cat => {
       if (cat.id === "familia_filhos") {
         return { ...cat, nome: "Família" };
       }

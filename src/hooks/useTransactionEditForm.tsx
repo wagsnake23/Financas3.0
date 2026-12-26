@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { isValidUuid } from "@/lib/utils";
+import { filterSelectableCategories } from "@/hooks/useCategories";
 
 type ReceitaStatus = Database["public"]["Enums"]["receita_status"];
 type DeleteScope = "thisMonth" | "thisMonthForward" | "oneOff";
@@ -89,14 +90,18 @@ export const useTransactionEditForm = ({
   }, [editingTransaction]);
 
   const filteredCategories = useMemo(() => {
+    const selectableCategories = filterSelectableCategories(
+      allCategories,
+      editingTransaction?.category
+    );
     let baseCategories: AppCategory[] = [];
 
     if (type === "income") {
-      baseCategories = allCategories.filter(
+      baseCategories = selectableCategories.filter(
         (cat) => cat.parent_id === "receitas_e_investimentos"
       );
     } else {
-      baseCategories = allCategories.filter(
+      baseCategories = selectableCategories.filter(
         (cat) =>
           cat.parent_id !== null && cat.parent_id !== "receitas_e_investimentos"
       );

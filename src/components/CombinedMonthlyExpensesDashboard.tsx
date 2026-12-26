@@ -8,7 +8,7 @@ import { Tables } from "@/integrations/supabase/types";
 import { format, addMonths, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn, formatCurrency } from "@/lib/utils";
-import { getCategoryColor } from "@/lib/categoryColors";
+import { getCategoryColor, TRANSPORTE_THEME } from "@/lib/categoryColors";
 import { getYear, setYear, startOfYear, endOfYear } from "date-fns";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
@@ -30,6 +30,21 @@ const groupSubcategories = (data: any[], limit: number) => {
       icone: "📁"
     }
   ];
+};
+
+const adjustHexColor = (hex: string, amount: number): string => {
+  if (!hex || !hex.startsWith("#") || (hex.length !== 7 && hex.length !== 4)) {
+    return hex;
+  }
+  const fullHex =
+    hex.length === 4
+      ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`
+      : hex;
+  const num = parseInt(fullHex.slice(1), 16);
+  const r = Math.min(255, Math.max(0, ((num >> 16) & 0xff) + amount));
+  const g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amount));
+  const b = Math.min(255, Math.max(0, (num & 0xff) + amount));
+  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 };
 
 interface CombinedMonthlyExpensesDashboardProps {
@@ -240,7 +255,9 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
           endAngle={endAngle}
           fill={fill}
           style={{
-            filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.18))',
+            filter: isMobile
+              ? 'drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14))'
+              : 'drop-shadow(0 6px 12px rgba(0,0,0,0.18))',
             transition: 'all 0.25s ease-out'
           }}
         />
@@ -288,6 +305,59 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
         {`${(percent * 100).toFixed(0)}%`}
       </text>
     );
+  };
+
+  const getLegendItemTokens = (color: string, isActive: boolean) => {
+    const isHex = color.startsWith("#");
+    const isTransporteEntry = color === TRANSPORTE_THEME.primary;
+    const badgeBg = isActive
+      ? isTransporteEntry
+        ? "#DDF3F6"
+        : isHex
+          ? `${color}20`
+          : "rgba(100, 116, 139, 0.18)"
+      : isTransporteEntry
+        ? TRANSPORTE_THEME.softBg
+        : isHex
+          ? `${color}14`
+          : "rgba(100, 116, 139, 0.12)";
+    const badgeBorder = isActive
+      ? isTransporteEntry
+        ? "#9ED8DF"
+        : isHex
+          ? `${color}45`
+          : "rgba(100, 116, 139, 0.35)"
+      : isTransporteEntry
+        ? TRANSPORTE_THEME.border
+        : isHex
+          ? `${color}30`
+          : "rgba(100, 116, 139, 0.25)";
+    const badgeShadow = isHex
+      ? `0 1.5px 3px -1px ${color}20, 0 1px 1.5px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 ${color}14`
+      : "0 1.5px 3px -1px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85)";
+    const rowStyle: React.CSSProperties = {
+      "--legend-hover-bg": isTransporteEntry
+        ? `${TRANSPORTE_THEME.softBg}CC`
+        : isHex
+          ? `${color}0D`
+          : "rgba(255, 255, 255, 0.65)",
+      ...(isActive
+        ? {
+            backgroundColor: isTransporteEntry
+              ? TRANSPORTE_THEME.softBg
+              : isHex
+                ? `${color}10`
+                : "rgba(255, 255, 255, 0.9)",
+            borderColor: isTransporteEntry
+              ? TRANSPORTE_THEME.border
+              : isHex
+                ? `${color}2E`
+                : "#E2E8F0",
+          }
+        : {}),
+    } as React.CSSProperties;
+
+    return { badgeBg, badgeBorder, badgeShadow, rowStyle };
   };
 
   if (isLoading) {
@@ -439,8 +509,18 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
                     activePieIndex !== null ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 pointer-events-none"
                   )}
                     style={{
-                      backgroundColor: activePieIndex !== null ? `${chartData[activePieIndex]?.color}15` : 'transparent',
-                      borderColor: activePieIndex !== null ? `${chartData[activePieIndex]?.color}30` : 'transparent'
+                      backgroundColor:
+                        activePieIndex !== null
+                          ? chartData[activePieIndex]?.color === TRANSPORTE_THEME.primary
+                            ? TRANSPORTE_THEME.softBg
+                            : `${chartData[activePieIndex]?.color}15`
+                          : 'transparent',
+                      borderColor:
+                        activePieIndex !== null
+                          ? chartData[activePieIndex]?.color === TRANSPORTE_THEME.primary
+                            ? TRANSPORTE_THEME.border
+                            : `${chartData[activePieIndex]?.color}30`
+                          : 'transparent'
                     }}>
                     {activePieIndex !== null && (
                       <>
@@ -503,6 +583,34 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
                           <stop offset="0%" stopColor="rgba(255,255,255,0.2)" />
                           <stop offset="100%" stopColor="rgba(0,0,0,0.1)" />
                         </linearGradient>
+                        {isMobile && (
+                          <>
+                            <filter id="mobileDonut3d" x="-15%" y="-15%" width="130%" height="130%">
+                              <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur" />
+                              <feOffset in="blur" dx="0" dy="2" result="offsetBlur" />
+                              <feFlood floodColor="#0F172A" floodOpacity="0.11" result="shadowColor" />
+                              <feComposite in="shadowColor" in2="offsetBlur" operator="in" result="softShadow" />
+                              <feMerge>
+                                <feMergeNode in="softShadow" />
+                                <feMergeNode in="SourceGraphic" />
+                              </feMerge>
+                            </filter>
+                            {chartData.map((entry, index) => (
+                              <linearGradient
+                                key={`mobilePieGrad-${index}`}
+                                id={`mobilePieGrad-${index}`}
+                                x1="0"
+                                y1="0"
+                                x2="1"
+                                y2="1"
+                              >
+                                <stop offset="0%" stopColor={adjustHexColor(entry.color, 18)} />
+                                <stop offset="52%" stopColor={entry.color} />
+                                <stop offset="100%" stopColor={adjustHexColor(entry.color, -16)} />
+                              </linearGradient>
+                            ))}
+                          </>
+                        )}
                       </defs>
                       <Pie
                         data={chartData}
@@ -525,18 +633,66 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
                         {chartData.map((entry, index) => (
                           <Cell
                             key={`cell-${index}`}
-                            fill={entry.color}
-                            filter="url(#shadow3d)"
+                            fill={isMobile ? `url(#mobilePieGrad-${index})` : entry.color}
+                            filter={isMobile ? "url(#mobileDonut3d)" : "url(#shadow3d)"}
+                            stroke={isMobile ? "rgba(255, 255, 255, 0.42)" : "none"}
+                            strokeWidth={isMobile ? 0.75 : 0}
                             className="transition-all duration-300 cursor-pointer outline-none"
-                            style={{ filter: 'drop-shadow(0px 4px 8px rgba(0,0,0,0.15))' }}
+                            style={
+                              isMobile
+                                ? undefined
+                                : { filter: 'drop-shadow(0px 4px 8px rgba(0,0,0,0.15))' }
+                            }
                           />
                         ))}
                         <Label
                           content={({ viewBox }) => {
                             const { cx, cy } = viewBox as any;
+                            if (isMobile) {
+                              const formattedTotal = formatCurrency(totalMonthlyExpense);
+                              const totalMatch = formattedTotal.match(/^(-?\s*R\$)\s*(.*)$/);
+                              const totalPrefix = totalMatch ? totalMatch[1] : "R$";
+                              const totalNumber = totalMatch ? totalMatch[2] : formattedTotal;
+
+                              return (
+                                <g style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
+                                  <circle
+                                    cx={cx}
+                                    cy={cy}
+                                    r="50"
+                                    fill="white"
+                                    fillOpacity="0.68"
+                                    style={{ filter: 'blur(2px)' }}
+                                  />
+                                  <text
+                                    x={cx}
+                                    y={cy - 12}
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                    className="fill-[#8A929E] text-[10px] font-medium uppercase tracking-[0.22em]"
+                                  >
+                                    TOTAL
+                                  </text>
+                                  <text
+                                    x={cx}
+                                    y={cy + 9}
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                  >
+                                    <tspan className="fill-[#64748B] text-[11.5px] font-medium">
+                                      {totalPrefix}{" "}
+                                    </tspan>
+                                    <tspan className="fill-[#1E293B] text-[18px] font-semibold tracking-[-0.02em]">
+                                      {totalNumber}
+                                    </tspan>
+                                  </text>
+                                </g>
+                              );
+                            }
+
                             return (
                               <g>
-                                <circle cx={cx} cy={cy} r={isMobile ? "50" : "60"} fill="white" fillOpacity="0.6" style={{ filter: 'blur(2px)' }} />
+                                <circle cx={cx} cy={cy} r="60" fill="white" fillOpacity="0.6" style={{ filter: 'blur(2px)' }} />
                                 <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle">
                                   <tspan x={cx} dy="-0.6em" className="fill-gray-400 text-[10px] font-black uppercase tracking-[0.2em]">
                                     Total
@@ -560,43 +716,62 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
                       {chartData.map((entry, index) => {
                         const percentage = ((entry.value / totalMonthlyExpense) * 100).toFixed(0);
                         const isActive = index === activePieIndex;
+                        const { badgeBg, badgeBorder, badgeShadow, rowStyle } = getLegendItemTokens(
+                          entry.color,
+                          isActive
+                        );
+
                         return (
                           <div 
                             key={`legend-${index}`}
                             onClick={() => handleSelect(index)}
                             className={cn(
-                              "flex items-center gap-4 py-1 px-3 rounded-xl transition-all duration-300 cursor-pointer border border-transparent",
-                              isActive ? "bg-white shadow-[0_4px_20px_rgba(0,0,0,0.05)] border-blue-100 translate-x-1" : "hover:bg-white/50 hover:translate-x-1"
+                              "flex items-center gap-4 py-1 px-3 rounded-xl transition-[background-color,border-color,box-shadow] duration-200 cursor-pointer border border-transparent",
+                              isActive
+                                ? "shadow-[0_3px_12px_rgba(15,23,42,0.05)]"
+                                : "hover:bg-[var(--legend-hover-bg)]"
                             )}
+                            style={rowStyle}
                           >
                             {/* Bolinha da Cor */}
                             <div 
-                              className="w-3 h-3 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.1)]"
+                              className="w-3 h-3 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.1)] shrink-0"
                               style={{ backgroundColor: entry.color }}
                             />
                             
                             {/* Ícone Emoji */}
-                          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 flex-shrink-0">
-                            <DynamicIcon name={entry.icone} className="w-5 h-5 drop-shadow-sm" />
-                          </div>
+                            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 flex-shrink-0">
+                              <DynamicIcon name={entry.icone} className="w-5 h-5 drop-shadow-sm" />
+                            </div>
                             
                             {/* Nome da Categoria */}
-                            <span className={cn(
-                              "text-[15px] flex-1 tracking-tight",
-                              isActive ? "font-black text-gray-900" : "font-bold text-gray-600"
-                            )}>
+                            <span
+                              className={cn(
+                                "text-[15px] flex-1 tracking-[-0.01em] truncate",
+                                isActive ? "font-bold" : "font-semibold"
+                              )}
+                              style={{ color: entry.color }}
+                            >
                               {entry.name}
                             </span>
                             
                             {/* Valor e Porcentagem */}
-                            <div className="flex items-center gap-3">
-                              <span className="text-sm font-black text-[#1E6BCE]/70">
+                            <div className="flex items-center gap-3 shrink-0">
+                              <span
+                                className="text-[13.5px] font-semibold tabular-nums tracking-[-0.01em]"
+                                style={{ color: entry.color }}
+                              >
                                 {formatCurrency(entry.value)}
                               </span>
-                              <span className={cn(
-                                "font-black px-2.5 py-1 rounded-xl text-[13px] transition-colors",
-                                isActive ? "bg-primary text-white" : "bg-primary/5 text-primary"
-                              )}>
+                              <span
+                                className="inline-flex items-center justify-center min-w-[44px] px-2.5 py-0.5 rounded-[10px] text-[12.5px] font-bold tabular-nums leading-tight border transition-[background-color,border-color,box-shadow] duration-200"
+                                style={{
+                                  backgroundColor: badgeBg,
+                                  borderColor: badgeBorder,
+                                  color: entry.color,
+                                  boxShadow: badgeShadow,
+                                }}
+                              >
                                 {percentage}%
                               </span>
                             </div>
@@ -608,42 +783,94 @@ export const CombinedMonthlyExpensesDashboard: React.FC<CombinedMonthlyExpensesD
                 </div>
               )}
 
-              {/* Legenda Fixa - Mobile Only (Already moved up for desktop) */}
-              {isMobile && (
-                <div className="mt-4 h-20 relative overflow-hidden -mb-4">
-                  <div className={cn(
-                    "flex items-center gap-2 pl-2 pr-3 py-3.5 rounded-xl transition-all duration-300 border border-transparent",
-                    activePieIndex !== null ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 pointer-events-none"
-                  )}
-                    style={{
-                      backgroundColor: activePieIndex !== null ? `${chartData[activePieIndex]?.color}15` : 'transparent',
-                      borderColor: activePieIndex !== null ? `${chartData[activePieIndex]?.color}30` : 'transparent'
-                    }}>
-                    {activePieIndex !== null && (
-                      <>
-                        <span className="text-3xl drop-shadow-md">{chartData[activePieIndex]?.icone}</span>
-                        <div className="flex flex-col mr-2">
-                          <span className="text-[11px] font-black uppercase text-gray-500/80 tracking-wider leading-none mb-0.5">Categoria</span>
-                          <span className="font-bold text-gray-800 text-[18px] leading-tight tracking-tight">{chartData[activePieIndex]?.name}</span>
+              {/* Card Inferior de Categoria Selecionada - Mobile Only */}
+              {isMobile && (() => {
+                const selectedEntry = activePieIndex !== null ? chartData[activePieIndex] : null;
+                const selectedColor = selectedEntry?.color || "#1E6BCE";
+                const isSelectedHex = selectedColor.startsWith("#");
+                const isSelectedTransporte = selectedColor === TRANSPORTE_THEME.primary;
+                const formattedSelectedValue = selectedEntry ? formatCurrency(selectedEntry.value) : "";
+                const currencyMatch = formattedSelectedValue.match(/^(-?\s*R\$)\s*(.*)$/);
+                const currencyPrefix = currencyMatch ? currencyMatch[1] : "R$";
+                const currencyNumber = currencyMatch ? currencyMatch[2] : formattedSelectedValue;
+                const selectedPercentage =
+                  selectedEntry && totalMonthlyExpense > 0
+                    ? ((selectedEntry.value / totalMonthlyExpense) * 100).toFixed(1)
+                    : "0.0";
+
+                return (
+                  <div className="mt-3 min-h-[78px] relative -mb-2 flex items-center">
+                    {selectedEntry ? (
+                      <div
+                        className="w-full flex items-center gap-3 px-3.5 py-3 rounded-[16px] transition-[background,border-color,box-shadow,opacity,transform] duration-250 animate-in fade-in slide-in-from-bottom-1"
+                        style={{
+                          background: isSelectedTransporte
+                            ? `linear-gradient(135deg, ${TRANSPORTE_THEME.softBg} 0%, #F4FCFD 58%, #FFFFFF 100%)`
+                            : isSelectedHex
+                              ? `linear-gradient(135deg, ${selectedColor}16 0%, ${selectedColor}0A 58%, #FFFFFF 100%)`
+                              : "linear-gradient(135deg, rgba(100, 116, 139, 0.12) 0%, rgba(100, 116, 139, 0.05) 58%, #FFFFFF 100%)",
+                          border: isSelectedTransporte
+                            ? `1px solid ${TRANSPORTE_THEME.border}`
+                            : isSelectedHex
+                              ? `1px solid ${selectedColor}33`
+                              : "1px solid rgba(100, 116, 139, 0.25)",
+                          boxShadow: isSelectedHex
+                            ? `0 2.5px 8px -3px ${selectedColor}17, 0 1px 2.5px rgba(15, 23, 42, 0.028), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 ${selectedColor}12`
+                            : "0 2.5px 8px -3px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                        }}
+                      >
+                        <div className="w-9 h-9 flex items-center justify-center shrink-0">
+                          <DynamicIcon
+                            name={selectedEntry.icone}
+                            className="w-[26px] h-[26px] text-[26px] leading-none"
+                            style={{
+                              filter:
+                                "drop-shadow(0 2px 2.5px rgba(15, 23, 42, 0.16)) drop-shadow(0 0.5px 0.5px rgba(255, 255, 255, 0.55))",
+                            }}
+                          />
                         </div>
-                        <div className="ml-auto flex flex-col items-end">
-                          <span className="text-[16px] font-black text-[#1E6BCE] tracking-tighter leading-none">
-                            {formatCurrency(chartData[activePieIndex]?.value)}
+
+                        <div className="flex flex-col flex-1 min-w-0 justify-center">
+                          <span className="text-[10px] font-semibold uppercase text-[#8A929E] tracking-[0.08em] leading-none mb-1">
+                            Categoria
                           </span>
-                          <span className="text-xs font-black text-gray-500/70 mt-0.5">
-                            {((chartData[activePieIndex]?.value / totalMonthlyExpense) * 100).toFixed(1)}% do total
+                          <span
+                            className="text-[16px] font-semibold leading-tight tracking-[-0.015em] truncate"
+                            style={{ color: selectedColor }}
+                          >
+                            {selectedEntry.name}
                           </span>
                         </div>
-                      </>
+
+                        <div className="ml-auto flex flex-col items-end justify-center shrink-0">
+                          <div className="inline-flex items-baseline gap-1 leading-none">
+                            <span
+                              className="text-[12px] font-medium opacity-85"
+                              style={{ color: selectedColor }}
+                            >
+                              {currencyPrefix}
+                            </span>
+                            <span
+                              className="text-[16.5px] font-semibold tabular-nums tracking-[-0.02em]"
+                              style={{ color: selectedColor }}
+                            >
+                              {currencyNumber}
+                            </span>
+                          </div>
+                          <span className="text-[11.5px] font-medium tabular-nums mt-1 text-[#8A929E]">
+                            {selectedPercentage}% do total
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-full flex items-center justify-center h-[72px] text-xs font-black uppercase tracking-widest text-gray-400/60 animate-pulse">
+                        Toque em uma fatia para detalhes
+                      </div>
                     )}
                   </div>
-                  {activePieIndex === null && (
-                    <div className="flex items-center justify-center h-full text-xs font-black uppercase tracking-widest text-gray-400/60 animate-pulse">
-                      Toque em uma fatia para detalhes
-                    </div>
-                  )}
-                </div>
-              )}
+                );
+              })()}
             </div>
           </div>
 

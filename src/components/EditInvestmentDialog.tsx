@@ -155,8 +155,18 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
   const categoryDisplayName =
     allSubcategories.find((c) => c.id === investmentToEdit.nome)?.nome || investmentToEdit.nome;
 
+  const summaryContainerStyle: React.CSSProperties = {
+    background: "linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%)",
+    border: "1px solid #C7DFFF",
+    boxShadow:
+      "0 2px 6px -2px rgba(23, 104, 181, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+  };
+
   return (
-    <div className={cn(isMobile ? "space-y-4" : "space-y-4", isMobile && "w-full mx-auto")}>
+    <div
+      className={cn("space-y-3.5 antialiased", isMobile && "w-full mx-auto")}
+      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+    >
       {/* Cabeçalho: Ícone original sem badge + Bloco de identificação (Nome + Categoria) */}
       <div className="flex items-center gap-3 w-full !mt-0 pr-9">
         <div className="flex items-center justify-center shrink-0 h-[36px] w-[36px]">
@@ -168,47 +178,56 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
 
         {/* Bloco de identificação: Nome na 1ª linha + Categoria compacta na 2ª linha */}
         <div className="flex flex-col justify-center flex-1 min-w-0">
-          <h2 className="text-[17px] sm:text-[18px] font-bold text-[#263548] leading-tight line-clamp-2 break-words text-left">
+          <h2 className="text-[17px] sm:text-[18px] font-bold text-[#1E335A] tracking-[-0.015em] leading-tight line-clamp-2 break-words text-left">
             {categoryDisplayName}
           </h2>
-          <span className="text-[11px] sm:text-[12px] font-semibold text-[#8995A5] uppercase tracking-wider leading-none mt-[3px]">
+          <span className="text-[11px] sm:text-[11.5px] font-semibold text-[#8995A5] uppercase tracking-[0.07em] leading-none mt-[3px]">
             {investmentTypes.find((t) => t.value === investmentToEdit.tipo)?.label || investmentToEdit.tipo}
           </span>
         </div>
       </div>
 
+      {/* Divisória horizontal temática abaixo do cabeçalho */}
+      <div
+        className="h-px w-full"
+        style={{
+          backgroundColor: "rgba(199, 223, 255, 0.78)",
+          boxShadow: "0 1px 0 rgba(255, 255, 255, 0.85)",
+        }}
+      />
+
       <DialogDescription className="sr-only">Resumo e detalhes do investimento.</DialogDescription>
 
-      {/* Informações e Resultados Financeiros diretamente sobre o fundo branco */}
-      <div className="flex flex-col">
-        {/* Informações Principais */}
-        <div className="flex flex-col py-1 gap-3">
+      {/* Contêiner único envolvendo dados do investimento e resultados financeiros */}
+      <div className="rounded-[14px] px-4 py-3.5 flex flex-col" style={summaryContainerStyle}>
+        {/* Dados do investimento */}
+        <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <DynamicIcon name="DollarSign" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
-              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Valor Aplicado Total</span>
+              <DynamicIcon name="DollarSign" className="h-[16px] w-[16px] text-[#7A8EA8] shrink-0" />
+              <span className="text-[13px] font-medium text-[#64748B] truncate">Valor Aplicado Total</span>
             </div>
-            <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+            <span className="text-[13.5px] font-semibold text-[#1E335A] tabular-nums text-right shrink-0">
               {formatCurrency(valorAplicadoExibido)}
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <DynamicIcon name="TrendingUp" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
-              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Rentabilidade</span>
+              <DynamicIcon name="TrendingUp" className="h-[16px] w-[16px] text-[#7A8EA8] shrink-0" />
+              <span className="text-[13px] font-medium text-[#64748B] truncate">Rentabilidade</span>
             </div>
-            <span className="text-[14px] font-bold text-[#263548] text-right shrink-0">
+            <span className="text-[13.5px] font-semibold text-[#1E335A] text-right shrink-0">
               {investmentToEdit.tipo_rentabilidade === "fixo" ? "Fixa" : "Indexada"}
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <DynamicIcon name="BarChart3" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
-              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Indexador</span>
+              <DynamicIcon name="BarChart3" className="h-[16px] w-[16px] text-[#7A8EA8] shrink-0" />
+              <span className="text-[13px] font-medium text-[#64748B] truncate">Indexador</span>
             </div>
-            <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+            <span className="text-[13.5px] font-semibold text-[#1E335A] tabular-nums text-right shrink-0">
               {investmentToEdit.tipo_rentabilidade === "fixo"
                 ? `${Number(investmentToEdit.taxa_fixa || 0).toFixed(2)}% a.a.`
                 : investmentToEdit.percentual_indexador
@@ -221,10 +240,10 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
 
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <DynamicIcon name="Calendar" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
-              <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Data da 1ª Aplicação</span>
+              <DynamicIcon name="Calendar" className="h-[16px] w-[16px] text-[#7A8EA8] shrink-0" />
+              <span className="text-[13px] font-medium text-[#64748B] truncate">Data da 1ª Aplicação</span>
             </div>
-            <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+            <span className="text-[13.5px] font-semibold text-[#1E335A] tabular-nums text-right shrink-0">
               {dataAplicacaoExibida
                 ? format(parseISO(dataAplicacaoExibida.split("T")[0]), "dd/MM/yyyy", {
                     locale: ptBR,
@@ -237,55 +256,58 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
           {investmentToEdit.data_vencimento && (
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <DynamicIcon name="Calendar" className="h-[17px] w-[17px] text-[#8995A5] shrink-0" />
-                <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Data de Vencimento</span>
+                <DynamicIcon name="Calendar" className="h-[16px] w-[16px] text-[#7A8EA8] shrink-0" />
+                <span className="text-[13px] font-medium text-[#64748B] truncate">Data de Vencimento</span>
               </div>
-              <span className="text-[14px] font-bold text-[#263548] tabular-nums text-right shrink-0">
+              <span className="text-[13.5px] font-semibold text-[#1E335A] tabular-nums text-right shrink-0">
                 {formatVencimentoDate(investmentToEdit.data_vencimento)}
               </span>
             </div>
           )}
         </div>
 
-        {/* Divisória Horizontal Fina */}
+        {/* Única divisória horizontal interna separando dados cadastrais dos resultados financeiros */}
         <div
-          className="h-[1px] my-3.5"
+          className="h-px w-full my-3.5"
           style={{
-            backgroundColor: "#E3EAF2",
-            boxShadow: "0 1px 0 rgba(255, 255, 255, 0.9)",
+            backgroundColor: "rgba(199, 223, 255, 0.72)",
           }}
         />
 
-        {/* Resumo Financeiro Consolidado */}
-        <div className="flex flex-col py-0.5 gap-3 select-none">
+        {/* Resultados financeiros */}
+        <div className="flex flex-col gap-2.5 select-none">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Rentabilidade líquida</span>
-            <span className="text-[#199D70] text-[14px] sm:text-[15px] font-bold tabular-nums leading-tight text-right">
+            <span className="text-[13px] font-medium text-[#64748B] truncate">Rentabilidade líquida</span>
+            <span className="text-[#199D70] text-[13.5px] sm:text-[14px] font-semibold tabular-nums leading-tight text-right shrink-0">
               {taxaLiquidaExibida.toFixed(2)}% a.a.
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Imposto de renda total</span>
+            <span className="text-[13px] font-medium text-[#64748B] truncate">Imposto de renda total</span>
             {tipoTributacao === "isento" ? (
-              <span className="text-[#199D70] text-[14px] sm:text-[15px] font-bold uppercase tracking-wider text-right">Isento</span>
+              <span className="text-[#199D70] text-[13.5px] sm:text-[14px] font-semibold uppercase tracking-wider text-right shrink-0">
+                Isento
+              </span>
             ) : (
-              <span className="text-[#D65B68] text-[14px] sm:text-[15px] font-bold tabular-nums text-right">
+              <span className="text-[#D65B68] text-[13.5px] sm:text-[14px] font-semibold tabular-nums text-right shrink-0">
                 -{formatCurrency(impostoExibido)}
               </span>
             )}
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[13px] sm:text-[13.5px] font-medium text-[#64748B]">Rendimento líquido total</span>
-            <span className="text-[#199D70] text-[14px] sm:text-[15px] font-bold tabular-nums leading-none text-right">
+            <span className="text-[13px] font-medium text-[#64748B] truncate">Rendimento líquido total</span>
+            <span className="text-[#199D70] text-[13.5px] sm:text-[14px] font-semibold tabular-nums leading-none text-right shrink-0">
               + {formatCurrency(rendimentoLiquidoExibido)}
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-3 pt-0.5">
-            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#64748B]">Saldo líquido total</span>
-            <span className="text-[#1768B5] text-[15px] sm:text-[16px] font-bold tabular-nums tracking-tight leading-none text-right">
+            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#334E68] truncate">
+              Saldo líquido total
+            </span>
+            <span className="text-[#1768B5] text-[15px] sm:text-[16px] font-semibold tabular-nums tracking-[-0.015em] leading-none text-right shrink-0">
               {formatCurrency(valorTotalLiquidoExibido)}
             </span>
           </div>
@@ -304,9 +326,14 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
               <Button
                 type="button"
                 onClick={onRescueClick}
-                className="flex-1 rounded-[12px] font-bold !text-[#A94F24] bg-[#FFF0E4] hover:bg-[#FFE6D3] border border-[#F4D2B5] transition-all active:scale-[0.98] text-[15px] sm:text-[16px] h-11 flex items-center justify-center gap-1.5 px-3 shadow-[0_1px_2px_rgba(169,79,36,0.06),inset_0_1px_0_rgba(255,255,255,0.75)]"
+                className="flex-1 rounded-[12px] font-semibold !text-[#A94F24] hover:brightness-[0.98] border border-[#F4D2B5] transition-all active:scale-[0.98] text-[14.5px] sm:text-[15px] h-11 flex items-center justify-center gap-1.5 px-3"
+                style={{
+                  background: "linear-gradient(180deg, #FFF5EC 0%, #FFEADB 100%)",
+                  boxShadow:
+                    "0 2px 5px -1px rgba(169, 79, 36, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+                }}
               >
-                <DynamicIcon name="Wallet" className="h-[16px] w-[16px] text-[#A94F24] shrink-0" strokeWidth={2.3} />
+                <DynamicIcon name="Wallet" className="h-[16px] w-[16px] text-[#A94F24] shrink-0" strokeWidth={2.2} />
                 <span className="truncate">Resgatar</span>
               </Button>
             )}
@@ -314,14 +341,15 @@ export const EditInvestmentDialog: React.FC<EditInvestmentDialogProps> = ({
             <Button
               type="button"
               onClick={() => setIsHistoryOpen(true)}
-              className="flex-1 rounded-[12px] font-bold !text-white border-none transition-all active:scale-[0.98] hover:brightness-[1.05] text-[15px] sm:text-[16px] h-11 flex items-center justify-center gap-1.5 px-3"
+              className="flex-1 rounded-[12px] font-semibold !text-white transition-all active:scale-[0.98] hover:brightness-[1.04] text-[14.5px] sm:text-[15px] h-11 flex items-center justify-center px-3"
               style={{
                 background: "linear-gradient(180deg, #287ED1 0%, #1768B5 100%)",
-                boxShadow: "0 2px 6px rgba(23, 104, 181, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24)",
+                border: "1px solid rgba(23, 104, 181, 0.25)",
+                boxShadow:
+                  "0 2px 6px -1px rgba(23, 104, 181, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.26)",
               }}
               title="Ver histórico de aportes"
             >
-              <DynamicIcon name="Plus" className="h-4 w-4 text-white shrink-0" strokeWidth={2.8} />
               <span className="truncate">Aportes</span>
             </Button>
           )}
